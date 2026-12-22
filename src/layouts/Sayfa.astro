@@ -67,6 +67,7 @@ const graf = { '@context': 'https://schema.org', '@graph': [klinik, { '@type': '
     <Footer dil={dil} />
     {sekme && <SekmeCubugu dil={dil} aktif={aktif} />}
     <script>
+      import '../scripts/egim';
       // Bölümler ekrana girince bir kez belirir.
       const gozcu = new IntersectionObserver((kayitlar) => {
         for (const k of kayitlar) if (k.isIntersecting) {
@@ -79,5 +80,5 @@ const graf = { '@context': 'https://schema.org', '@graph': [klinik, { '@type': '
   </body>
 </html>
 <style>
-  main { outline: none; }
+  main { flex: 1 0 auto; width: 100%; outline: none; }
 </style>

@@ -32,7 +32,7 @@ const haftalar = Array.from({ length: 7 }, (_, i) => bicimle(`2026-12-${21 + i}`
   .takvim .ay-ok, .takvim .hafta, .takvim .ay-izgara { display: none; }
   .takvim .gun-ad { margin-block: 16px 9px; }
   .takvim .saatler { display: grid; grid-template-columns: repeat(3, 96px); justify-content: space-between; gap: 10px 0; margin: 0; }
-  .takvim .serit { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 30px) / 5); gap: 7.5px; margin: 5px -4px 0; padding: 4px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .takvim .serit { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 30px) / 5); gap: 7.5px; margin: 5px -4px 0; padding: 4px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 4px; scrollbar-width: none; }
   .takvim .serit button { display: grid; justify-items: center; align-content: center; min-height: 74px; padding: 0; border: 1.5px solid var(--kenarlik); border-radius: 18px; background: var(--beyaz); font: 700 22px / 32px var(--font-baslik); scroll-snap-align: start; transition: background var(--gecis); }
   .takvim .serit small { font: 400 14px / 20px var(--font-metin); color: var(--gri); }
   .takvim .serit button:hover { background: var(--acik-mor); }

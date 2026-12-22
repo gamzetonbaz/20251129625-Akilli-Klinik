@@ -1,5 +1,7 @@
 ---
 import Sayfa from '../layouts/Sayfa.astro';
+import { Image } from 'astro:assets';
+import takvim3d from '../assets/3d/takvim.png';
 import Buton from '../components/Buton.astro';
 import Icon from '../components/Icon.astro';
 import IkonKare from '../components/IkonKare.astro';
@@ -62,7 +64,7 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
 
         <div data-adim="2" hidden>
           <h2 tabindex="-1">{r.doktorSec}</h2>
-          <div class="doktor"><img src={ilk.foto!.src} alt="" width="72" height="72" data-foto /><span class="harf" aria-hidden="true" data-harf hidden></span><p><strong data-doktor-ad>{ilk.ad}</strong><span data-doktor-unvan>{ilk.unvan[dil]}</span></p></div>
+          <div class="doktor"><img src={ilk.foto!.src} alt={ilk.ad} width="72" height="72" data-foto /><span class="harf" aria-hidden="true" data-harf hidden></span><p><strong data-doktor-ad>{ilk.ad}</strong><span data-doktor-unvan>{ilk.unvan[dil]}</span></p></div>
           <div class="takvim-kart"><Takvim doktor={ilk} dil={dil} /></div>
           <p class="hata" role="alert" data-saat-hata></p>
         </div>
@@ -80,7 +82,7 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
         <div class="islem" data-islem><Buton tur="ikincil" data-geri>{r.geri}</Buton><Buton type="submit" data-ileri>{r.devam}</Buton></div>
 
         <div class="tamam" data-tamam hidden>
-          <span class="tamam-ikon"><Icon ad="onay" boyut={32} /></span>
+          <Image src={takvim3d} alt={r.takvimAlt} width={160} height={160} densities={[1, 2]} class="tamam-gorsel" />
           <h2 tabindex="-1">{r.tamam}</h2>
           <p class="kalin" data-ozet="doktor"></p>
           <p class="gri">{r.tamamMetin}</p>
@@ -147,7 +149,11 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
   .tamam { display: grid; justify-items: start; gap: 12px; padding: 28px 24px; border-radius: var(--kose-panel); background: var(--yesil-zemin); }
   .tamam h2 { margin: 0 !important; }
   .tamam .gri { color: var(--metin); }
-  .tamam-ikon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--yesil); color: var(--beyaz); }
+  .tamam-gorsel { margin: -8px 0 -6px -10px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .tamam-gorsel { animation: ziplayan 700ms cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+    @keyframes ziplayan { from { transform: perspective(600px) translateY(30px) rotateY(-120deg) scale(0.6); opacity: 0; } }
+  }
 
   .ozet { padding: 26px 28px 32px; border-radius: var(--kose-panel); background: var(--erik); color: var(--beyaz); }
   .ozet h2 { font-size: 26px; line-height: 31px; color: var(--beyaz); }
@@ -169,7 +175,7 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
     .adimlar li:not(:last-child)::after { width: 57px; margin-left: 6px; }
     .kisiler { grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
     .kisi { min-height: 96px; }
-    .iki { grid-template-columns: 1fr 1fr; }
+    .iki { grid-template-columns: 1fr 1fr; margin-top: 18px; }
     .oneri > div { min-height: 72px; margin-top: 26px; padding: 14px 22px; }
     .islem { display: flex; justify-content: flex-end; margin-top: 36px; }
     .islem :global(.buton) { min-width: 140px; }
@@ -231,6 +237,7 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
     const foto = bul<HTMLImageElement>('[data-foto]');
     foto.hidden = !d.foto;
     if (d.foto) foto.src = d.foto;
+    foto.alt = d.ad;
     bul('[data-harf]').hidden = !!d.foto;
     bul('[data-harf]').textContent = d.harf;
     takvim.ayarla(d, gun, saat);

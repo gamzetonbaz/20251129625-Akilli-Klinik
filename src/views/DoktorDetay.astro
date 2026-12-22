@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Sayfa from '../layouts/Sayfa.astro';
 import Buton from '../components/Buton.astro';
+import BransNesnesi from '../components/BransNesnesi.astro';
 import Icon, { type IkonAdi } from '../components/Icon.astro';
 import IkonKare from '../components/IkonKare.astro';
 import Secici from '../components/Secici.astro';
@@ -43,13 +44,16 @@ const sema = [
     </nav>
     <div class="izgara">
       <section class="tanitim" aria-labelledby="ad">
+        <div class="foto-kutu" data-nesne-alani>
         {d.fotoBuyuk
           ? <Image src={d.fotoBuyuk} alt={`${d.ad}, ${m.ortak.portre}`} widths={[224, 350].filter((g) => g <= d.fotoBuyuk!.width)} sizes="(min-width: 768px) 255px, 112px" loading="eager" fetchpriority="high" class="foto" />
           : <span class="foto harf" aria-hidden="true">{basHarf(d.ad)}</span>}
+          <div class="brans-nesne"><BransNesnesi brans={d.brans} dil={dil} boyut={96} /></div>
+        </div>
         <div class="kim">
           <h1 id="ad">{d.ad}</h1>
           <p class="unvan">{d.unvan[dil]}</p>
-          <ul>{bilgiler.map(([ikon, yazi], i) => <li class={`b${i}`}><Icon ad={ikon} boyut={22} />{yazi}</li>)}</ul>
+          <ul>{bilgiler.map(([ikon, yazi], i) => <li class={`b${i}`}><Icon ad={ikon} boyut={22} />{i === 0 ? <Fragment><span class="uzun">{yazi}</span><span class="kisa">{m.ortak.klinikVeyaGoruntulu}</span></Fragment> : yazi}</li>)}</ul>
           <p class="metin">{d.tanitim[dil]}</p>
         </div>
       </section>
@@ -88,13 +92,17 @@ const sema = [
   .izgara { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .tanitim { display: flex; gap: 18px; margin-top: 10px; }
   .foto { flex: none; width: 112px; height: 112px; border-radius: 16px; object-fit: cover; }
+  .foto-kutu { position: relative; flex: none; align-self: flex-start; }
+  .brans-nesne { display: none; }
   .harf { display: grid; place-items: center; background: var(--acik-seftali); color: var(--erik); font: 700 36px / 1 var(--font-baslik); }
   h1 { font-size: 23px; line-height: 31px; }
   .unvan { font-size: 16px; line-height: 23px; }
   .kim ul { margin-top: 5px; }
   .kim li { display: flex; align-items: center; gap: 6px; font-size: 15px; line-height: 25px; }
   .kim li :global(svg) { flex: none; width: 20px; height: 20px; color: var(--erik); }
-  .kim .b1, .kim .metin { display: none; }
+  .kim ul { display: flex; flex-direction: column; }
+  .kim .b0 { order: 1; }
+  .kim .b1, .kim .uzun, .kim .metin { display: none; }
 
   .randevu > h2 { display: none; }
   .randevu :global(.takvim) { margin-top: 18px; }
@@ -127,6 +135,7 @@ const sema = [
   .gecmis li::before { content: ''; position: absolute; z-index: 1; top: 4px; left: 1px; width: 14px; height: 14px; border: 2px solid var(--erik); border-radius: 50%; background: var(--seftali); }
   .gecmis li::after { content: ''; position: absolute; top: 12px; bottom: -4px; left: 7px; width: 2px; background: var(--kenarlik); }
   .gecmis li:last-child { padding-bottom: 0; }
+  .gecmis li:last-child::after { bottom: 14px; }
   .gecmis span { font-size: 15.5px; line-height: 22px; color: var(--gri); }
   .gecmis strong { font-weight: 600; font-size: 17.5px; line-height: 26px; }
 
@@ -139,16 +148,21 @@ const sema = [
     .yol a { display: flex; align-items: center; min-height: 44px; }
     .yol a:hover { color: var(--erik); text-decoration: underline; text-underline-offset: 3px; }
     .yol [aria-current] { font-weight: 600; color: var(--metin); }
-    .izgara { gap: 40px; margin-top: 12px; }
+    .izgara { gap: 40px; margin-top: 14px; }
     .tanitim { gap: 30px; margin: 0; }
     .foto { width: 255px; height: 312px; border-radius: var(--kose-kart); }
     .harf { font-size: 80px; }
+    /* Branşın 3D nesnesi fotoğrafın alt köşesinden taşar */
+    .brans-nesne { position: absolute; right: -14px; bottom: -34px; display: block; }
     h1 { margin-top: 6px; font-size: 42px; line-height: 50px; }
     .unvan { margin-top: 7px; font-weight: 600; font-size: 19px; line-height: 28px; }
     .kim ul { margin-top: 8px; }
     .kim li, .kim .b1 { display: flex; gap: 12px; font-size: 17px; line-height: 36px; }
     .kim li :global(svg) { width: 22px; height: 22px; }
-    .kim .metin { display: block; margin-top: 16px; font-size: 17px; line-height: 26px; color: var(--gri); }
+    .kim .b0 { order: 0; }
+    .kim .uzun { display: inline; }
+    .kim .kisa { display: none; }
+    .kim .metin { display: block; max-width: 325px; margin-top: 16px; font-size: 17px; line-height: 26px; color: var(--gri); }
     .randevu { max-width: 445px; padding: 20px 46px 26px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-panel); background: var(--beyaz); }
     .randevu > h2 { display: block; margin-bottom: 17px; font-size: 28px; line-height: 33px; }
     .randevu :global(.takvim) { margin-top: 23px; }
@@ -158,7 +172,7 @@ const sema = [
     .not :global(svg) { flex: none; color: var(--erik); }
     .once { max-width: 445px; margin-top: 45px; padding: 22px 30px 24px; }
     .diger { max-width: 350px; }
-    .ayrinti h2 { font-size: 30px; line-height: 36px; }
+    .ayrinti h2 { margin-bottom: 19px; font-size: 30px; line-height: 36px; }
     .alanlar { grid-template-columns: 1fr 1fr; gap: 14px 15px; }
   }
   @media (min-width: 1200px) {

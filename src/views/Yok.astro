@@ -10,7 +10,7 @@ const t = metin(dil).yok;
   <slot name="head" slot="head" />
   <section class="sarmal">
     <!-- Takvimde olmayan gün: seçili gün kutusunda 404 -->
-    <div class="takvim" aria-hidden="true">{Array.from({ length: 21 }, (_, i) => <span class:list={{ secili: i === 10 }}>{i === 10 ? '404' : ''}</span>)}</div>
+    <div class="takvim" data-egim="14" aria-hidden="true">{Array.from({ length: 21 }, (_, i) => <span class:list={{ secili: i === 10 }}>{i === 10 ? '404' : ''}</span>)}</div>
     <div>
       <h1>{t.h1}</h1>
       <p>{t.metin}</p>
@@ -20,9 +20,9 @@ const t = metin(dil).yok;
 </Sayfa>
 <style>
   section { display: grid; gap: 32px; align-items: center; padding-block: 24px 16px; }
-  .takvim { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; padding: 22px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-panel); background: var(--beyaz); }
+  .takvim { --egim-x: 16deg; --egim-y: -14deg; transform-style: preserve-3d; box-shadow: 0 10px 0 -1px var(--cizgi); display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; padding: 22px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-panel); background: var(--beyaz); }
   .takvim span { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--kose-kucuk); background: var(--acik-mor); }
-  .takvim .secili { z-index: 1; background: var(--erik); color: var(--seftali); font: 700 28px / 1 var(--font-baslik); transform: scale(2.1) rotate(-6deg); }
+  .takvim .secili { z-index: 1; background: var(--erik); color: var(--seftali); font: 700 28px / 1 var(--font-baslik); transform: translateZ(60px) scale(1.9) rotate(-6deg); box-shadow: 0 5px 0 var(--koyu-erik); }
   .takvim .secili { font-size: clamp(14px, 4.4vw, 20px); }
   p { max-width: 480px; margin-top: 14px; color: var(--gri); }
   .dugmeler { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 28px; }
