@@ -1,0 +1,77 @@
+---
+/**
+ * Ana sayfadaki canlı 3D sahne. Önce hazır görsel görünür; three.js yalnızca gerektiğinde iner:
+ * masaüstünde sayfa yüklenip tarayıcı boşa çıkınca, mobilde ilk dokunma ya da kaydırmada.
+ * Hareket azaltma tercihi açıksa görsel olduğu gibi kalır.
+ */
+import { Image } from 'astro:assets';
+import genis from '../assets/3d/sahne-genis.png';
+import dar from '../assets/3d/sahne-dar.png';
+interface Props { boy: 'genis' | 'dar'; alt: string }
+const { boy, alt } = Astro.props;
+---
+<div class:list={['sahne', boy]} data-sahne={boy}>
+  <Image src={boy === 'genis' ? genis : dar} alt={alt} width={boy === 'genis' ? 300 : 116} densities={[1, 2]} loading="lazy" />
+  <canvas aria-hidden="true"></canvas>
+</div>
+<style>
+  .sahne { position: absolute; pointer-events: none; }
+  .sahne :global(img), canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  canvas { opacity: 0; }
+  .sahne[data-canli] canvas { opacity: 1; }
+  .sahne[data-canli] :global(img) { opacity: 0; }
+</style>
+<script>
+  const sakin = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLElement>('[data-sahne]').forEach((kutu) => {
+    const boy = kutu.dataset.sahne as 'genis' | 'dar';
+    const alan = kutu.closest('section')!;
+    let basladi = false;
+
+    async function baslat() {
+      if (basladi || sakin.matches || !kutu.offsetParent) return;
+      basladi = true;
+      const { anaSahne } = await import('../scripts/ana-sahne');
+      let sahne: ReturnType<typeof anaSahne>;
+      try { sahne = anaSahne(kutu.querySelector('canvas')!, boy); } catch { return; } // WebGL yoksa görsel kalır
+      const boyutla = () => kutu.offsetWidth && sahne.boyutla(kutu.offsetWidth, kutu.offsetHeight);
+      boyutla();
+      new ResizeObserver(boyutla).observe(kutu);
+
+      // Hareket kendiliğinden en çok 5 saniye sürer; imleç, dokunma ya da slayt değişimi yeniden başlatır.
+      let sure = 0, onceki = 0, bitis = 0, gorunur = true, calisiyor = false;
+      const kare = (an: number) => {
+        const kalan = bitis - an;
+        sure += Math.min(an - onceki, 50) / 1000 * Math.min(1, Math.max(0, kalan / 900));
+        onceki = an;
+        sahne.ciz(sure);
+        calisiyor = gorunur && kalan > 0 && !sakin.matches;
+        if (calisiyor) requestAnimationFrame(kare);
+      };
+      const uyandir = () => {
+        bitis = performance.now() + 5000;
+        if (calisiyor || !gorunur || sakin.matches) return;
+        calisiyor = true;
+        onceki = performance.now();
+        requestAnimationFrame(kare);
+      };
+      new IntersectionObserver(([k]) => { gorunur = k.isIntersecting; if (gorunur) uyandir(); }).observe(kutu);
+      alan.addEventListener('pointermove', (e) => {
+        const r = alan.getBoundingClientRect();
+        sahne.imlec(((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1);
+        uyandir();
+      });
+      alan.addEventListener('slayt', (e) => { sahne.cevir((e as CustomEvent<number>).detail); uyandir(); });
+      if (boy === 'dar') addEventListener('scroll', uyandir, { passive: true });
+      sahne.ciz(0);
+      kutu.dataset.canli = '';
+      uyandir();
+    }
+
+    if (boy === 'genis') {
+      const bosta = () => ('requestIdleCallback' in window ? requestIdleCallback(baslat, { timeout: 3000 }) : setTimeout(baslat, 800));
+      if (document.readyState === 'complete') bosta(); else addEventListener('load', bosta);
+      matchMedia('(min-width: 1200px)').addEventListener('change', baslat);
+    } else for (const olay of ['touchstart', 'pointerdown', 'scroll'] as const) addEventListener(olay, baslat, { once: true, passive: true });
+  });
+</script>

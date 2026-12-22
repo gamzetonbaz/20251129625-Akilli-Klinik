@@ -5,6 +5,7 @@ import Buton from '../components/Buton.astro';
 import Icon from '../components/Icon.astro';
 import IkonKare from '../components/IkonKare.astro';
 import DoktorKarti from '../components/DoktorKarti.astro';
+import Sahne3D from '../components/Sahne3D.astro';
 import BransOneri from '../components/BransOneri.astro';
 import { metin, yol, doktorYolu, type Dil } from '../i18n';
 import { doktorlar } from '../data/doktorlar';
@@ -35,6 +36,7 @@ const kerem = doktorlar[0];
   <section class="karsilama sarmal" aria-labelledby="merhaba">
     <h1 id="merhaba">{a.merhaba}</h1>
     <div class="yaklasan koyu">
+      <Sahne3D boy="dar" alt={a.sahneAltDar} />
       <p class="yaklasan-not">{a.yaklasan}</p>
       <p class="yaklasan-gun">{gunAdi('2026-12-24', dil)}, {saatYaz('14.30', dil)}</p>
       <p class="yaklasan-not">{a.yaklasanDoktor}</p>
@@ -54,6 +56,7 @@ const kerem = doktorlar[0];
         <Image src={fotolar[i]} alt={s.alt} widths={[400, 705]} sizes="(min-width: 768px) 50vw, 1px" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} class="hero-foto" />
       </div>
     ))}
+    <Sahne3D boy="genis" alt={a.sahneAlt} />
     <div class="hero-sabit sarmal">
       <div class="hero-buton">
         <Buton href={yol('randevu', dil)}>{m.menu.randevu}</Buton>
@@ -63,7 +66,7 @@ const kerem = doktorlar[0];
       <div class="noktalar">
         {a.slaytlar.map((s, i) => <button type="button" aria-label={`${a.slayt} ${i + 1}: ${s.baslik.join(' ')}`} aria-current={i === 0 ? 'true' : undefined} data-nokta={i}><span></span></button>)}
       </div>
-      <a class="en-yakin" href={`${doktorYolu(kerem.id, dil)}?gun=${kerem.ilk.gun}&saat=${kerem.ilk.saatler[0]}`}>
+      <a class="en-yakin" data-egim="8" href={`${doktorYolu(kerem.id, dil)}?gun=${kerem.ilk.gun}&saat=${kerem.ilk.saatler[0]}`}>
         <IkonKare ad="randevu" acik />
         <span><small>{a.enYakin}</small><strong>{m.ortak.yarin}, {saatYaz(kerem.ilk.saatler[0], dil)}</strong><span>{kerem.ad}</span></span>
       </a>
@@ -105,7 +108,7 @@ const kerem = doktorlar[0];
         <p>{a.sonucMetin}</p>
         <Buton tur="vurgu" href={yol('sonuclar', dil)}>{a.sonucAc}</Buton>
       </div>
-      <div class="tahlil">
+      <div class="tahlil" data-egim="7">
         <h3>{a.tahlil}</h3>
         <p class="tarih">{a.tahlilTarih}</p>
         <dl>{a.degerler.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
@@ -122,7 +125,8 @@ const kerem = doktorlar[0];
 <style>
   /* ---- Mobil ana ekran ---- */
   .karsilama h1 { margin-top: 6px; color: var(--metin); font-size: 30px; line-height: 44px; }
-  .yaklasan { margin-top: 6px; padding: 20px 22px 22px; border-radius: 26px; background: var(--erik); color: var(--beyaz); }
+  .yaklasan { position: relative; margin-top: 6px; padding: 20px 22px 22px; border-radius: 26px; background: var(--erik); color: var(--beyaz); }
+  .yaklasan :global(.sahne) { top: -58px; right: -8px; width: 116px; height: 116px; }
   .yaklasan-not { font-size: 15.5px; line-height: 23px; }
   .yaklasan-gun { font: 700 20px / 29px var(--font-baslik); }
   .yaklasan > div { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; padding-right: 8px; }
@@ -186,6 +190,8 @@ const kerem = doktorlar[0];
     .hero-yazi { width: calc(50% - 10px); padding-top: 48px; }
     .dev { font: 700 var(--h1) / var(--h1-satir) var(--font-baslik); color: var(--erik); }
     .hero-metin { max-width: 490px; margin-top: 18px; font-size: 19px; line-height: 30px; color: var(--gri); }
+    /* 3D sahne, fotoğrafın sağındaki boş duvara yerleşir; dar ekranda yüzü kapatmasın diye gizli */
+    .hero :global(.sahne) { display: none; }
     .hero-sabit { position: absolute; inset: auto 0 36px; }
     .hero-buton { display: flex; flex-wrap: wrap; gap: 12px; width: calc(50% - 20px); }
     .guven { display: flex; align-items: center; gap: 7px; width: calc(50% - 40px); margin-top: 20px; font-size: 16.5px; line-height: 24px; }
@@ -196,7 +202,7 @@ const kerem = doktorlar[0];
     .noktalar span { width: 10px; height: 10px; border-radius: 5px; background: var(--kenarlik); transition: width var(--gecis), background var(--gecis); }
     .noktalar button:hover span { background: var(--erik); }
     .noktalar [aria-current] span { width: 36px; background: var(--erik); }
-    .en-yakin { position: absolute; right: 0; bottom: 0; display: flex; align-items: center; gap: 18px; width: 330px; min-height: 112px; padding: 16px 20px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-kart); background: var(--beyaz); transition: border-color var(--gecis); }
+    .en-yakin { position: absolute; right: 0; bottom: 0; display: flex; align-items: center; gap: 18px; width: 330px; min-height: 112px; padding: 16px 20px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-kart); background: var(--beyaz); }
     .en-yakin:hover { border-color: var(--erik); }
     .en-yakin > span:last-child { display: grid; font-size: 15px; line-height: 22px; color: var(--gri); }
     .en-yakin small { font-size: 14.5px; line-height: 21px; }
@@ -229,6 +235,7 @@ const kerem = doktorlar[0];
   }
   @media (min-width: 1200px) {
     .hero { height: 612px; }
+    .hero :global(.sahne) { display: block; top: 0; right: 0; width: 300px; height: 612px; }
     .hero-yazi { width: 540px; padding-top: 82px; }
     .hero-metin { margin-top: 28px; font-size: 20px; line-height: 31px; }
     .hero-sabit { top: 374px; bottom: auto; }
@@ -263,6 +270,7 @@ const kerem = doktorlar[0];
   const noktalar = [...slider.querySelectorAll<HTMLButtonElement>('[data-nokta]')];
   let sira = 0;
   const git = (yeni: number) => {
+    slider.dispatchEvent(new CustomEvent('slayt', { detail: yeni >= sira ? 1 : -1 }));
     sira = (yeni + slaytlar.length) % slaytlar.length;
     slaytlar.forEach((s, i) => {
       s.toggleAttribute('data-aktif', i === sira);
