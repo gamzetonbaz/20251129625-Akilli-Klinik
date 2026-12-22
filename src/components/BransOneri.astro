@@ -1,0 +1,76 @@
+---
+import Buton from './Buton.astro';
+import Icon from './Icon.astro';
+import { metin, yol, type Dil } from '../i18n';
+import { branslar } from '../data/branslar';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const m = metin(dil).ana;
+const adlar = Object.fromEntries(branslar.map((b) => [b.id, b[dil]]));
+---
+<section id="oneri" class="oneri belir" aria-labelledby="oneri-baslik">
+  <div>
+    <h2 id="oneri-baslik">{m.onerBaslik}</h2>
+    <p>{m.onerMetin}</p>
+  </div>
+  <form novalidate data-oneri data-adlar={JSON.stringify(adlar)} data-sonuc={m.onerSonuc} data-yok={m.onerYok} data-bos={m.onerBos} data-randevu={yol('randevu', dil)}>
+    <div class="giris">
+      <div class="alan">
+        <label for="sikayet">{m.sikayet}</label>
+        <div class="arama"><input class="kutu" id="sikayet" name="sikayet" type="text" autocomplete="off" placeholder={m.sikayetOrnek} /><Icon ad="ara" /></div>
+      </div>
+      <Buton type="submit">{m.oner}</Buton>
+    </div>
+    <div class="cevap" role="status">
+      <p data-cevap hidden></p>
+      <a data-bag hidden>{m.onerRandevu}<Icon ad="ok" boyut={20} /></a>
+    </div>
+    <p class="sik" id="sik">{m.sik}</p>
+    <div class="cipler" role="group" aria-labelledby="sik">{m.sikListe.map((s) => <button type="button" class="cip" data-ornek>{s}</button>)}</div>
+  </form>
+</section>
+<style>
+  .oneri { display: grid; gap: var(--b3); padding: 28px 22px; border-radius: var(--kose-panel); background: var(--acik-seftali); }
+  .oneri > div p { margin-top: 12px; color: var(--metin); opacity: 0.85; }
+  .giris { display: grid; gap: var(--b2); }
+  .arama { position: relative; }
+  .arama :global(svg) { position: absolute; top: 15px; right: 17px; color: var(--erik); pointer-events: none; }
+  .arama .kutu { padding-right: 50px; }
+  .cevap:has(> :not([hidden])) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 14px; padding: 12px 17px; border-radius: var(--kose); background: var(--beyaz); font-size: 16px; line-height: 24px; }
+  .cevap a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; color: var(--erik); text-decoration: underline; text-underline-offset: 3px; }
+  .sik { margin-block: 20px 10px; font-weight: 600; font-size: 15px; line-height: 22px; }
+  @media (min-width: 768px) {
+    .oneri { padding: 36px; }
+    .giris { grid-template-columns: 1fr auto; align-items: end; }
+  }
+  @media (min-width: 1200px) {
+    /* PSD: başlık 210 px'te, form 7. kolonda (735 px) başlar */
+    .oneri { grid-template-columns: 522px 1fr; gap: 0; min-height: 300px; padding: 42px 48px 38px; align-items: start; }
+    .oneri h2 { max-width: 346px; text-wrap: wrap; font-size: 36px; line-height: 42.5px; }
+    .oneri > div p { max-width: 400px; }
+    form { padding-top: 12px; }
+    .giris :global(.buton) { min-width: 158px; padding-inline: 20px; }
+  }
+</style>
+<script>
+  import { bransOner } from '../data/sikayet';
+  const form = document.querySelector<HTMLFormElement>('[data-oneri]')!;
+  const kutu = form.querySelector('input')!;
+  const cevap = form.querySelector<HTMLElement>('[data-cevap]')!;
+  const bag = form.querySelector<HTMLAnchorElement>('[data-bag]')!;
+  const adlar = JSON.parse(form.dataset.adlar!);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const yazi = kutu.value.trim();
+    const brans = yazi ? bransOner(yazi) : null;
+    cevap.hidden = false;
+    bag.hidden = !brans;
+    cevap.textContent = !yazi ? form.dataset.bos! : brans ? form.dataset.sonuc!.replace('{brans}', adlar[brans]) : form.dataset.yok!;
+    if (brans) bag.href = `${form.dataset.randevu}?${new URLSearchParams({ brans, sikayet: yazi })}`;
+    if (!yazi) kutu.focus();
+  });
+  form.querySelectorAll('[data-ornek]').forEach((c) => c.addEventListener('click', () => {
+    kutu.value = c.textContent!;
+    form.requestSubmit();
+  }));
+</script>

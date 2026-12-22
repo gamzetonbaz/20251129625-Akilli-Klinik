@@ -1,0 +1,293 @@
+---
+import { Image } from 'astro:assets';
+import Sayfa from '../layouts/Sayfa.astro';
+import Buton from '../components/Buton.astro';
+import Icon from '../components/Icon.astro';
+import IkonKare from '../components/IkonKare.astro';
+import DoktorKarti from '../components/DoktorKarti.astro';
+import BransOneri from '../components/BransOneri.astro';
+import { metin, yol, doktorYolu, type Dil } from '../i18n';
+import { doktorlar } from '../data/doktorlar';
+import { bransAdi } from '../data/branslar';
+import { gunAdi, saatYaz } from '../data/takvim';
+import hero1 from '../assets/img/hero-telefon.png';
+import hero2 from '../assets/img/hero-muayene.png';
+import gorusme from '../assets/img/goruntulu-gorusme.png';
+import yakin from '../assets/img/yakin.png';
+
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const m = metin(dil);
+const a = m.ana;
+const fotolar = [hero1, hero2];
+const kisayollar = [
+  { ikon: 'randevu', metin: a.kisayol.randevu, href: yol('randevu', dil) },
+  { ikon: 'gorusme', metin: a.kisayol.gorusme, href: yol('gorusme', dil) },
+  { ikon: 'sonuc', metin: a.kisayol.sonuclar, href: yol('sonuclar', dil) },
+  { ikon: 'doktor', metin: a.kisayol.doktor, href: yol('doktorlar', dil) },
+] as const;
+const suzgec = ['kardiyoloji', 'cocuk', 'dermatoloji', 'dahiliye'];
+const kartlar = doktorlar.slice(0, 4);
+const kerem = doktorlar[0];
+---
+<Sayfa dil={dil} aktif="ana" baslik={a.baslik} aciklama={a.aciklama}>
+  <!-- Mobil ana ekran: karşılama ve yaklaşan randevu (mobil.psd, ekran 1) -->
+  <section class="karsilama sarmal" aria-labelledby="merhaba">
+    <h1 id="merhaba">{a.merhaba}</h1>
+    <div class="yaklasan koyu">
+      <p class="yaklasan-not">{a.yaklasan}</p>
+      <p class="yaklasan-gun">{gunAdi('2026-12-24', dil)}, {saatYaz('14.30', dil)}</p>
+      <p class="yaklasan-not">{a.yaklasanDoktor}</p>
+      <div><Buton tur="vurgu" href={yol('gorusme', dil)}>{a.katil}</Buton><IkonKare ad="gorusme" boyut={48} /></div>
+    </div>
+  </section>
+
+  <section class="hero" aria-roledescription="carousel" aria-label={a.slaytlarAd} data-slider>
+    {a.slaytlar.map((s, i) => (
+      <div class="slayt" role="group" aria-roledescription="slide" aria-label={`${a.slayt} ${i + 1} / ${a.slaytlar.length}`} data-slayt data-aktif={i === 0 ? '' : undefined} inert={i !== 0}>
+        <div class="sarmal">
+          <div class="hero-yazi">
+            {i === 0 ? <h1 class="dev">{s.baslik[0]}<br />{s.baslik[1]}</h1> : <p class="dev">{s.baslik[0]}<br />{s.baslik[1]}</p>}
+            <p class="hero-metin">{s.metin}</p>
+          </div>
+        </div>
+        <Image src={fotolar[i]} alt={s.alt} widths={[400, 705]} sizes="(min-width: 768px) 50vw, 1px" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} class="hero-foto" />
+      </div>
+    ))}
+    <div class="hero-sabit sarmal">
+      <div class="hero-buton">
+        <Buton href={yol('randevu', dil)}>{m.menu.randevu}</Buton>
+        <Buton tur="ikincil" ikon="gorusme" href={yol('gorusme', dil)}>{m.menu.gorusme}</Buton>
+      </div>
+      <p class="guven"><Icon ad="onay" boyut={22} />{a.guven}</p>
+      <div class="noktalar">
+        {a.slaytlar.map((s, i) => <button type="button" aria-label={`${a.slayt} ${i + 1}: ${s.baslik.join(' ')}`} aria-current={i === 0 ? 'true' : undefined} data-nokta={i}><span></span></button>)}
+      </div>
+      <a class="en-yakin" href={`${doktorYolu(kerem.id, dil)}?gun=${kerem.ilk.gun}&saat=${kerem.ilk.saatler[0]}`}>
+        <IkonKare ad="randevu" acik />
+        <span><small>{a.enYakin}</small><strong>{m.ortak.yarin}, {saatYaz(kerem.ilk.saatler[0], dil)}</strong><span>{kerem.ad}</span></span>
+      </a>
+    </div>
+  </section>
+
+  <nav class="kisayollar sarmal" aria-label={a.kisayollar}>
+    <ul>{kisayollar.map((k) => <li><a href={k.href}><IkonKare ad={k.ikon} /><span><strong>{k.metin[0]}</strong><small>{k.metin[1]}</small></span></a></li>)}</ul>
+  </nav>
+
+  <section class="saatler sarmal" aria-labelledby="saatler-baslik">
+    <div class="saatler-ust">
+      <h2 id="saatler-baslik">{a.saatler}</h2>
+      <p class="saatler-not">{a.saatlerNot}</p>
+    </div>
+    <div class="cipler" role="group" aria-label={m.ortak.bransSuz} data-suz>
+      <button type="button" class="cip" aria-pressed="true" data-brans="">{m.ortak.tumu}</button>
+      {suzgec.map((b) => <button type="button" class="cip" aria-pressed="false" data-brans={b}>{bransAdi(b, dil)}</button>)}
+    </div>
+    <a class="tum" href={yol('doktorlar', dil)}><span class="uzun">{a.tumDoktorlar}</span><span class="kisa" aria-hidden="true">{m.ortak.tumu}</span><Icon ad="ok" boyut={22} /></a>
+    <div class="kartlar" data-kartlar>{kartlar.map((d, i) => <DoktorKarti doktor={d} dil={dil} hidden={i > 2} class={`k-${d.id}`} />)}</div>
+  </section>
+
+  <div class="sarmal"><BransOneri dil={dil} /></div>
+
+  <section class="gorus sarmal belir" aria-labelledby="gorus-baslik">
+    <Image src={gorusme} alt={a.gorusAlt} widths={[350, 540]} sizes="(min-width: 768px) 540px, 100vw" class="gorus-foto" />
+    <div>
+      <h2 id="gorus-baslik">{a.gorusBaslik[0]}<br />{a.gorusBaslik[1]}</h2>
+      <ol>{a.adimlar.map(([b, t], i) => <li><span aria-hidden="true">{i + 1}</span><div><h3>{b}</h3><p>{t}</p></div></li>)}</ol>
+      <Buton tur="ikincil" ikon="gorusme" href={yol('gorusme', dil)}>{m.menu.gorusme}</Buton>
+    </div>
+  </section>
+
+  <div class="ikili sarmal belir">
+    <section class="sonuclar koyu" aria-labelledby="sonuc-baslik">
+      <div class="sonuc-yazi">
+        <h2 id="sonuc-baslik">{a.sonucBaslik[0]}<br />{a.sonucBaslik[1]}</h2>
+        <p>{a.sonucMetin}</p>
+        <Buton tur="vurgu" href={yol('sonuclar', dil)}>{a.sonucAc}</Buton>
+      </div>
+      <div class="tahlil">
+        <h3>{a.tahlil}</h3>
+        <p class="tarih">{a.tahlilTarih}</p>
+        <dl>{a.degerler.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <p class="rozet">{a.normal}</p>
+      </div>
+    </section>
+    <article class="yakin">
+      <Image src={yakin} alt={a.yakinAlt} widths={[350, 445]} sizes="(min-width: 1200px) 445px, 100vw" />
+      <div><h2><a href={`${yol('randevu', dil)}?kim=yakin`}>{a.yakinBaslik}</a></h2><p>{a.yakinMetin}</p></div>
+    </article>
+  </div>
+</Sayfa>
+
+<style>
+  /* ---- Mobil ana ekran ---- */
+  .karsilama h1 { margin-top: 6px; color: var(--metin); font-size: 30px; line-height: 44px; }
+  .yaklasan { margin-top: 6px; padding: 20px 22px 22px; border-radius: 26px; background: var(--erik); color: var(--beyaz); }
+  .yaklasan-not { font-size: 15.5px; line-height: 23px; }
+  .yaklasan-gun { font: 700 20px / 29px var(--font-baslik); }
+  .yaklasan > div { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; padding-right: 8px; }
+  .yaklasan :global(.buton) { min-height: 48px; padding: 9px 26px; }
+  .hero { display: none; }
+
+  .kisayollar { margin-top: var(--b2); }
+  .kisayollar ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kisayollar a { display: flex; align-items: center; gap: 10px; min-height: 72px; padding: 12px 10px; border: 1.5px solid var(--cizgi); border-radius: 20px; background: var(--beyaz); transition: border-color var(--gecis), background var(--gecis); }
+  .kisayollar a:hover { border-color: var(--erik); }
+  .kisayollar a > :global(.kare) { --boy: 44px !important; }
+  .kisayollar strong { display: block; font-weight: 600; font-size: 15px; line-height: 19px; }
+  .kisayollar small { display: none; font-size: 14px; line-height: 20px; }
+
+  .saatler { display: grid; grid-template-columns: 1fr auto; align-items: center; margin-top: 18px; }
+  .saatler .cipler { grid-column: 1 / -1; order: 3; margin-bottom: 14px; }
+  .saatler-not { display: none; }
+  .tum { display: flex; align-items: center; gap: 5px; min-height: 44px; font-weight: 600; font-size: 15px; }
+  .tum .uzun, .tum :global(svg) { display: none; }
+  .tum:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .kartlar { grid-column: 1 / -1; order: 2; display: grid; gap: var(--b2); margin-bottom: 18px; }
+  .kartlar :global(.k-nihat-ergun) { order: -1; }
+
+  .sarmal > :global(.oneri) { margin-top: var(--b3); }
+  .gorus { display: grid; gap: var(--b3); margin-top: var(--b4); }
+  .gorus-foto { width: 100%; aspect-ratio: 540 / 440; border-radius: var(--kose-panel); object-fit: cover; }
+  .gorus ol { display: grid; gap: var(--b3); margin-block: 24px 28px; }
+  .gorus li { display: flex; gap: 16px; }
+  .gorus li > span { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--acik-mor); font: 700 20px / 29px var(--font-baslik); color: var(--erik); }
+  .gorus h3 { font: 600 18.5px / 27px var(--font-metin); color: var(--metin); }
+  .gorus li p { font-size: 16px; line-height: 25px; color: var(--gri); }
+
+  .ikili { display: grid; gap: var(--ara); margin-top: var(--b4); }
+  .sonuclar { display: grid; gap: var(--b3); padding: 28px 22px; border-radius: var(--kose-panel); background: var(--erik); color: var(--beyaz); }
+  .sonuclar h2 { color: var(--beyaz); }
+  .sonuc-yazi p { max-width: 250px; margin-block: 14px 24px; font-size: 17px; line-height: 26px; }
+  .tahlil { padding: 19px 22px; border-radius: var(--kose-kart); background: var(--beyaz); color: var(--metin); }
+  .tahlil h3 { font-size: 18px; line-height: 26px; color: var(--metin); }
+  .tarih { font-size: 14px; line-height: 20px; color: var(--gri); }
+  .tahlil dl { margin-top: 10px; }
+  .tahlil dl div { display: flex; justify-content: space-between; padding-block: 11.5px; border-top: 1px solid var(--cizgi); font-size: 15.5px; line-height: 22px; }
+  .tahlil dt { color: var(--gri); }
+  .tahlil dd { font-weight: 600; }
+  .rozet { display: inline-block; margin-top: 6px; padding: 5px 21px; border-radius: var(--kose-tam); background: var(--yesil-zemin); font-weight: 600; font-size: 14px; line-height: 20px; color: #17654b; }
+  .yakin { position: relative; overflow: hidden; border: 1.5px solid var(--cizgi); border-radius: var(--kose-panel); background: var(--beyaz); transition: border-color var(--gecis); }
+  .yakin:hover { border-color: var(--erik); }
+  .yakin :global(img) { width: 100%; aspect-ratio: 445 / 250; object-fit: cover; }
+  .yakin > div { padding: 14px 22px 22px; }
+  .yakin h2 { font-size: var(--h2); line-height: 35px; }
+  .yakin a::after { content: ''; position: absolute; inset: 0; }
+  .yakin p { font-size: 16.5px; line-height: 26px; color: var(--gri); }
+
+  /* ---- Tablet ve masaüstü: web.psd ana sayfa ---- */
+  @media (min-width: 768px) {
+    .karsilama { display: none; }
+    .hero { position: relative; display: grid; min-height: 580px; overflow: hidden; }
+    .slayt { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 500ms ease, visibility 0s 500ms; }
+    .slayt[data-aktif] { opacity: 1; visibility: visible; transition: opacity 500ms ease; }
+    .slayt :global(.hero-foto) { position: absolute; top: 0; right: 0; left: calc(50% + 15px); width: calc(50% - 15px); height: 100%; max-width: none; object-fit: cover; }
+    .hero-yazi { width: calc(50% - 10px); padding-top: 48px; }
+    .dev { font: 700 var(--h1) / var(--h1-satir) var(--font-baslik); color: var(--erik); }
+    .hero-metin { max-width: 490px; margin-top: 18px; font-size: 19px; line-height: 30px; color: var(--gri); }
+    .hero-sabit { position: absolute; inset: auto 0 36px; }
+    .hero-buton { display: flex; flex-wrap: wrap; gap: 12px; width: calc(50% - 20px); }
+    .guven { display: flex; align-items: center; gap: 7px; width: calc(50% - 40px); margin-top: 20px; font-size: 16.5px; line-height: 24px; }
+    .guven :global(svg) { flex: none; color: var(--yesil); }
+    .noktalar { display: flex; margin: 14px 0 0 -8px; }
+    .noktalar button { display: grid; place-items: center; min-width: 26px; height: 44px; padding: 0 4px; border: 0; background: none; }
+    .noktalar button { min-width: 44px; }
+    .noktalar span { width: 10px; height: 10px; border-radius: 5px; background: var(--kenarlik); transition: width var(--gecis), background var(--gecis); }
+    .noktalar button:hover span { background: var(--erik); }
+    .noktalar [aria-current] span { width: 36px; background: var(--erik); }
+    .en-yakin { position: absolute; right: 0; bottom: 0; display: flex; align-items: center; gap: 18px; width: 330px; min-height: 112px; padding: 16px 20px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-kart); background: var(--beyaz); transition: border-color var(--gecis); }
+    .en-yakin:hover { border-color: var(--erik); }
+    .en-yakin > span:last-child { display: grid; font-size: 15px; line-height: 22px; color: var(--gri); }
+    .en-yakin small { font-size: 14.5px; line-height: 21px; }
+    .en-yakin strong { font: 700 20px / 29px var(--font-baslik); color: var(--metin); }
+
+    .kisayollar { margin-top: 40px; }
+    .kisayollar ul { gap: 4px; padding: 16px; border-radius: var(--kose-panel); background: var(--erik); color: var(--beyaz); }
+    .kisayollar a { gap: 14px; min-height: 88px; border: 0; background: none; }
+    .kisayollar a:hover { background: var(--erik-acik); }
+    .kisayollar a:focus-visible { outline-color: var(--seftali); }
+    .kisayollar a > :global(.kare) { --boy: 56px !important; }
+    .kisayollar strong { font-size: 18px; line-height: 26px; }
+    .kisayollar small { display: block; }
+
+    .saatler { margin-top: 64px; }
+    .saatler-ust { grid-column: 1 / -1; }
+    .saatler-not { display: block; margin-top: 4px; color: var(--gri); }
+    .saatler .cipler { grid-column: 1; order: 0; margin-block: 16px; }
+    .tum { font-size: 16.5px; }
+    .tum .uzun, .tum :global(svg) { display: block; }
+    .tum .kisa { display: none; }
+    .kartlar { grid-template-columns: repeat(2, 1fr); gap: var(--ara); margin-bottom: 0; }
+    .kartlar :global(.k-nihat-ergun) { order: 0; }
+    .sarmal > :global(.oneri) { margin-top: 64px; }
+    .gorus { grid-template-columns: 1fr 1fr; align-items: center; gap: var(--ara); margin-top: 72px; }
+    .ikili { margin-top: 72px; }
+    .yakin { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+    .sonuclar { grid-template-columns: 1fr 1fr; padding: 32px; }
+  }
+  @media (min-width: 1200px) {
+    .hero { height: 612px; }
+    .hero-yazi { width: 540px; padding-top: 82px; }
+    .hero-metin { margin-top: 28px; font-size: 20px; line-height: 31px; }
+    .hero-sabit { top: 374px; bottom: auto; }
+    .hero-buton { gap: 16px; }
+    .guven { margin-top: 34px; }
+    .noktalar { margin: 50px 0 0 -4px; }
+    .noktalar button:nth-child(2) { margin-left: -14px; }
+    .en-yakin { right: auto; bottom: auto; top: 95px; left: 495px; }
+    .kisayollar { margin-top: 40px; }
+    .kisayollar ul { grid-template-columns: repeat(4, 1fr); gap: 0; min-height: 120px; padding: 16px 8px 16px 16px; }
+    .saatler { margin-top: 84px; }
+    .saatler .cipler { gap: 12px; }
+    .saatler .cipler { margin-block: 20px 26px; }
+    .kartlar { grid-template-columns: repeat(3, 350px); }
+    .sarmal > :global(.oneri) { margin-top: 85px; }
+    .gorus { grid-template-columns: 540px 1fr; gap: 60px; margin-top: 106px; }
+    .gorus ol { gap: 30px; margin-block: 28px 34px; }
+    .ikili { grid-template-columns: 635px 445px; margin-top: 93px; }
+    .sonuclar { grid-template-columns: 1fr 244px; gap: 0; min-height: 350px; padding: 39px 25px 39px 48px; }
+    .sonuc-yazi { display: flex; flex-direction: column; align-items: flex-start; }
+    .sonuclar h2 { font-size: 34px; line-height: 40px; }
+    .sonuc-yazi p { max-width: 225px; margin-block: 20px auto; }
+    .yakin { display: block; }
+    .yakin > div { padding: 12px 28px; }
+    .yakin h2 { font-size: 24px; }
+  }
+</style>
+<script>
+  // Slider: noktalar, sağ/sol ok tuşları ve kaydırma. Kendiliğinden dönmez, okuyanı bölmez.
+  const slider = document.querySelector<HTMLElement>('[data-slider]')!;
+  const slaytlar = [...slider.querySelectorAll<HTMLElement>('[data-slayt]')];
+  const noktalar = [...slider.querySelectorAll<HTMLButtonElement>('[data-nokta]')];
+  let sira = 0;
+  const git = (yeni: number) => {
+    sira = (yeni + slaytlar.length) % slaytlar.length;
+    slaytlar.forEach((s, i) => {
+      s.toggleAttribute('data-aktif', i === sira);
+      s.inert = i !== sira;
+    });
+    noktalar.forEach((n, i) => (i === sira ? n.setAttribute('aria-current', 'true') : n.removeAttribute('aria-current')));
+  };
+  noktalar.forEach((n, i) => {
+    n.addEventListener('click', () => git(i));
+    n.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      git(sira + (e.key === 'ArrowRight' ? 1 : -1));
+      noktalar[sira].focus();
+    });
+  });
+  let basX = 0;
+  slider.addEventListener('touchstart', (e) => (basX = e.touches[0].clientX), { passive: true });
+  slider.addEventListener('touchend', (e) => {
+    const fark = e.changedTouches[0].clientX - basX;
+    if (Math.abs(fark) > 50) git(sira + (fark < 0 ? 1 : -1));
+  });
+
+  // Branş çipleri: "Tümü" tasarımdaki üç kartı gösterir.
+  const kartlar = [...document.querySelectorAll<HTMLElement>('[data-kartlar] [data-doktor]')];
+  const cipler = [...document.querySelectorAll<HTMLButtonElement>('[data-suz] button')];
+  cipler.forEach((c) => c.addEventListener('click', () => {
+    cipler.forEach((d) => d.setAttribute('aria-pressed', String(d === c)));
+    kartlar.forEach((k, i) => (k.hidden = c.dataset.brans ? k.dataset.brans !== c.dataset.brans : i > 2));
+  }));
+</script>

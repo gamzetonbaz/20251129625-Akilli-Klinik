@@ -84,12 +84,12 @@ const simdi = (s: Sayfa) => (aktif === s ? 'page' : undefined);
 <style>
   .ust { position: sticky; z-index: 20; top: 0; background: var(--zemin); }
   .satir { display: flex; align-items: center; gap: var(--b1); min-height: 72px; }
-  .logo-bag { margin-right: auto; }
+  .logo-bag { display: flex; align-items: center; min-height: 44px; margin-right: auto; }
   .kare-buton { display: grid; place-items: center; flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: var(--kose); background: var(--acik-mor); color: var(--erik); transition: background var(--gecis); }
   .kare-buton:hover { background: var(--cizgi); }
   .dil { display: grid; place-items: center; flex: none; min-width: 44px; height: 44px; border-radius: var(--kose-kucuk); font-weight: 600; font-size: 15px; color: var(--erik); }
   .dil:hover { background: var(--acik-mor); }
-  .genis, .giris, .ust :global(.ust-randevu) { display: none; }
+  .genis, .bag.giris, .ust :global(.ust-randevu) { display: none; }
   .mobil-baslik { display: none; }
   .bag { position: relative; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0; border: 0; background: none; font: 600 16.5px / 24px var(--font-metin); color: var(--metin); white-space: nowrap; }
   .bag:hover { color: var(--erik); }
@@ -112,7 +112,7 @@ const simdi = (s: Sayfa) => (aktif === s ? 'page' : undefined);
     .menu-ac { display: none; }
     .genis { display: block; }
     .genis > ul { display: flex; gap: 24px; }
-    .giris { display: inline-flex; margin-inline: 14px 25px; }
+    .bag.giris { display: inline-flex; margin-inline: 14px 25px; }
     .dil { margin-left: 14px; }
   }
 
@@ -127,7 +127,7 @@ const simdi = (s: Sayfa) => (aktif === s ? 'page' : undefined);
 
   .mobil { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 12px var(--kenar) var(--b3); border: 0; background: var(--erik); color: var(--beyaz); overflow-y: auto; }
   .mobil-ust { display: flex; align-items: center; gap: var(--b1); }
-  .mobil-ust > :first-child { margin-right: auto; }
+  .mobil-ust > :first-child { display: flex; margin-right: auto; }
   .beyaz { background: var(--beyaz); }
   .dil.acik { color: var(--beyaz); }
   .dil.acik:hover { background: var(--erik-acik); }
@@ -178,7 +178,7 @@ const simdi = (s: Sayfa) => (aktif === s ? 'page' : undefined);
     panel.hidden = !acik;
     dugme.setAttribute('aria-expanded', String(acik));
   };
-  dugme.addEventListener('click', () => goster(panel.hidden));
+  dugme.addEventListener('click', () => goster(!!panel.hidden));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !panel.hidden) {
       goster(false);

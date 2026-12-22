@@ -7,5 +7,6 @@ const site = process.env.SITE_URL ?? (vercel ? `https://${vercel}` : 'http://loc
 export default defineConfig({
   site,
   trailingSlash: 'always',
+  devToolbar: { enabled: false },
   build: { inlineStylesheets: 'always' },
 });

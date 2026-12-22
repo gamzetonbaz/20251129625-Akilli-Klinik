@@ -28,7 +28,7 @@ const gunYazi = d.ilk.gun === YARIN ? `${m.yarin}, ${gun}` : dil === 'tr' ? gun.
   ))}</ul>
 </article>
 <style>
-  .kart { position: relative; padding: 18.5px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-kart); background: var(--beyaz); transition: border-color var(--gecis), transform var(--gecis); }
+  .kart { position: relative; padding: 18.5px 18.5px 21px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-kart); background: var(--beyaz); transition: border-color var(--gecis), transform var(--gecis); }
   .kart:hover { border-color: var(--erik); }
   .ust { display: flex; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--cizgi); }
   .foto { flex: none; width: 72px; height: 72px; border-radius: 16px; object-fit: cover; }
@@ -48,7 +48,7 @@ const gunYazi = d.ilk.gun === YARIN ? `${m.yarin}, ${gun}` : dil === 'tr' ? gun.
   .saat[aria-pressed='true'] { border-color: var(--seftali); background: var(--seftali); }
   .saat:disabled { border-color: var(--pasif-zemin); background: var(--pasif-zemin); color: var(--pasif-yazi); cursor: not-allowed; }
   /* Çip */
-  .cip { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 16px; border: 1.5px solid var(--kenarlik); border-radius: var(--kose-tam); background: var(--beyaz); font: 600 15.5px / 22px var(--font-metin); color: var(--metin); transition: background var(--gecis), border-color var(--gecis); }
+  .cip { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 17px; border: 1.5px solid var(--kenarlik); border-radius: var(--kose-tam); background: var(--beyaz); font: 600 15.5px / 22px var(--font-metin); color: var(--metin); transition: background var(--gecis), border-color var(--gecis); }
   .cip:hover { border-color: var(--erik); background: var(--acik-mor); }
   .cip[aria-pressed='true'] { border-color: var(--erik); background: var(--erik); color: var(--beyaz); }
   .cipler { display: flex; flex-wrap: wrap; gap: 8px; }
