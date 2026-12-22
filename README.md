@@ -70,7 +70,7 @@ Takvimde "bugün" 21 Aralık 2026 olarak sabittir. Böylece "Yarın, 22 Aralık 
 
 | Ölçüt | Nerede |
 | --- | --- |
-| **1. Tasarıma sadakat** | 12 kolon x 65 px, 30 px ara, 1110 px içerik ve tüm HEX, punto değerleri `src/styles/tokens.css` |
+| **1. Tasarıma sadakat** | Yerleşim PSD katmanlarına göre ölçüldü (aşağıda Test bölümü); 12 kolon x 65 px, 30 px ara, 1110 px içerik ve tüm HEX, punto değerleri `src/styles/tokens.css` |
 | **2. Stil rehberi** | Değişkenler `tokens.css`; buton durumları `src/components/Buton.astro`; form durumları `global.css`; ortak parçalar `src/components/` |
 | **3. Sayfalar, menü, dil** | Menü ve hamburger `Header.astro`; etkin sayfa `aria-current="page"`; dil bağlantısı aynı sayfanın diğer dilini açar (`src/i18n/index.ts`); iletişim formu `Iletisim.astro` doğrular ve [Web3Forms](https://web3forms.com) ile e-posta olarak gönderir, servis adresi ve anahtarı `src/data/site.ts`; 404 `Yok.astro` |
 | **4. Responsive** | Stiller önce mobil yazıldı, 768 ve 1200 px'te genişler; mobil sekme çubuğu `SekmeCubugu.astro` |
@@ -79,10 +79,13 @@ Takvimde "bugün" 21 Aralık 2026 olarak sabittir. Böylece "Yarın, 22 Aralık 
 | **7. Performans, SEO, GEO** | Sayfaya özel başlık ve açıklama, OG ve JSON-LD `Sayfa.astro`; `src/pages/` içinde `sitemap.xml`, `robots.txt`, `llms.txt`; WebP görseller `astro:assets` ile |
 | **8. Yayın** | GitHub Pages'te yayında, `main` dalına gelen her commit siteyi günceller (`.github/workflows/pages.yml`). Kaynak kod ve commit geçmişi bu depoda |
 
+### İletişim formu
+
+Site statik olduğu için mesajı e-postaya Web3Forms çevirir. Koddaki anahtar gizli değildir, yalnızca bu forma mesaj bırakmaya yarar. Ücretsiz planın sınırı ayda 250 mesajdır.
+
 ### Eksik kalanlar
 
 - Tanıtım videosu henüz yok.
-- İletişim formu mesajı gerçekten gönderir. Site statik olduğu için e-postaya çevirme işini Web3Forms yapar. Koddaki anahtar gizli değildir, yalnızca bu forma mesaj bırakmaya yarar. Ücretsiz planın sınırı ayda 250 mesajdır.
 - Randevu formu gerçek kayıt oluşturmaz.
 
 ## 3D nesneler
@@ -93,7 +96,7 @@ Takvimde "bugün" 21 Aralık 2026 olarak sabittir. Böylece "Yarın, 22 Aralık 
 
 ## Test
 
-22 Aralık 2026'da canlı adreste, Lighthouse'un varsayılan mobil ayarıyla ölçüldü.
+22 Aralık 2026'da canlı adreste, Lighthouse'un varsayılan mobil ayarıyla 13 sayfa ölçüldü: ana sayfa, doktorlar, doktor detayı, branşlar, randevu al, görüntülü görüşme, sonuçlarım, hesabım, kurumsal, iletişim ve üç İngilizce sayfa. Hepsinde dört puan da 100 çıktı. Zorunlu sayfalar:
 
 | Sayfa | Performans | Erişilebilirlik | En iyi uygulamalar | SEO |
 | --- | --- | --- | --- | --- |
@@ -103,7 +106,14 @@ Takvimde "bugün" 21 Aralık 2026 olarak sabittir. Böylece "Yarın, 22 Aralık 
 | [İletişim](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/iletisim/) | 100 | 100 | 100 | 100 |
 | [Home (İngilizce)](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/en/) | 100 | 100 | 100 | 100 |
 
-38 sayfanın tamamı 320, 390, 768, 1024, 1200 ve 1440 px'te Chrome ile açıldı: yatay kaydırma, kırık bağlantı ve JavaScript hatası bulunmadı, 390 px genişlikte düğme ve bağlantıların dokunma yüksekliği en az 44 px.
+Diğer denetimler, Google Chrome ile:
+
+- **Genişlik:** 38 sayfanın tamamı 320 ile 2560 px arasında 24 farklı genişlikte açıldı. Yatay kaydırma, kırık bağlantı ve JavaScript hatası yok. 390 px'te düğme ve menü bağlantıları en az 44 x 44 px.
+- **Klavye:** Tab ile bütün sayfa türleri gezildi, odak her öğede görünüyor. Menü ve branş paneli Esc ile kapanıyor, odak açan düğmeye dönüyor. Slider ok tuşlarıyla değişiyor.
+- **Karşıtlık:** Düğme, çip, saat ve menülerin normal, üzerine gelme ve basılı renkleri en az 8,2:1.
+- **Kod:** axe-core (WCAG 2.2 AA) ve html-validate taramalarında hata yok, `npm run check` temiz.
+- **PSD ölçümü:** 6 ekrandaki 444 yazı, simge ve kutu katmanının yeri site görüntüsüyle karşılaştırıldı. En büyük fark masaüstünde 2 px, mobilde 3 px.
+- **İletişim formu:** Boş alan, hatalı adres, bağlantı kesintisi ve gerçek gönderim denendi, mesaj e-posta kutusuna ulaştı.
 
 ## Kaynaklar
 
@@ -116,4 +126,4 @@ Fotoğraflar [Unsplash](https://unsplash.com/license) lisansıyla kullanıldı:
 
 Fontlar: Bricolage Grotesque (Mathieu Triay) ve Figtree (Erik Kennedy), SIL Open Font License. Lisans metinleri `public/fonts/` içinde.
 
-**Yapay zekâ kullanımı:** Sitenin kodu, 3D modelleri ve sayfa metinleri Claude Code (Anthropic) yardımıyla hazırlandı. Photoshop tasarımında da metin ve düzen için Claude'dan yararlanıldı. Yapay zekâyla üretilmiş fotoğraf yok.
+**Yapay zekâ kullanımı:** Sitenin kodu, 3D modelleri ve sayfa metinleri Claude Code (Anthropic) yardımıyla hazırlandı. Tasarım denetimi için [impeccable](https://github.com/pbakaus/impeccable) aracının `detect` komutu kullanıldı: satır uzunluğu, tek kelimelik son satırlar ve zıplayan hareket düzeltildi; krem zemin ve mor başlık uyarıları, renkler tasarımdan geldiği için uygulanmadı. Photoshop tasarımında da metin ve düzen için Claude'dan yararlanıldı. Yapay zekâyla üretilmiş fotoğraf yok.
