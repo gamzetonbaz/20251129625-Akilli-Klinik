@@ -137,7 +137,7 @@ const simdi = (s: Sayfa) => (aktif === s ? 'page' : undefined);
   .oge { display: flex; align-items: center; gap: 16px; min-height: 66px; margin-inline: -10px; padding-inline: 16px 14px; border-radius: 16px; font: 700 21px / 30px var(--font-baslik); }
   .mobil nav li { position: relative; }
   .mobil nav li:nth-child(n + 4)::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: rgb(255 255 255 / 0.16); }
-  .oge span { flex: 1; }
+  .oge span { flex: 1; padding-top: 1px; }
   .oge :global(.oge-ikon) { color: var(--seftali); }
   .mobil li .oge:hover, .mobil li .oge.aktif { background: var(--erik-acik); }
   .ara { display: flex; justify-content: space-between; min-height: 104px; margin-top: 24px; padding: 19px 20px 15px 22px; border-radius: var(--kose-kart); background: var(--seftali); color: var(--metin); }
@@ -149,8 +149,9 @@ const simdi = (s: Sayfa) => (aktif === s ? 'page' : undefined);
   .hesap-ad { flex: 1; padding-top: 5px; font-size: 15px; line-height: 22px; }
   .hesap-ad strong { display: block; font-weight: 600; font-size: 17px; line-height: 25px; }
   .cikis { display: grid; place-items: center; padding-top: 4px; min-height: 44px; font-weight: 600; font-size: 15.5px; color: var(--seftali); }
-  .yasal { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 18px; margin-top: 26px; font-size: 14px; line-height: 44px; }
+  .yasal { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 17px; margin-top: 28px; font-size: 14px; line-height: 44px; }
   .yasal a { display: block; min-width: 44px; text-align: center; }
+  .yasal li:first-child a { margin-inline: -4px; }
   @media (min-width: 768px) {
     .mobil { width: 420px; margin-left: auto; }
     .mobil::backdrop { background: rgb(42 27 61 / 0.45); }
