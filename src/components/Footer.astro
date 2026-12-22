@@ -48,6 +48,8 @@ const kolonlar = [
   .alt { display: grid; gap: var(--b1); padding-block: 14px 24px; border-top: 1px solid #534465; font-size: 14.5px; line-height: 21px; }
   .alt ul { display: flex; flex-wrap: wrap; column-gap: 15px; }
   .alt a { display: flex; align-items: center; min-width: 44px; min-height: 44px; }
+  /* Telefonda alt sekme çubuğunun arkası da koyu kalsın */
+  @media (max-width: 767px) { footer { margin-bottom: -90px; padding-bottom: 90px; } }
   @media (min-width: 768px) {
     footer { margin-top: var(--b5); }
     .ust { grid-template-columns: repeat(12, 1fr); padding-block: 56px 30px; }

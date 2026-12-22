@@ -7,7 +7,7 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 interface Props { no: number; saat: number; gorsel: ImageMetadata; alt: string; ikinci?: ImageMetadata; ikinciAlt?: string; class?: string }
 const { no, saat, gorsel, alt, ikinci, ikinciAlt = '', class: sinif } = Astro.props;
-const boyut = { widths: [360, 720, 1000], sizes: '(min-width: 1200px) 620px, 340px' };
+const boyut = { widths: [360, 720, 1000], sizes: '(min-width: 1200px) 620px, 340px', decoding: 'sync' as const };
 ---
 <div class:list={['durak', sinif]} data-durak={no} data-saat={saat}>
   <Image src={gorsel} alt={alt} {...boyut} loading={no ? 'lazy' : 'eager'} fetchpriority={no ? undefined : 'high'} data-kare="0" />

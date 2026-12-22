@@ -81,15 +81,15 @@ const ayar = { ekran: metin(dil).ana.ekran, fotolar: { hero: [h1, h2], yakin: y,
     document.addEventListener('brans-onerildi', (e) => { sahne.bransGoster((e as CustomEvent<string>).detail); uyandir(); });
 
     // Hazır görsel, yalnızca durağı ekrandayken gizlenir. Sahne o sırada aynı yeri çizer.
-    const gozcu = new IntersectionObserver((kayitlar) => kayitlar.forEach((k) => k.target.toggleAttribute('data-canli', k.isIntersecting)), { rootMargin: '60% 0px' });
+    const gozcu = new IntersectionObserver((kayitlar) => kayitlar.forEach((k) => k.target.toggleAttribute('data-canli', k.isIntersecting)), { rootMargin: '15% 0px' });
     kutular.forEach((k) => gozcu.observe(k));
     tuval.dataset.canli = '';
     simdi.dataset.canli = '';
     uyandir();
   }
 
-  // Alttaki durakların görselleri açılışı yavaşlatmadan, sayfa yüklendikten sonra iner.
-  addEventListener('load', () => setTimeout(() => kutular.forEach((k) => k.querySelectorAll('img').forEach((r) => (r.loading = 'eager'))), 1200));
+  // Alttaki görseller açılışı yavaşlatmadan, sayfa yüklendikten sonra iner.
+  addEventListener('load', () => setTimeout(() => document.querySelectorAll('img').forEach((r) => (r.loading = 'eager')), 1200));
 
   if (genis.matches) {
     const bosta = () => ('requestIdleCallback' in window ? requestIdleCallback(baslat, { timeout: 3000 }) : setTimeout(baslat, 800));
