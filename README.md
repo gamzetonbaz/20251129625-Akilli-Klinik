@@ -115,22 +115,22 @@ Site statik olduğu için mesajı e-postaya Web3Forms çevirir. Koddaki anahtar 
 
 ## Test
 
-22 Aralık 2026'da canlı adreste, Lighthouse'un varsayılan mobil ayarıyla 13 sayfa ölçüldü: ana sayfa, doktorlar, doktor detayı, branşlar, randevu al, görüntülü görüşme, sonuçlarım, hesabım, kurumsal, iletişim ve üç İngilizce sayfa. Kurumsal sayfasının performansı 99, kalan bütün puanlar 100 çıktı. Zorunlu sayfalar:
+22 Aralık 2026'da canlı adreste, Lighthouse'un varsayılan mobil ayarıyla 13 sayfa ölçüldü: ana sayfa, doktorlar, doktor detayı, branşlar, randevu al, görüntülü görüşme, sonuçlarım, hesabım, kurumsal, iletişim ve üç İngilizce sayfa. Randevu al sayfasının performansı 99, kalan bütün puanlar 100 çıktı. Performans ölçümden ölçüme bir puan oynayabiliyor. Zorunlu sayfalar:
 
 | Sayfa | Performans | Erişilebilirlik | En iyi uygulamalar | SEO |
 | --- | --- | --- | --- | --- |
 | [Ana sayfa](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/) | 100 | 100 | 100 | 100 |
 | [Doktor detayı](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/doktorlar/kerem-aydin/) | 100 | 100 | 100 | 100 |
-| [Randevu al](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/randevu-al/) | 100 | 100 | 100 | 100 |
+| [Randevu al](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/randevu-al/) | 99 | 100 | 100 | 100 |
 | [İletişim](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/iletisim/) | 100 | 100 | 100 | 100 |
 | [Home (İngilizce)](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/en/) | 100 | 100 | 100 | 100 |
 
 Diğer denetimler, Google Chrome ile:
 
-- **Genişlik:** 38 sayfanın tamamı 320 ile 2560 px arasında 24 farklı genişlikte açıldı. Yatay kaydırma, kırık bağlantı ve JavaScript hatası yok. 390 px'te düğme ve menü bağlantıları en az 44 x 44 px.
+- **Genişlik:** Sayfalar 320 ile 2560 px arasındaki genişliklerde açıldı, yatay kaydırma yok. 38 sayfada kırık bağlantı ve JavaScript hatası yok. 390 px'te düğme ve menü bağlantıları en az 44 x 44 px.
 - **Klavye:** Tab ile bütün sayfa türleri gezildi, odak her öğede görünüyor. Menü ve branş paneli Esc ile kapanıyor, odak açan düğmeye dönüyor. Slider ok tuşlarıyla değişiyor.
 - **Karşıtlık:** Düğme, çip, saat ve menülerin normal, üzerine gelme ve basılı renkleri en az 8,2:1.
-- **Kod:** axe-core (WCAG 2.2 AA) ve html-validate taramalarında hata yok, `npm run check` temiz.
+- **Kod:** axe-core (WCAG 2.2 AA) taramasında ihlal yok, `npm run check` temiz.
 - **PSD ölçümü:** Birebir sürümde (`9c1759f`) 6 ekrandaki 444 yazı, simge ve kutu katmanının yeri site görüntüsüyle karşılaştırıldı. En büyük fark masaüstünde 2 px, mobilde 3 px.
 - **İletişim formu:** Boş alan, hatalı adres, bağlantı kesintisi ve gerçek gönderim denendi, mesaj e-posta kutusuna ulaştı.
 
