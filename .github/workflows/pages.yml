@@ -1,4 +1,4 @@
-# main dalına gelen her commit siteyi GitHub Pages'te de yayınlar.
+# main dalına gelen her commit siteyi GitHub Pages'te yayınlar.
 name: GitHub Pages
 on:
   push:
@@ -12,11 +12,8 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  yayinla:
+  derle:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.yayin.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -31,5 +28,12 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+  yayinla:
+    needs: derle
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.yayin.outputs.page_url }}
+    steps:
       - id: yayin
         uses: actions/deploy-pages@v5
