@@ -3,7 +3,7 @@
 Randevu alma, görüntülü görüşme ve tahlil sonuçlarını tek yerde toplayan kurgusal bir klinik sitesi. Grafik Animasyon 1 dersinde Photoshop'ta çizdiğim web ve mobil tasarımın, Web Tasarımının Temelleri dersi için çalışan ve iki dilli (Türkçe, İngilizce) bir siteye dönüştürülmüş halidir.
 
 - **Öğrenci:** Gamze Tonbaz, 20251129625 (son hane tek, konu Akıllı Klinik)
-- **Canlı adres:** henüz yayınlanmadı, yayınlanınca buraya eklenecek
+- **Canlı adres:** https://20251129625-akilli-klinik.vercel.app
 - **Tanıtım videosu:** henüz çekilmedi, çekilince buraya eklenecek
 
 Doktorlar, hastalar, telefon ve sağlık değerleri gerçek değildir.
@@ -47,6 +47,7 @@ src/
   pages/               adresler: Türkçe kökte, İngilizce /en/ altında
   scripts/             form doğrulama, takvim, 3D modeller ve sahneler
   assets/              fotoğraflar ve 3D modellerin durağan görüntüleri
+api/iletisim.ts        iletişim formunu sunucuda denetleyen Vercel Function
 public/                fontlar, favicon, paylaşım görseli
 ```
 
@@ -71,17 +72,18 @@ Takvimde "bugün" 21 Aralık 2026 olarak sabittir. Böylece "Yarın, 22 Aralık 
 | --- | --- |
 | **1. Tasarıma sadakat** | 12 kolon x 65 px, 30 px ara, 1110 px içerik ve tüm HEX, punto değerleri `src/styles/tokens.css` |
 | **2. Stil rehberi** | Değişkenler `tokens.css`; buton durumları `src/components/Buton.astro`; form durumları `global.css`; ortak parçalar `src/components/` |
-| **3. Sayfalar, menü, dil** | Menü ve hamburger `Header.astro`; etkin sayfa `aria-current="page"`; dil bağlantısı aynı sayfanın diğer dilini açar (`src/i18n/index.ts`); iletişim formu `Iletisim.astro`; 404 `Yok.astro` |
+| **3. Sayfalar, menü, dil** | Menü ve hamburger `Header.astro`; etkin sayfa `aria-current="page"`; dil bağlantısı aynı sayfanın diğer dilini açar (`src/i18n/index.ts`); iletişim formu `Iletisim.astro`, sunucu tarafı `api/iletisim.ts`; 404 `Yok.astro` |
 | **4. Responsive** | Stiller önce mobil yazıldı, 768 ve 1200 px'te genişler; mobil sekme çubuğu `SekmeCubugu.astro` |
 | **5. Etkileşim** | Slider ve menü durumları `Ana.astro`, `Header.astro`; kart eğimi `src/scripts/egim.ts`; `prefers-reduced-motion` kuralları `global.css` ve 3D sahnelerde |
 | **6. Erişilebilirlik** | İçeriğe geç bağlantısı, sıralı başlıklar, etiketli form alanları, görünür odak, Esc ile kapanan menüler; 3D nesnelerin metin karşılığı `src/data/branslar.ts` |
 | **7. Performans, SEO, GEO** | Sayfaya özel başlık ve açıklama, OG ve JSON-LD `Sayfa.astro`; `src/pages/` içinde `sitemap.xml`, `robots.txt`, `llms.txt`; WebP görseller `astro:assets` ile |
-| **8. Yayın** | Kaynak kod ve commit geçmişi bu depoda. Canlı adres bekliyor |
+| **8. Yayın** | Vercel'de yayında, `main` dalına gelen her commit siteyi günceller. Kaynak kod ve commit geçmişi bu depoda |
 
 ### Eksik kalanlar
 
-- Site henüz canlı bir adreste değil, tanıtım videosu da yok.
-- İletişim formu alanları doğrular ve onay ekranını gösterir, fakat mesajı henüz bir sunucuya göndermez. Randevu formu da gerçek kayıt oluşturmaz.
+- Tanıtım videosu henüz yok.
+- İletişim formu mesajı sunucuya gönderir ve sunucu alanları yeniden denetler, fakat öğrenci projesi olduğu için mesajı saklamaz ve kimseye iletmez. `npm run preview` yalnızca statik dosyaları açar, formu yerelde denemek için `npm run dev` kullanılır.
+- Randevu formu gerçek kayıt oluşturmaz.
 
 ## 3D nesneler
 
