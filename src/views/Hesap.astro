@@ -1,0 +1,43 @@
+---
+import Sayfa from '../layouts/Sayfa.astro';
+import SayfaUst from '../components/SayfaUst.astro';
+import Buton from '../components/Buton.astro';
+import { metin, yol, doktorYolu, type Dil } from '../i18n';
+import { gunAdi, saatYaz } from '../data/takvim';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const m = metin(dil);
+const t = m.hesap;
+---
+<Sayfa dil={dil} aktif="hesap" baslik={t.baslik} aciklama={t.aciklama}>
+  <div class="sarmal">
+    <SayfaUst baslik={t.h1} giris={t.giris} />
+    <div class="izgara">
+      <section class="yaklasan koyu" aria-labelledby="yaklasan">
+        <h2 id="yaklasan">{m.ana.yaklasan}</h2>
+        <p class="gun">{gunAdi('2026-12-24', dil)}, {saatYaz('14.30', dil)}</p>
+        <p>{m.ana.yaklasanDoktor}</p>
+        <div><Buton tur="vurgu" href={yol('gorusme', dil)}>{m.ana.katil}</Buton><a href={doktorYolu('kerem-aydin', dil)}>{t.degistir}</a></div>
+      </section>
+      <section class="kart" aria-labelledby="yakinlar"><h2 id="yakinlar">{t.yakinlar}</h2><ul>{t.yakinListe.map(([ad, not]) => <li><span class="harf" aria-hidden="true">{ad[0]}</span><p><strong>{ad}</strong><small>{not}</small></p></li>)}</ul></section>
+      <section class="kart" aria-labelledby="tercihler"><h2 id="tercihler">{t.tercihler}</h2><label class="onay"><input type="checkbox" role="switch" checked />{t.sms}</label><label class="onay"><input type="checkbox" role="switch" checked />{t.eposta}</label></section>
+    </div>
+  </div>
+</Sayfa>
+<style>
+  .izgara { display: grid; gap: 16px; }
+  .kart, .yaklasan { padding: 24px; border-radius: 28px; }
+  .kart { border: 1.5px solid var(--cizgi); background: var(--beyaz); }
+  .kart h2 { margin-bottom: 12px; font-size: 24px; line-height: 32px; }
+  .yaklasan { background: var(--erik); color: var(--beyaz); }
+  .yaklasan h2 { font: 400 16px / 24px var(--font-metin); color: var(--beyaz); }
+  .gun { font: 700 24px / 34px var(--font-baslik); }
+  .yaklasan div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 20px; }
+  .yaklasan div > a:last-child { display: flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  li { display: flex; align-items: center; gap: 14px; padding-block: 8px; }
+  .harf { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--acik-seftali); font: 700 21px / 30px var(--font-baslik); color: var(--erik); }
+  li strong, li small { display: block; line-height: 23px; }
+  li strong { font-weight: 600; }
+  li small { font-size: 15px; color: var(--gri); }
+  @media (min-width: 768px) { .izgara { grid-template-columns: 1fr 1fr; gap: var(--ara); } .yaklasan { grid-column: 1 / -1; padding: 32px; } .kart { padding: 28px 32px; } }
+</style>

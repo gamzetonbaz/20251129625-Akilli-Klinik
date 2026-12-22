@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import Sayfa from '../layouts/Sayfa.astro';
+import SayfaUst from '../components/SayfaUst.astro';
+import Buton from '../components/Buton.astro';
+import Icon from '../components/Icon.astro';
+import { metin, yol, type Dil } from '../i18n';
+import foto from '../assets/img/goruntulu-gorusme.png';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const m = metin(dil);
+const t = m.gorusme;
+---
+<Sayfa dil={dil} aktif="gorusme" baslik={t.baslik} aciklama={t.aciklama}>
+  <div class="sarmal">
+    <SayfaUst baslik={t.h1} giris={t.giris} />
+    <div class="ust">
+      <Image src={foto} alt={m.ana.gorusAlt} widths={[350, 540]} sizes="(min-width: 768px) 540px, 100vw" loading="eager" fetchpriority="high" class="foto" />
+      <div>
+        <ol>{m.ana.adimlar.map(([b, a], i) => <li><span aria-hidden="true">{i + 1}</span><div><h2>{b}</h2><p>{a}</p></div></li>)}</ol>
+        <Buton ikon="gorusme" href={`${yol('randevu', dil)}?tur=goruntulu`}>{t.al}</Buton>
+      </div>
+    </div>
+    <div class="alt">
+      <section class="gerek" aria-labelledby="gerek"><h2 id="gerek">{t.gerekenler}</h2><ul>{t.gerekenListe.map((g) => <li><Icon ad="onay" boyut={22} />{g}</li>)}</ul></section>
+      <section class="acil" aria-labelledby="acil"><h2 id="acil">{t.acil}</h2><p>{t.acilMetin}</p></section>
+    </div>
+  </div>
+</Sayfa>
+<style>
+  .ust, .alt { display: grid; gap: var(--b3); }
+  .foto { width: 100%; border-radius: var(--kose-panel); }
+  ol { display: grid; gap: 28px; margin-bottom: 32px; }
+  ol li { display: flex; gap: 16px; }
+  ol span { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--acik-mor); font: 700 20px / 29px var(--font-baslik); color: var(--erik); }
+  ol h2 { font: 600 18.5px / 27px var(--font-metin); color: var(--metin); }
+  ol p { font-size: 16px; line-height: 25px; color: var(--gri); }
+  .alt { margin-top: var(--b4); }
+  .alt section { padding: 24px 28px 28px; border-radius: 28px; }
+  .alt h2 { margin-bottom: 10px; font-size: 24px; line-height: 32px; }
+  .gerek { border: 1.5px solid var(--cizgi); background: var(--beyaz); }
+  .gerek li { display: flex; gap: 10px; padding-block: 7px; font-size: 16.5px; line-height: 24px; }
+  .gerek :global(svg) { flex: none; color: var(--yesil); }
+  .acil { background: var(--acik-seftali); }
+  .acil h2 { color: var(--metin); }
+  @media (min-width: 768px) { .ust { grid-template-columns: 1fr 1fr; align-items: center; gap: var(--ara); } .alt { grid-template-columns: 1fr 1fr; gap: var(--ara); } }
+  @media (min-width: 1200px) { .ust { grid-template-columns: 540px 1fr; gap: 60px; } .alt { grid-template-columns: 635px 445px; margin-top: 72px; } }
+</style>

@@ -1,0 +1,38 @@
+---
+import Sayfa from '../layouts/Sayfa.astro';
+import SayfaUst from '../components/SayfaUst.astro';
+import Sorular from '../components/Sorular.astro';
+import { metin, yol, type Dil } from '../i18n';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const m = metin(dil);
+const t = m.kurumsal;
+const icerik = [['hakkimizda', t.hakkinda], ['sss', t.sss], ['kvkk', t.kvkk], ['cerez', t.cerez], ['erisim', t.erisim]];
+const sema = [{ '@type': 'FAQPage', mainEntity: t.sorular.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) }];
+---
+<Sayfa dil={dil} aktif="kurumsal" baslik={t.baslik} aciklama={t.aciklama} sema={sema}>
+  <div class="sarmal">
+    <SayfaUst baslik={t.h1} giris={t.giris} />
+    <div class="izgara">
+      <nav aria-label={t.h1}><ul>{icerik.map(([id, ad]) => <li><a href={`#${id}`}>{ad}</a></li>)}<li><a href={yol('iletisim', dil)}>{m.altbilgi.iletisim}</a></li></ul></nav>
+      <div>
+        <section id="hakkimizda"><h2>{t.hakkinda}</h2>{t.hakkindaMetin.map((p) => <p>{p}</p>)}</section>
+        <section id="sss"><h2>{t.sss}</h2><Sorular sorular={t.sorular} /></section>
+        <section id="kvkk"><h2>{t.kvkk}</h2><p>{t.kvkkMetin}</p></section>
+        <section id="cerez"><h2>{t.cerez}</h2><p>{t.cerezMetin}</p></section>
+        <section id="erisim"><h2>{t.erisim}</h2><p>{t.erisimMetin}</p></section>
+      </div>
+    </div>
+  </div>
+</Sayfa>
+<style>
+  .izgara { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  nav ul { padding: 10px; border-radius: var(--kose-kart); background: var(--acik-mor); }
+  nav a { display: flex; align-items: center; min-height: 48px; padding-inline: 16px; border-radius: var(--kose); font-weight: 600; color: var(--erik); transition: background var(--gecis); }
+  nav a:hover { background: var(--beyaz); }
+  section + section { margin-top: 44px; }
+  h2 { margin-bottom: 14px; font-size: 26px; line-height: 32px; }
+  section > p { max-width: 65ch; }
+  section > p + p { margin-top: 14px; }
+  @media (min-width: 1200px) { .izgara { grid-template-columns: 255px 730px; justify-content: space-between; } nav ul { position: sticky; top: 112px; } h2 { font-size: 30px; line-height: 36px; } section + section { margin-top: 58px; } }
+</style>

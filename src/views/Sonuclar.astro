@@ -1,0 +1,43 @@
+---
+import Sayfa from '../layouts/Sayfa.astro';
+import SayfaUst from '../components/SayfaUst.astro';
+import { metin, type Dil } from '../i18n';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const m = metin(dil);
+const t = m.sonuclar;
+---
+<Sayfa dil={dil} aktif="sonuclar" baslik={t.baslik} aciklama={t.aciklama}>
+  <div class="sarmal">
+    <SayfaUst baslik={t.h1} giris={t.giris} />
+    <section class="kart" aria-labelledby="tahliller">
+      <div class="ust"><div><h2 id="tahliller">{m.ana.tahlil}</h2><p class="gri">{m.ana.tahlilTarih}</p></div><p class="rozet">{m.ana.normal}</p></div>
+      <table>
+        <caption class="gizli-metin">{t.tahliller}</caption>
+        <thead><tr><th scope="col">{t.tahlil}</th><th scope="col">{t.sonuc}</th><th scope="col">{t.aralik}</th></tr></thead>
+        <tbody>{t.satirlar.map(([a, s, r]) => <tr><th scope="row">{a}</th><td class="kalin">{s}</td><td>{r}</td></tr>)}</tbody>
+      </table>
+    </section>
+    <div class="iki">
+      {[[t.receteler, t.receteListe], [t.gecmis, t.gecmisListe]].map(([baslik, liste]) => (
+        <section class="kart"><h2>{baslik}</h2><ul>{(liste as string[][]).map(([tarih, ad, not]) => <li><strong>{ad}</strong><span>{not}</span><small>{tarih}</small></li>)}</ul></section>
+      ))}
+    </div>
+  </div>
+</Sayfa>
+<style>
+  .kart { padding: 22px 20px; border: 1.5px solid var(--cizgi); border-radius: 28px; background: var(--beyaz); }
+  h2 { font-size: 24px; line-height: 32px; }
+  .ust { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .rozet { padding: 5px 21px; border-radius: var(--kose-tam); background: var(--yesil-zemin); font-weight: 600; font-size: 14px; line-height: 20px; color: #17654b; }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 24px; }
+  th, td { padding: 13px 8px 13px 0; border-top: 1px solid var(--cizgi); text-align: left; font-weight: 400; }
+  thead th { border: 0; font-size: 14px; color: var(--gri); }
+  td.kalin { font-weight: 600; }
+  .iki { display: grid; gap: 16px; margin-top: 16px; }
+  li { display: grid; padding-block: 13px; }
+  li + li { border-top: 1px solid var(--cizgi); }
+  li strong { font-weight: 600; }
+  li span, li small { font-size: 15px; line-height: 22px; color: var(--gri); }
+  @media (min-width: 768px) { .kart { padding: 28px 32px; } .iki { grid-template-columns: 1fr 1fr; gap: var(--ara); margin-top: var(--ara); } }
+</style>
