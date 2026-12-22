@@ -1,0 +1,31 @@
+---
+// Stil rehberi: 24 px kutu, 1,8 px çizgi, yuvarlak uç.
+const yollar = {
+  randevu: '<rect x="4" y="5.5" width="16" height="14.5" rx="1.5"/><path d="M4 10h16M8.5 3v4.5M15.5 3v4.5"/>',
+  gorusme: '<rect x="2.5" y="6.5" width="13" height="11" rx="1.5"/><path d="m15.5 11 5.5-3.5v9L15.5 13"/>',
+  sonuc: '<path d="M6 3h8l4.5 4.5V21H6z"/><path d="M9.5 12h5.500M9.500 16h5.500"/>',
+  doktor: '<path d="M7 3.500H4.500V9a4.500 4.500 0 0 0 9 0V3.500H11"/><path d="M9 13.500v2a5 5 0 0 0 10 0V13"/><circle cx="19" cy="11" r="2"/>',
+  brans: '<path d="M12 4v7M5.500 16v-5h13v5"/><rect x="3.500" y="16" width="4" height="4"/><rect x="16.500" y="16" width="4" height="4"/>',
+  hatirlat: '<path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15zM10 21h4"/>',
+  ara: '<circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  kapat: '<path d="m6 6 12 12M18 6 6 18"/>',
+  telefon: '<path d="M5 4h3.500l2 5-2.500 1.500a11 11 0 0 0 5.500 5.500l1.500-2.500 5 2V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  kisi: '<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500a7.500 7.500 0 0 1 15 0"/>',
+  konum: '<path d="M12 21.500c4.500-4.500 7-8 7-11.500a7 7 0 0 0-14 0c0 3.500 2.500 7 7 11.500z"/><circle cx="12" cy="10" r="2.500"/>',
+  saat: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3 2"/>',
+  ev: '<path d="m3.500 11 8.500-7.500 8.500 7.500M6 9.500V20.500h12V9.500M10 20.500v-6h4v6"/>',
+  kod: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.500v2.500M20 14v3M14 20h2.500M19.500 20h.5"/>',
+  onay: '<path d="m5 12.500 4.500 4.500L19.500 7"/>',
+  bilgi: '<circle cx="12" cy="12" r="8.500"/><path d="M12 11.500v4.500M12 8h.01"/>',
+  asagi: '<path d="m5 9 7 7 7-7"/>',
+  sag: '<path d="m9 5 7 7-7 7"/>',
+  sol: '<path d="m15 5-7 7 7 7"/>',
+  ok: '<path d="M4 12h16M14 6l6 6-6 6"/>',
+  eposta: '<rect x="3" y="5.500" width="18" height="13.500" rx="1.500"/><path d="m3.500 7 8.500 6.500L20.500 7"/>',
+} as const;
+export type IkonAdi = keyof typeof yollar;
+interface Props { ad: IkonAdi; boyut?: number; class?: string }
+const { ad, boyut = 24, class: sinif } = Astro.props;
+---
+<svg class={sinif} width={boyut} height={boyut} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={yollar[ad]} />

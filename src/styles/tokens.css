@@ -1,0 +1,89 @@
+/* Stil rehberi (stil_rehberi.psd). Renk, yazı, boşluk ve köşe değerleri yalnızca burada tanımlanır. */
+:root {
+  /* Ana */
+  --erik: #4a2c6d;
+  --koyu-erik: #371f54;
+  /* İkincil */
+  --seftali: #ffb38a;
+  --acik-seftali: #ffe3d2;
+  --acik-mor: #efe8f2;
+  /* Nötr */
+  --metin: #2a1b3d;
+  --gri: #6b6078;
+  --cizgi: #ddd2e2;
+  --zemin: #fbf8f4;
+  --beyaz: #ffffff;
+  /* Durum */
+  --yesil: #1f7a5c;
+  --yesil-zemin: #dcefe6;
+  --kirmizi: #b23a2e;
+  /* PSD katmanlarından: form kenarlığı ve pasif durum */
+  --kenarlik: #a99bb8;
+  --pasif-zemin: #e5deea;
+  --pasif-yazi: #8b8097;
+  --erik-acik: #5f4084;
+
+  --font-baslik: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif;
+  --font-metin: 'Figtree', 'Segoe UI', sans-serif;
+
+  /* Punto / satır aralığı. Önce mobil değerler, masaüstü aşağıda. */
+  --h1: 30px;
+  --h1-satir: 36px;
+  --h2: 21px;
+  --h2-satir: 27px;
+  --h3: 18.5px;
+  --h3-satir: 24px;
+  --govde: 16px;
+  --govde-satir: 24px;
+  --buton: 17px;
+  --buton-satir: 25px;
+  --kucuk: 14px;
+  --kucuk-satir: 21px;
+
+  /* Boşluk adımları: 8, 16, 24, 48, 90 */
+  --b1: 8px;
+  --b2: 16px;
+  --b3: 24px;
+  --b4: 48px;
+  --b5: 90px;
+
+  /* Köşeler */
+  --kose-kucuk: 12px;
+  --kose: 14px;
+  --kose-kart: 22px;
+  --kose-panel: 32px;
+  --kose-tam: 999px;
+
+  /* Grid: mobilde 20 px kenar, masaüstünde 12 kolon x 65 px, 30 px ara, 1110 px içerik */
+  --icerik: 1110px;
+  --kenar: 20px;
+  --ara: 30px;
+
+  --gecis: 180ms ease;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --kenar: 40px;
+    --h1: 48px;
+    --h1-satir: 54px;
+    --h2: 34px;
+    --h2-satir: 41px;
+    --h3: 24px;
+    --h3-satir: 30px;
+    --govde: 18px;
+    --govde-satir: 28px;
+    --kucuk: 14.5px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --h1: 72px;
+    --h1-satir: 78px;
+    --h2: 40px;
+    --h2-satir: 47px;
+    --h3: 26px;
+    --h3-satir: 31px;
+  }
+}
