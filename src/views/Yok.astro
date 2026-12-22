@@ -1,0 +1,31 @@
+---
+import Sayfa from '../layouts/Sayfa.astro';
+import Buton from '../components/Buton.astro';
+import { metin, yol, type Dil } from '../i18n';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const t = metin(dil).yok;
+---
+<Sayfa dil={dil} baslik={t.baslik} aciklama={t.aciklama} dizin={false} adres={{ tr: '/404.html', en: '/en/404/' }}>
+  <slot name="head" slot="head" />
+  <section class="sarmal">
+    <!-- Takvimde olmayan gün: seçili gün kutusunda 404 -->
+    <div class="takvim" aria-hidden="true">{Array.from({ length: 21 }, (_, i) => <span class:list={{ secili: i === 10 }}>{i === 10 ? '404' : ''}</span>)}</div>
+    <div>
+      <h1>{t.h1}</h1>
+      <p>{t.metin}</p>
+      <div class="dugmeler"><Buton href={yol('ana', dil)}>{t.ana}</Buton><Buton tur="ikincil" ikon="doktor" href={yol('doktorlar', dil)}>{t.doktor}</Buton></div>
+    </div>
+  </section>
+</Sayfa>
+<style>
+  section { display: grid; gap: 32px; align-items: center; padding-block: 24px 16px; }
+  .takvim { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; padding: 22px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-panel); background: var(--beyaz); }
+  .takvim span { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--kose-kucuk); background: var(--acik-mor); }
+  .takvim .secili { z-index: 1; background: var(--erik); color: var(--seftali); font: 700 28px / 1 var(--font-baslik); transform: scale(2.1) rotate(-6deg); }
+  .takvim .secili { font-size: clamp(14px, 4.4vw, 20px); }
+  p { max-width: 480px; margin-top: 14px; color: var(--gri); }
+  .dugmeler { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 28px; }
+  @media (min-width: 768px) { section { grid-template-columns: 1fr 1fr; gap: var(--ara); padding-block: 72px 24px; } }
+  @media (min-width: 1200px) { section { grid-template-columns: 540px 1fr; gap: 60px; } h1 { font-size: 56px; line-height: 62px; } }
+</style>

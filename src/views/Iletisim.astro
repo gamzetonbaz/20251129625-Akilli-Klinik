@@ -1,0 +1,86 @@
+---
+import Sayfa from '../layouts/Sayfa.astro';
+import SayfaUst from '../components/SayfaUst.astro';
+import Buton from '../components/Buton.astro';
+import Icon from '../components/Icon.astro';
+import IkonKare from '../components/IkonKare.astro';
+import KvkkOnay from '../components/KvkkOnay.astro';
+import { metin, type Dil } from '../i18n';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const m = metin(dil);
+const t = m.iletisim;
+---
+<Sayfa dil={dil} aktif="iletisim" baslik={t.baslik} aciklama={t.aciklama}>
+  <div class="sarmal">
+    <SayfaUst baslik={t.h1} giris={t.giris} />
+    <div class="izgara">
+      <div>
+        <form novalidate data-iletisim data-hata={JSON.stringify(m.hata)}>
+          <div class="alan"><label for="ad">{t.ad}</label><input class="kutu" id="ad" name="ad" autocomplete="name" placeholder={t.adOrnek} data-kural="ad" aria-describedby="ad-hata" required /><p class="hata" id="ad-hata" aria-live="polite"></p></div>
+          <div class="alan"><label for="eposta">{t.eposta}</label><input class="kutu" id="eposta" name="eposta" type="email" autocomplete="email" placeholder={t.epostaOrnek} data-kural="eposta" aria-describedby="eposta-hata" required /><p class="hata" id="eposta-hata" aria-live="polite"></p></div>
+          <div class="alan genis"><label for="konu">{t.konu}</label><select class="kutu" id="konu" name="konu" data-kural="konu" aria-describedby="konu-hata" required><option value="">{t.konuSec}</option>{t.konular.map((k) => <option>{k}</option>)}</select><p class="hata" id="konu-hata" aria-live="polite"></p></div>
+          <div class="alan genis"><label for="mesaj">{t.mesaj}</label><textarea class="kutu" id="mesaj" name="mesaj" rows="5" placeholder={t.mesajOrnek} data-kural="mesaj" aria-describedby="mesaj-hata" required></textarea><p class="hata" id="mesaj-hata" aria-live="polite"></p></div>
+          <div class="genis"><KvkkOnay dil={dil} id="kvkk" /></div>
+          <div class="genis gonder"><Buton type="submit">{t.gonder}</Buton></div>
+        </form>
+        <div class="tamam" data-tamam hidden><span><Icon ad="onay" boyut={32} /></span><h2 tabindex="-1">{t.tamam}</h2><p>{t.tamamMetin}</p><Buton tur="ikincil" data-yeni>{t.yeni}</Buton></div>
+      </div>
+      <aside>
+        <section class="bilgi koyu" aria-labelledby="ulasim">
+          <h2 id="ulasim">{t.ulasim}</h2>
+          <dl>
+            <div><IkonKare ad="konum" boyut={48} /><div><dt>{t.adres}</dt><dd>{t.adresMetin}</dd></div></div>
+            <div><IkonKare ad="telefon" boyut={48} /><div><dt>{t.telefon}</dt><dd><a href="tel:08500000000">0850 000 00 00</a></dd></div></div>
+            <div><IkonKare ad="saat" boyut={48} /><div><dt>{t.calisma}</dt><dd>{m.altbilgi.saatler}</dd></div></div>
+          </dl>
+        </section>
+        <section class="nasil" aria-labelledby="nasil"><h2 id="nasil">{t.nasil}</h2><p>{t.nasilMetin}</p></section>
+      </aside>
+    </div>
+  </div>
+</Sayfa>
+<style>
+  .izgara { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  form { display: grid; gap: 18px 31px; }
+  .gonder :global(.buton) { width: 100%; }
+  .tamam { display: grid; justify-items: start; gap: 12px; padding: 28px 24px; border-radius: var(--kose-panel); background: var(--yesil-zemin); }
+  .tamam span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--yesil); color: var(--beyaz); }
+  .tamam h2 { font-size: 26px; line-height: 31px; outline: none; }
+  .bilgi { padding: 26px 28px 32px; border-radius: var(--kose-panel); background: var(--erik); color: var(--beyaz); }
+  .bilgi h2 { font-size: 26px; line-height: 31px; color: var(--beyaz); }
+  dl { display: grid; gap: 24px; margin-top: 21px; }
+  dl > div { display: flex; align-items: center; gap: 16px; }
+  dt { font-size: 14.5px; line-height: 21px; }
+  dd { font-weight: 600; font-size: 17px; line-height: 23px; }
+  dd a { display: inline-block; padding-block: 6px; }
+  dd a:hover { color: var(--seftali); }
+  .nasil { margin-top: 20px; padding: 22px 30px 26px; border-radius: 28px; background: var(--acik-seftali); font-size: 16.5px; line-height: 26px; }
+  .nasil h2 { margin-bottom: 8px; font-size: 22px; line-height: 32px; color: var(--metin); }
+  @media (min-width: 768px) {
+    form { grid-template-columns: 1fr 1fr; }
+    .genis { grid-column: 1 / -1; }
+    .gonder :global(.buton) { width: auto; }
+  }
+  @media (min-width: 1200px) { .izgara { grid-template-columns: 635px 350px; justify-content: space-between; } }
+</style>
+<script>
+  import { canliDogrula, dogrula } from '../scripts/dogrula';
+  const form = document.querySelector<HTMLFormElement>('[data-iletisim]')!;
+  const tamam = document.querySelector<HTMLElement>('[data-tamam]')!;
+  const hatalar = JSON.parse(form.dataset.hata!);
+  canliDogrula(form, hatalar);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!dogrula(form, hatalar)) return;
+    form.hidden = true;
+    tamam.hidden = false;
+    tamam.querySelector('h2')!.focus();
+  });
+  tamam.querySelector('[data-yeni]')!.addEventListener('click', () => {
+    form.reset();
+    tamam.hidden = true;
+    form.hidden = false;
+    form.querySelector('input')!.focus();
+  });
+</script>
