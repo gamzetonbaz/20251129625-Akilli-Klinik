@@ -1,6 +1,6 @@
-# Akıllı Klinik
+# Gamzeli Klinik
 
-Randevu alma, görüntülü görüşme ve tahlil sonuçlarını tek yerde toplayan kurgusal bir klinik sitesi. Grafik Animasyon 1 dersinde Photoshop'ta çizdiğim web ve mobil tasarımın, Web Tasarımının Temelleri dersi için çalışan ve iki dilli (Türkçe, İngilizce) bir siteye dönüştürülmüş halidir.
+Randevu alma, görüntülü görüşme ve tahlil sonuçlarını tek yerde toplayan kurgusal bir akıllı klinik sitesi. Grafik Animasyon 1 dersinde Photoshop'ta çizdiğim web ve mobil tasarımın, Web Tasarımının Temelleri dersi için çalışan ve iki dilli (Türkçe, İngilizce) bir siteye dönüştürülmüş halidir.
 
 - **Öğrenci:** Gamze Tonbaz, 20251129625 (son hane tek, konu Akıllı Klinik)
 - **Canlı adres:** https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/
@@ -61,6 +61,8 @@ public/                fontlar, favicon, paylaşım görseli
 | `mobil.psd`, 3 ekran | aynı sayfaların 390 px görünümü ve açık menü |
 | `stil_rehberi.psd` | `src/styles/tokens.css` |
 | Layer Comps | menü açık ve kapalı, buton hover, slider 1 ve 2 |
+
+Klinik adı tasarımın ilk hâlinde Akıllı Klinik'ti, 22 Aralık 2026'da Gamzeli Klinik oldu. Logo Photoshop dosyalarının yeni kopyalarında (`web-gamzeli.psd`, `mobil-gamzeli.psd`, `stil_rehberi-gamzeli.psd`) da değiştirildi, yerleşim aynı kaldı. Depo adı ve adres eski adı taşır.
 
 Tasarımda olmayıp eklenenler: iletişim, 404, doktorlar, branşlar, görüntülü görüşme, sonuçlarım, hesabım ve kurumsal sayfaları, dil bağlantısı ve 3D nesneler. Hepsi aynı stil rehberini kullanır. 3D nesneler tasarımın yerleşimini, renklerini ve bölüm sırasını değiştirmez.
 
