@@ -1,6 +1,6 @@
 ---
 import Sayfa from '../layouts/Sayfa.astro';
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import takvim3d from '../assets/3d/takvim.png';
 import Buton from '../components/Buton.astro';
 import Icon from '../components/Icon.astro';
@@ -17,11 +17,13 @@ const { dil } = Astro.props;
 const m = metin(dil);
 const r = m.randevu;
 const ilk = doktorBul('nihat-ergun')!;
+// Tarayıcıda değişen küçük fotoğraf da WebP olsun (72 px, ekran yoğunluğu 2)
+const fotolar = await Promise.all(doktorlar.map(async (d) => (d.foto ? (await getImage({ src: d.foto, width: 144, height: 144, format: 'webp' })).src : null)));
 const veri = {
   dil, anaSayfa: yol('ana', dil), hata: m.hata, oneri: r.oneri, oneriGec: r.oneriGec, sonraki: r.sonraki, devam: r.devam, onayla: r.onayla,
   turler: { klinikte: m.ortak.klinikte, goruntulu: m.ortak.goruntulu }, yakin: r.kisiler[2][1],
   branslar: Object.fromEntries(branslar.map((b) => [b.id, b[dil]])),
-  doktorlar: doktorlar.map((d) => ({ id: d.id, ad: d.ad, brans: d.brans, saatler: d.saatler, dolu: d.dolu, secili: d.secili, unvan: d.unvan[dil], foto: d.foto?.src ?? null, harf: basHarf(d.ad) })),
+  doktorlar: doktorlar.map((d, i) => ({ id: d.id, ad: d.ad, brans: d.brans, saatler: d.saatler, dolu: d.dolu, secili: d.secili, unvan: d.unvan[dil], foto: fotolar[i], harf: basHarf(d.ad) })),
 };
 const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru], ['brans', 'brans', r.ozetBrans], ['doktor', 'randevu', r.ozetDoktor]] as const;
 ---
@@ -64,7 +66,7 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
 
         <div data-adim="2" hidden>
           <h2 tabindex="-1">{r.doktorSec}</h2>
-          <div class="doktor"><img src={ilk.foto!.src} alt={ilk.ad} width="72" height="72" data-foto /><span class="harf" aria-hidden="true" data-harf hidden></span><p><strong data-doktor-ad>{ilk.ad}</strong><span data-doktor-unvan>{ilk.unvan[dil]}</span></p></div>
+          <div class="doktor"><img src={fotolar[doktorlar.indexOf(ilk)]!} alt={ilk.ad} width="72" height="72" data-foto /><span class="harf" aria-hidden="true" data-harf hidden></span><p><strong data-doktor-ad>{ilk.ad}</strong><span data-doktor-unvan>{ilk.unvan[dil]}</span></p></div>
           <div class="takvim-kart"><Takvim doktor={ilk} dil={dil} /></div>
           <p class="hata" role="alert" data-saat-hata></p>
         </div>

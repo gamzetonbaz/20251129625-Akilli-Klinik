@@ -31,7 +31,7 @@ export interface Doktor {
 
 const SAATLER = ['09.30', '11.00', '13.00', '14.30', '16.00', '17.30'];
 const klinik = (yil: string, tr: string, en: string) => ({
-  yil: { tr: `${yil} - bugün`, en: `${yil} - today` },
+  yil: { tr: `${yil} - bugün`, en: `${yil} - present` },
   yer: { tr: `Akıllı Klinik, ${tr}`, en: `Akıllı Klinik, ${en}` },
 });
 const hastane = (yil: string) => ({
@@ -138,7 +138,7 @@ export const doktorlar: Doktor[] = [
     diller: { tr: 'Türkçe', en: 'Turkish' },
     tanitim: {
       tr: 'Göz muayenesi ve numara takibi yapıyor. Muayenede damla kullanılabilir, o gün araç kullanmamanı önerir.',
-      en: 'Does eye exams and prescription checks. Drops may be used, so he suggests not driving on the day.',
+      en: 'Does eye exams and prescription checks. Drops may be used, so it is best not to drive on the day.',
     },
     alanlar: {
       tr: ['Göz muayenesi', 'Göz kuruluğu', 'Göz tansiyonu', 'Kontakt lens', 'Katarakt takibi', 'Çocuklarda göz'],

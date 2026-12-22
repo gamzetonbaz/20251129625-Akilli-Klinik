@@ -25,6 +25,7 @@ const t = metin(dil).yok;
   .takvim span { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--kose-kucuk); background: var(--acik-mor); }
   .takvim .secili { z-index: 1; background: var(--erik); color: var(--seftali); font: 700 28px / 1 var(--font-baslik); transform: translateZ(60px) scale(1.9) rotate(-6deg); box-shadow: 0 5px 0 var(--koyu-erik); }
   .takvim .secili { font-size: clamp(14px, 4.4vw, 20px); }
+  @media (max-width: 767px) { .takvim { max-width: 460px; } }
   p { max-width: 480px; margin-top: 14px; color: var(--gri); }
   .dugmeler { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 28px; }
   @media (min-width: 768px) { section { grid-template-columns: 1fr 1fr; gap: var(--ara); padding-block: 72px 24px; } }
