@@ -1,0 +1,68 @@
+---
+import Logo from './Logo.astro';
+import { metin, yol, type Dil } from '../i18n';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const m = metin(dil);
+const kurumsal = yol('kurumsal', dil);
+const kolonlar = [
+  { baslik: m.altbilgi.hastalar, baglar: [[m.menu.randevu, yol('randevu', dil)], [m.menu.gorusme, yol('gorusme', dil)], [m.menu.sonuclar, yol('sonuclar', dil)], [m.altbilgi.sss, `${kurumsal}#sss`]] },
+  { baslik: m.altbilgi.klinik, baglar: [[m.menu.doktorlar, yol('doktorlar', dil)], [m.menu.branslar, yol('branslar', dil)], [m.altbilgi.hakkimizda, `${kurumsal}#hakkimizda`], [m.altbilgi.iletisim, yol('iletisim', dil)]] },
+];
+---
+<footer class="koyu">
+  <div class="sarmal">
+    <div class="ust">
+      <div class="tanitim"><Logo acik /><p>{m.altbilgi.tanitim}</p></div>
+      {kolonlar.map((k, i) => (
+        <nav class={`kolon k${i + 1}`} aria-label={k.baslik}>
+          <p class="baslik">{k.baslik}</p>
+          <ul>{k.baglar.map(([ad, href]) => <li><a href={href}>{ad}</a></li>)}</ul>
+        </nav>
+      ))}
+      <div class="iletisim">
+        <p class="baslik">{m.altbilgi.arayin}</p>
+        <a class="telefon" href="tel:08500000000">0850 000 00 00</a>
+        <p>{m.altbilgi.saatler}</p>
+      </div>
+    </div>
+    <div class="alt">
+      <ul>
+        <li><a href={`${kurumsal}#kvkk`}>{m.altbilgi.kvkk}</a></li>
+        <li><a href={`${kurumsal}#cerez`}>{m.altbilgi.cerez}</a></li>
+        <li><a href={`${kurumsal}#erisim`}>{m.altbilgi.erisim}</a></li>
+      </ul>
+      <p>{m.altbilgi.not}</p>
+    </div>
+  </div>
+</footer>
+<style>
+  footer { margin-top: var(--b4); background: var(--metin); color: #e4dcea; font-size: 16px; line-height: 25px; }
+  .ust { display: grid; grid-template-columns: 1fr 1fr; gap: var(--b3) var(--b2); padding-block: 40px 28px; }
+  .tanitim, .iletisim { grid-column: 1 / -1; }
+  .tanitim p { max-width: 310px; margin-top: 14px; }
+  .baslik { font-weight: 600; font-size: 17px; line-height: 25px; color: var(--beyaz); }
+  .kolon a { display: flex; align-items: center; min-height: 44px; }
+  footer a:hover { color: var(--seftali); }
+  .telefon { display: inline-block; padding-block: 3px; font: 700 27px / 39px var(--font-baslik); color: var(--seftali); }
+  .alt { display: grid; gap: var(--b1); padding-block: 14px 24px; border-top: 1px solid #534465; font-size: 14.5px; line-height: 21px; }
+  .alt ul { display: flex; flex-wrap: wrap; column-gap: 15px; }
+  .alt a { display: flex; align-items: center; min-width: 44px; min-height: 44px; }
+  @media (min-width: 768px) {
+    footer { margin-top: var(--b5); }
+    .ust { grid-template-columns: repeat(12, 1fr); padding-block: 56px 30px; }
+    .tanitim { grid-column: 1 / 13; }
+    .k1 { grid-column: 1 / 5; }
+    .k2 { grid-column: 5 / 9; }
+    .iletisim { grid-column: 9 / 13; }
+  }
+  @media (min-width: 1200px) {
+    /* PSD kolon başlangıçları: 165, 545, 765 ve 1020 px */
+    .ust { grid-template-columns: 380px 220px 255px 1fr; gap: 0; }
+    .ust > * { grid-column: auto; }
+    .kolon ul { margin-top: 6px; }
+    .kolon a { min-height: 30px; }
+    .telefon { padding-block: 2px; }
+    .alt { display: flex; align-items: center; justify-content: space-between; padding-block: 4px 10px; }
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+import Icon, { type IkonAdi } from './Icon.astro';
+interface Props {
+  tur?: 'birincil' | 'ikincil' | 'vurgu';
+  href?: string;
+  ikon?: IkonAdi;
+  type?: 'button' | 'submit';
+  class?: string;
+  [ozellik: string]: unknown;
+}
+const { tur = 'birincil', href, ikon, type = 'button', class: sinif, ...kalan } = Astro.props;
+const Etiket = href ? 'a' : 'button';
+---
+<Etiket class:list={['buton', tur, sinif]} href={href} type={href ? undefined : type} {...kalan}>
+  {ikon && <Icon ad={ikon} boyut={22} />}<slot />
+</Etiket>
+
+<style is:global>
+  /* Stil rehberi: 52 px yükseklik, 14 px köşe, en az 28 px yan boşluk */
+  .buton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 52px;
+    padding: 11px 36px;
+    border: 2px solid transparent;
+    border-radius: var(--kose);
+    font: 600 var(--buton) / var(--buton-satir) var(--font-metin);
+    text-align: center;
+    transition: background var(--gecis), border-color var(--gecis), transform var(--gecis);
+  }
+  .buton:active { transform: translateY(1px); }
+  .birincil { background: var(--erik); color: var(--beyaz); }
+  .birincil:hover { background: var(--koyu-erik); }
+  .ikincil { padding-inline: 26px; border-color: var(--erik); background: var(--beyaz); color: var(--erik); }
+  .ikincil:hover { background: var(--acik-mor); }
+  .vurgu { background: var(--seftali); color: var(--metin); }
+  .vurgu:hover { background: var(--acik-seftali); }
+  .buton:disabled { cursor: not-allowed; background: var(--pasif-zemin); color: var(--pasif-yazi); transform: none; }
+  .ikincil:disabled { border-color: var(--cizgi); background: transparent; }
+</style>

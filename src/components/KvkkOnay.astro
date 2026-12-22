@@ -1,0 +1,14 @@
+---
+import { metin, yol, type Dil } from '../i18n';
+interface Props { dil: Dil; id: string }
+const { dil, id } = Astro.props;
+const m = metin(dil);
+const href = `${yol('kurumsal', dil)}#kvkk`;
+---
+<div>
+  <label class="onay">
+    <input type="checkbox" id={id} name="kvkk" data-kural="kvkk" aria-describedby={`${id}-hata`} />
+    {dil === 'tr' ? <span><a href={href}>KVKK</a> {m.iletisim.onay}</span> : <span>{m.iletisim.onay} <a href={href}>privacy notice</a></span>}
+  </label>
+  <p class="hata" id={`${id}-hata`} aria-live="polite"></p>
+</div>

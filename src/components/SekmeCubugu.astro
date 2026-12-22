@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import { metin, yol, type Dil, type Sayfa } from '../i18n';
+interface Props { dil: Dil; aktif?: Sayfa }
+const { dil, aktif } = Astro.props;
+const m = metin(dil).sekme;
+const sekmeler = [
+  { sayfa: 'ana', ad: m.ana, ikon: 'ev' }, { sayfa: 'randevu', ad: m.randevu, ikon: 'randevu' },
+  { sayfa: 'sonuclar', ad: m.sonuclar, ikon: 'sonuc' }, { sayfa: 'hesap', ad: m.profil, ikon: 'kisi' },
+] as const;
+---
+<nav class="sekmeler" aria-label={m.ad}>
+  <ul>{sekmeler.map((s) => (
+    <li><a href={yol(s.sayfa, dil)} aria-current={aktif === s.sayfa ? 'page' : undefined}><span><Icon ad={s.ikon} /></span>{s.ad}</a></li>
+  ))}</ul>
+</nav>
+<style>
+  .sekmeler { position: fixed; z-index: 15; inset: auto 0 0; padding: 7px 4px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid var(--cizgi); background: var(--beyaz); }
+  ul { display: grid; grid-template-columns: repeat(4, 1fr); }
+  a { display: grid; justify-items: center; gap: 6px; font-weight: 600; font-size: 13px; line-height: 19px; color: var(--gri); }
+  span { display: grid; place-items: center; width: 60px; height: 32px; border-radius: 16px; transition: background var(--gecis); }
+  a[aria-current], a:hover { color: var(--erik); }
+  a[aria-current] span { background: var(--acik-mor); }
+  @media (min-width: 768px) { .sekmeler { display: none; } }
+</style>

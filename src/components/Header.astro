@@ -1,0 +1,203 @@
+---
+import Icon, { type IkonAdi } from './Icon.astro';
+import Buton from './Buton.astro';
+import Logo from './Logo.astro';
+import { metin, yol, type Dil, type Sayfa } from '../i18n';
+import { branslar } from '../data/branslar';
+
+interface Props { dil: Dil; aktif?: Sayfa; digerYol: string; mobilBaslik?: string; geri?: string }
+const { dil, aktif, digerYol, mobilBaslik, geri } = Astro.props;
+const m = metin(dil);
+const diger = dil === 'tr' ? 'en' : 'tr';
+const ogeler: { sayfa: Sayfa; ad: string; ikon: IkonAdi }[] = [
+  { sayfa: 'randevu', ad: m.menu.randevu, ikon: 'randevu' },
+  { sayfa: 'doktorlar', ad: m.menu.doktorlar, ikon: 'doktor' },
+  { sayfa: 'branslar', ad: m.menu.branslar, ikon: 'brans' },
+  { sayfa: 'gorusme', ad: m.menu.gorusme, ikon: 'gorusme' },
+  { sayfa: 'sonuclar', ad: m.menu.sonuclar, ikon: 'sonuc' },
+  { sayfa: 'kurumsal', ad: m.menu.kurumsal, ikon: 'bilgi' },
+];
+const simdi = (s: Sayfa) => (aktif === s ? 'page' : undefined);
+---
+<header class:list={['ust', { detay: mobilBaslik }]}>
+  <div class="sarmal satir">
+    {geri && <a class="kare-buton geri" href={geri} aria-label={m.menu.geri}><Icon ad="sol" /></a>}
+    <a class="logo-bag" href={yol('ana', dil)} aria-label={`${m.site}, ${m.sekme.ana}`}><Logo /></a>
+    {mobilBaslik && <span class="mobil-baslik">{mobilBaslik}</span>}
+
+    <nav class="genis" aria-label={m.menu.ad}>
+      <ul>
+        {ogeler.slice(1).map(({ sayfa, ad }) =>
+          sayfa === 'branslar' ? (
+            <li class="acilir">
+              <button type="button" class:list={['bag', { aktif: aktif === 'branslar' }]} aria-expanded="false" aria-controls="brans-menu" data-brans-dugme>
+                {ad}<Icon ad="asagi" boyut={16} />
+              </button>
+              <div id="brans-menu" class="panel" hidden>
+                <ul>{branslar.map((b) => <li><a href={`${yol('branslar', dil)}#${b.id}`}>{b[dil]}</a></li>)}</ul>
+                <a class="oneri" href={`${yol('ana', dil)}#oneri`}>{m.menu.bransOneri}</a>
+              </div>
+            </li>
+          ) : (
+            <li><a class:list={['bag', { aktif: aktif === sayfa }]} href={yol(sayfa, dil)} aria-current={simdi(sayfa)}>{ad}</a></li>
+          )
+        )}
+      </ul>
+    </nav>
+
+    <a class="dil" href={digerYol} hreflang={diger} lang={diger} aria-label={m.digerDil} data-dil>{m.digerDilKisa}</a>
+    <a class:list={['bag', 'giris', { aktif: aktif === 'hesap' }]} href={yol('hesap', dil)} aria-current={simdi('hesap')}>{m.menu.giris}</a>
+    <Buton class="ust-randevu" href={yol('randevu', dil)} aria-current={simdi('randevu')}>{m.menu.randevu}</Buton>
+    <button type="button" class="kare-buton menu-ac" aria-haspopup="dialog" aria-label={m.menu.ac} data-menu-ac><Icon ad="menu" /></button>
+  </div>
+</header>
+
+<dialog class="mobil koyu" aria-label={m.menu.ad} data-menu>
+  <div class="mobil-ust">
+    <a href={yol('ana', dil)} aria-label={`${m.site}, ${m.sekme.ana}`}><Logo acik /></a>
+    <a class="dil acik" href={digerYol} hreflang={diger} lang={diger} aria-label={m.digerDil} data-dil>{m.digerDilKisa}</a>
+    <button type="button" class="kare-buton beyaz" aria-label={m.menu.kapat} data-menu-kapat><Icon ad="kapat" /></button>
+  </div>
+  <nav aria-label={m.menu.ad}>
+    <ul>
+      {ogeler.map(({ sayfa, ad, ikon }) => (
+        <li><a class:list={['oge', { aktif: aktif === sayfa }]} href={yol(sayfa, dil)} aria-current={simdi(sayfa)}><Icon ad={ikon} class="oge-ikon" /><span>{ad}</span><Icon ad="sag" /></a></li>
+      ))}
+    </ul>
+  </nav>
+  <a class="ara" href="tel:08500000000">
+    <span><span class="ara-not">{m.altbilgi.arayin}</span><strong>0850 000 00 00</strong></span>
+    <span class="ara-ikon"><Icon ad="telefon" /></span>
+  </a>
+  <div class="hesap">
+    <span class="harf" aria-hidden="true">E</span>
+    <a class="hesap-ad" href={yol('hesap', dil)}><strong>Elif</strong><span>{m.menu.profil}</span></a>
+    <a class="cikis" href={yol('ana', dil)}>{m.menu.cikis}</a>
+  </div>
+  <ul class="yasal">
+    <li><a href={`${yol('kurumsal', dil)}#kvkk`}>{m.altbilgi.kvkk}</a></li>
+    <li><a href={`${yol('kurumsal', dil)}#cerez`}>{m.altbilgi.cerez}</a></li>
+    <li><a href={`${yol('kurumsal', dil)}#erisim`}>{m.altbilgi.erisim}</a></li>
+  </ul>
+</dialog>
+
+<style>
+  .ust { position: sticky; z-index: 20; top: 0; background: var(--zemin); }
+  .satir { display: flex; align-items: center; gap: var(--b1); min-height: 72px; }
+  .logo-bag { margin-right: auto; }
+  .kare-buton { display: grid; place-items: center; flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: var(--kose); background: var(--acik-mor); color: var(--erik); transition: background var(--gecis); }
+  .kare-buton:hover { background: var(--cizgi); }
+  .dil { display: grid; place-items: center; flex: none; min-width: 44px; height: 44px; border-radius: var(--kose-kucuk); font-weight: 600; font-size: 15px; color: var(--erik); }
+  .dil:hover { background: var(--acik-mor); }
+  .genis, .giris, .ust :global(.ust-randevu) { display: none; }
+  .mobil-baslik { display: none; }
+  .bag { position: relative; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0; border: 0; background: none; font: 600 16.5px / 24px var(--font-metin); color: var(--metin); white-space: nowrap; }
+  .bag:hover { color: var(--erik); }
+  .bag::after { content: ''; position: absolute; inset: auto 0 3px; height: 3px; border-radius: 2px; background: var(--seftali); transform: scaleX(0); transition: transform var(--gecis); }
+  .bag:hover::after, .bag.aktif::after { transform: none; }
+  .bag.aktif { color: var(--erik); }
+
+  @media (max-width: 767px) {
+    .detay .logo-bag { display: none; }
+    .detay .mobil-baslik { display: block; flex: 1; padding-left: 52px; text-align: center; font: 700 18px / 26px var(--font-baslik); }
+  }
+  @media (min-width: 768px) {
+    .ust { background: var(--beyaz); border-bottom: 1px solid var(--cizgi); }
+    .satir { min-height: 87px; }
+    .geri { display: none; }
+    .ust :global(.ust-randevu) { display: inline-flex; }
+  }
+  @media (min-width: 1200px) {
+    .satir { gap: 0; }
+    .menu-ac { display: none; }
+    .genis { display: block; }
+    .genis > ul { display: flex; gap: 24px; }
+    .giris { display: inline-flex; margin-inline: 14px 25px; }
+    .dil { margin-left: 14px; }
+  }
+
+  .acilir { position: relative; }
+  .acilir button[aria-expanded='true'] :global(svg) { transform: rotate(180deg); }
+  .panel { position: absolute; top: 52px; left: -157px; width: 730px; padding: 22px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-kart); background: var(--beyaz); }
+  .panel ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px 17px; padding-bottom: 17px; border-bottom: 1px solid var(--cizgi); }
+  .panel li a { display: block; padding: 10px 13px; border-radius: var(--kose-kucuk); font-weight: 600; font-size: 16.5px; line-height: 24px; }
+  .panel li a:hover { background: var(--acik-mor); color: var(--erik); }
+  .oneri { display: block; margin-top: 8px; padding: 10px 13px 2px; font-weight: 600; font-size: 16px; line-height: 23px; color: var(--erik); }
+  .oneri:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .mobil { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 12px var(--kenar) var(--b3); border: 0; background: var(--erik); color: var(--beyaz); overflow-y: auto; }
+  .mobil-ust { display: flex; align-items: center; gap: var(--b1); }
+  .mobil-ust > :first-child { margin-right: auto; }
+  .beyaz { background: var(--beyaz); }
+  .dil.acik { color: var(--beyaz); }
+  .dil.acik:hover { background: var(--erik-acik); }
+  .mobil nav { margin-top: 28px; }
+  .oge { display: flex; align-items: center; gap: 16px; min-height: 66px; margin-inline: -8px; padding-inline: 8px; border-radius: 16px; font: 700 21px / 30px var(--font-baslik); }
+  .mobil li:nth-child(n + 3) + li .oge { border-top: 1px solid rgb(255 255 255 / 0.16); border-radius: 0; }
+  .oge span { flex: 1; }
+  .oge-ikon { color: var(--seftali); }
+  .mobil li .oge:hover, .mobil li .oge.aktif { border-color: transparent; border-radius: 16px; background: var(--erik-acik); }
+  .ara { display: flex; align-items: center; justify-content: space-between; margin-top: 24px; padding: 18px 20px 18px 22px; border-radius: var(--kose-kart); background: var(--seftali); color: var(--metin); }
+  .ara-not { display: block; font-size: 16px; line-height: 23px; font-weight: 600; }
+  .ara strong { font: 700 25px / 36px var(--font-baslik); }
+  .ara-ikon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--kose); background: var(--erik); color: var(--beyaz); }
+  .hesap { display: flex; align-items: center; gap: 13px; margin-top: 28px; }
+  .harf { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--acik-seftali); color: var(--erik); font: 700 21px / 30px var(--font-baslik); }
+  .hesap-ad { flex: 1; font-size: 15px; line-height: 22px; }
+  .hesap-ad strong { display: block; font-weight: 600; font-size: 17px; line-height: 25px; }
+  .cikis { display: grid; place-items: center; min-height: 44px; font-weight: 600; font-size: 15.5px; color: var(--seftali); }
+  .yasal { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 18px; margin-top: 16px; font-size: 14px; line-height: 44px; }
+  .yasal a { display: block; min-width: 44px; text-align: center; }
+  @media (min-width: 768px) {
+    .mobil { width: 420px; margin-left: auto; }
+    .mobil::backdrop { background: rgb(42 27 61 / 0.45); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mobil[open] { animation: kay 240ms ease; }
+    @keyframes kay { from { transform: translateX(40px); opacity: 0; } }
+  }
+</style>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>('[data-menu]')!;
+  document.querySelector('[data-menu-ac]')!.addEventListener('click', () => {
+    menu.showModal();
+    document.documentElement.style.overflow = 'hidden';
+  });
+  document.querySelector('[data-menu-kapat]')!.addEventListener('click', () => menu.close());
+  menu.addEventListener('close', () => (document.documentElement.style.overflow = ''));
+  // Perdeye ya da aynı sayfadaki bir bağlantıya dokununca da kapanır. Esc'yi dialog kendisi karşılar.
+  menu.addEventListener('click', (e) => {
+    if (e.target === menu || (e.target as Element).closest('a')) menu.close();
+  });
+  matchMedia('(min-width: 1200px)').addEventListener('change', (e) => e.matches && menu.close());
+
+  const dugme = document.querySelector<HTMLButtonElement>('[data-brans-dugme]')!;
+  const panel = document.getElementById('brans-menu')!;
+  const goster = (acik: boolean) => {
+    panel.hidden = !acik;
+    dugme.setAttribute('aria-expanded', String(acik));
+  };
+  dugme.addEventListener('click', () => goster(panel.hidden));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !panel.hidden) {
+      goster(false);
+      dugme.focus();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    const hedef = e.target as Element;
+    if (!hedef.closest('.acilir') || hedef.closest('#brans-menu a')) goster(false);
+  });
+  dugme.parentElement!.addEventListener('focusout', (e) => {
+    if (e.relatedTarget && !dugme.parentElement!.contains(e.relatedTarget as Node)) goster(false);
+  });
+
+  // Dil değişince aynı bölümde ve aynı seçimlerle kal.
+  document.querySelectorAll<HTMLAnchorElement>('[data-dil]').forEach((a) =>
+    a.addEventListener('click', () => {
+      a.search = location.search;
+      a.hash = location.hash;
+    }),
+  );
+</script>

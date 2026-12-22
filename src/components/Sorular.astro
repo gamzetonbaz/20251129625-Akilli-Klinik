@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+interface Props { sorular: string[][] }
+const { sorular } = Astro.props;
+---
+<div class="sorular">
+  {sorular.map(([soru, cevap], i) => (
+    <details open={i === 0}>
+      <summary>{soru}<Icon ad="asagi" class="kapali" /><svg class="acik" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5.5 12h13" /></svg></summary>
+      <p>{cevap}</p>
+    </details>
+  ))}
+</div>
+<style>
+  .sorular { display: grid; gap: 12px; }
+  details { border: 1.5px solid var(--cizgi); border-radius: 20px; background: var(--beyaz); transition: border-color var(--gecis); }
+  details:hover, details[open] { border-color: var(--erik); }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: var(--b2); min-height: 51px; padding: 12px 22px; border-radius: 20px; font-weight: 600; font-size: 17.5px; line-height: 25px; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary :global(svg) { flex: none; color: var(--erik); }
+  details[open] :global(.kapali), details:not([open]) .acik { display: none; }
+  details[open] summary { padding-block: 16px 6px; }
+  p { max-width: 540px; padding: 0 22px 20px; font-size: 16.5px; line-height: 26px; color: var(--gri); }
+</style>

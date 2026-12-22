@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { metin, doktorYolu, type Dil } from '../i18n';
+import { basHarf, type Doktor } from '../data/doktorlar';
+import { bransAdi } from '../data/branslar';
+import { YARIN, gunAdi, saatYaz } from '../data/takvim';
+interface Props { doktor: Doktor; dil: Dil; baslik?: 'h2' | 'h3'; hidden?: boolean; class?: string }
+const { doktor: d, dil, baslik: Baslik = 'h3', hidden, class: sinif } = Astro.props;
+const m = metin(dil).ortak;
+const href = doktorYolu(d.id, dil);
+const gun = gunAdi(d.ilk.gun, dil);
+// Tasarımdaki yazım: "Yarın, 22 Aralık Salı" ve "Çarşamba, 23 Aralık"
+const gunYazi = d.ilk.gun === YARIN ? `${m.yarin}, ${gun}` : dil === 'tr' ? gun.replace(/^(\d+ \S+) (\S+)$/, '$2, $1') : gun;
+---
+<article class:list={['kart', sinif]} data-doktor data-brans={d.brans} data-ad={d.ad} hidden={hidden}>
+  <div class="ust">
+    {d.foto ? <Image src={d.foto} alt={`${d.ad}, ${m.portre}`} width={72} height={72} densities={[1, 2, 3]} class="foto" /> : <span class="foto harf" aria-hidden="true">{basHarf(d.ad)}</span>}
+    <div>
+      <Baslik class="ad"><a href={href}>{d.ad}</a></Baslik>
+      <p class="brans">{bransAdi(d.brans, dil)}</p>
+      <p class="tur"><Icon ad="gorusme" boyut={18} />{m.klinikVeyaGoruntulu}</p>
+    </div>
+  </div>
+  <p class="gun">{gunYazi}</p>
+  <ul>{d.ilk.saatler.map((s) => (
+    <li><a class="saat" href={`${href}?gun=${d.ilk.gun}&saat=${s}`} aria-label={`${d.ad}, ${gun}, ${saatYaz(s, dil)}, ${m.saatSec}`}>{saatYaz(s, dil)}</a></li>
+  ))}</ul>
+</article>
+<style>
+  .kart { position: relative; padding: 18.5px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-kart); background: var(--beyaz); transition: border-color var(--gecis), transform var(--gecis); }
+  .kart:hover { border-color: var(--erik); }
+  .ust { display: flex; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--cizgi); }
+  .foto { flex: none; width: 72px; height: 72px; border-radius: 16px; object-fit: cover; }
+  .harf { display: grid; place-items: center; background: var(--acik-seftali); color: var(--erik); font: 700 24px / 1 var(--font-baslik); }
+  .ad { margin-top: 5px; font-size: 19px; line-height: 27px; color: var(--metin); }
+  .ad a { display: block; }
+  .ad a:hover { color: var(--erik); text-decoration: underline; text-underline-offset: 3px; }
+  .brans { font-size: 15px; line-height: 21px; color: var(--gri); }
+  .tur { display: flex; align-items: center; gap: 4px; font-weight: 600; font-size: 14px; line-height: 20px; color: var(--yesil); }
+  .gun { margin-top: 14px; font-weight: 600; font-size: 15px; line-height: 22px; }
+  ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-top: 11px; }
+</style>
+<style is:global>
+  /* Saat kutusu: boş, seçili, dolu */
+  .saat { display: grid; place-items: center; width: 100%; min-height: 46px; padding: 0; border: 1.5px solid var(--kenarlik); border-radius: var(--kose-kucuk); background: var(--beyaz); font: 600 16px / 23px var(--font-metin); color: var(--metin); transition: background var(--gecis), border-color var(--gecis); }
+  .saat:hover { border-color: var(--erik); background: var(--acik-mor); }
+  .saat[aria-pressed='true'] { border-color: var(--seftali); background: var(--seftali); }
+  .saat:disabled { border-color: var(--pasif-zemin); background: var(--pasif-zemin); color: var(--pasif-yazi); cursor: not-allowed; }
+  /* Çip */
+  .cip { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 16px; border: 1.5px solid var(--kenarlik); border-radius: var(--kose-tam); background: var(--beyaz); font: 600 15.5px / 22px var(--font-metin); color: var(--metin); transition: background var(--gecis), border-color var(--gecis); }
+  .cip:hover { border-color: var(--erik); background: var(--acik-mor); }
+  .cip[aria-pressed='true'] { border-color: var(--erik); background: var(--erik); color: var(--beyaz); }
+  .cipler { display: flex; flex-wrap: wrap; gap: 8px; }
+</style>

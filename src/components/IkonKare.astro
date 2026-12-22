@@ -1,0 +1,10 @@
+---
+import Icon, { type IkonAdi } from './Icon.astro';
+interface Props { ad: IkonAdi; acik?: boolean; boyut?: number }
+const { ad, acik = false, boyut = 56 } = Astro.props;
+---
+<span class:list={['kare', { acik }]} style={`--boy:${boyut}px`}><Icon ad={ad} /></span>
+<style>
+  .kare { display: grid; place-items: center; flex: none; width: var(--boy); height: var(--boy); border-radius: var(--kose); background: var(--seftali); color: var(--metin); }
+  .acik { background: var(--acik-mor); color: var(--erik); }
+</style>

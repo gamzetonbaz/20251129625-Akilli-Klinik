@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SekmeCubugu from '../components/SekmeCubugu.astro';
+import { metin, yol, yollar, type Dil, type Sayfa } from '../i18n';
+
+interface Props {
+  dil: Dil; baslik: string; aciklama: string;
+  aktif?: Sayfa;
+  /** Aynı sayfanın iki dildeki adresi */
+  adres?: { tr: string; en: string };
+  mobilBaslik?: string; geri?: string;
+  sekme?: boolean; dizin?: boolean;
+  sema?: Record<string, unknown>[];
+}
+const { dil, baslik, aciklama, aktif, mobilBaslik, geri, sekme = true, dizin = true, sema = [] } = Astro.props;
+const adres = Astro.props.adres ?? yollar[aktif ?? 'ana'];
+const m = metin(dil);
+const mutlak = (y: string) => new URL(y, Astro.site).href;
+const diger = dil === 'tr' ? 'en' : 'tr';
+const klinik = {
+  '@type': 'MedicalClinic', '@id': mutlak('/#klinik'), name: m.site, url: mutlak(yol('ana', dil)), description: m.kurumsal.giris,
+  telephone: '+90 850 000 00 00', openingHours: 'Mo-Su 08:00-22:00', image: mutlak('/og.jpg'), logo: mutlak('/favicon.svg'),
+  address: { '@type': 'PostalAddress', streetAddress: 'Örnek Mahallesi, Sağlık Caddesi No: 1', addressLocality: 'Uşak', addressCountry: 'TR' },
+};
+const graf = { '@context': 'https://schema.org', '@graph': [klinik, { '@type': 'WebPage', name: baslik, description: aciklama, url: mutlak(adres[dil]), inLanguage: dil, about: { '@id': klinik['@id'] } }, ...sema] };
+---
+<!doctype html>
+<html lang={dil}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{baslik}</title>
+    <meta name="description" content={aciklama} />
+    {dizin ? (
+      <Fragment>
+        <link rel="canonical" href={mutlak(adres[dil])} />
+        <link rel="alternate" hreflang="tr" href={mutlak(adres.tr)} />
+        <link rel="alternate" hreflang="en" href={mutlak(adres.en)} />
+        <link rel="alternate" hreflang="x-default" href={mutlak(adres.tr)} />
+      </Fragment>
+    ) : <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={m.site} />
+    <meta property="og:title" content={baslik} />
+    <meta property="og:description" content={aciklama} />
+    <meta property="og:url" content={mutlak(adres[dil])} />
+    <meta property="og:image" content={mutlak('/og.jpg')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={dil === 'tr' ? 'tr_TR' : 'en_GB'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#4A2C6D" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/BricolageGrotesque-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Figtree-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Figtree-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <slot name="head" />
+    {dizin && <script is:inline type="application/ld+json" set:html={JSON.stringify(graf)} />}
+  </head>
+  <body>
+    <a class="atla" href="#icerik">{m.atla}</a>
+    <Header dil={dil} aktif={aktif} digerYol={adres[diger]} mobilBaslik={mobilBaslik} geri={geri} />
+    <main id="icerik" tabindex="-1"><slot /></main>
+    <Footer dil={dil} />
+    {sekme && <SekmeCubugu dil={dil} aktif={aktif} />}
+    <script>
+      // Bölümler ekrana girince bir kez belirir.
+      const gozcu = new IntersectionObserver((kayitlar) => {
+        for (const k of kayitlar) if (k.isIntersecting) {
+          k.target.classList.add('gorundu');
+          gozcu.unobserve(k.target);
+        }
+      }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.belir').forEach((o) => gozcu.observe(o));
+    </script>
+  </body>
+</html>
+<style>
+  main { outline: none; }
+</style>
