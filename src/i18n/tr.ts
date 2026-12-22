@@ -1,5 +1,5 @@
 export default {
-  site: 'Akıllı Klinik',
+  site: 'Gamzeli Klinik', slogan: 'akıllı klinik',
   atla: 'İçeriğe geç',
   digerDil: 'English',
   digerDilKisa: 'EN',
@@ -22,7 +22,7 @@ export default {
     dolu: 'dolu', saatSec: 'saatini seç', tumu: 'Tümü', bransSuz: 'Branşa göre süz', profil: 'Doktor sayfası', portre: 'portre fotoğrafı',
   },
   ana: {
-    baslik: 'Akıllı Klinik | Randevu, görüntülü görüşme ve sonuçlar',
+    baslik: 'Gamzeli Klinik | Akıllı klinikte randevu ve sonuçlar',
     aciklama: 'Doktorunu seç, boş saate dokun, randevun hazır olsun. Görüntülü görüşme ve tahlil sonuçların da aynı yerde.',
     slaytlar: [
       { baslik: ['Sağlığın,', 'senin saatinde'], metin: 'Randevunu al, doktorunla görüntülü görüş, sonuçlarını aynı yerden aç.', alt: 'Telefonuna bakıp gülümseyen gözlüklü kadın' },
@@ -57,7 +57,7 @@ export default {
     yakinBaslik: 'Yakının için de randevu al', yakinMetin: 'Anne babanı ya da çocuğunu hesabına ekle.', yakinAlt: 'Telefonuna bakıp gülümseyen yaşlı kadın',
   },
   doktor: {
-    baslik: '{ad}, {unvan} | Akıllı Klinik', aciklama: '{ad} ile klinikte veya görüntülü randevu al. Uzmanlık alanları, boş saatler ve sık sorulanlar.',
+    baslik: '{ad}, {unvan} | Gamzeli Klinik', aciklama: '{ad} ile klinikte veya görüntülü randevu al. Uzmanlık alanları, boş saatler ve sık sorulanlar.',
     mobil: 'Doktor detayı', yol: 'Konum', turler: 'Klinikte ve görüntülü görüşme', ilkBos: 'İlk boş saat',
     alanlar: 'Uzmanlık alanları', gecmis: 'Eğitim ve deneyim', sss: 'Randevudan önce sık sorulanlar',
     sorular: [
@@ -73,22 +73,22 @@ export default {
     diger: 'Yarın boş saati olan doktor',
   },
   doktorlar: {
-    baslik: 'Doktorlar | Akıllı Klinik', aciklama: 'Dokuz branştaki doktorları ada veya branşa göre bul, en yakın boş saatten randevu al.',
+    baslik: 'Doktorlar | Gamzeli Klinik', aciklama: 'Dokuz branştaki doktorları ada veya branşa göre bul, en yakın boş saatten randevu al.',
     h1: 'Doktorlar', giris: 'Ada ya da branşa göre bul, boş saate dokun.', ara: 'Doktor adı', araOrnek: 'Örneğin: Kerem', bulunan: '{n} doktor bulundu', yok: 'Bu aramaya uyan doktor yok. Başka bir ad ya da branş dene.',
   },
   branslar: {
-    baslik: 'Branşlar | Akıllı Klinik', aciklama: 'Kardiyolojiden beslenmeye dokuz branş. Hangisine gideceğini bilmiyorsan şikâyetini yaz, önerelim.',
+    baslik: 'Branşlar | Gamzeli Klinik', aciklama: 'Kardiyolojiden beslenmeye dokuz branş. Hangisine gideceğini bilmiyorsan şikâyetini yaz, önerelim.',
     h1: 'Branşlar', giris: 'Dokuz branşta klinikte veya görüntülü randevu alabilirsin.', doktor: 'Doktoru gör', randevu: 'Randevu al',
   },
   gorusme: {
-    baslik: 'Görüntülü görüşme | Akıllı Klinik', aciklama: 'Görüntülü görüşme nasıl çalışır, neler gerekir ve hangi durumlarda kliniğe gelmek gerekir?',
+    baslik: 'Görüntülü görüşme | Gamzeli Klinik', aciklama: 'Görüntülü görüşme nasıl çalışır, neler gerekir ve hangi durumlarda kliniğe gelmek gerekir?',
     h1: 'Görüntülü görüşme', giris: 'Kontrol, sonuç yorumu ve reçete yenileme için kliniğe gelmen gerekmez.',
     gerekenler: 'Görüşmeden önce', gerekenListe: ['Kamerası olan bir telefon ya da bilgisayar', 'Sessiz ve aydınlık bir yer', 'Kullandığın ilaçların listesi'],
     acil: 'Acil durumda', acilMetin: 'Göğüs ağrısı, nefes darlığı ya da bilinç kaybında görüntülü görüşme bekleme, 112’yi ara.',
     al: 'Görüntülü randevu al',
   },
   sonuclar: {
-    baslik: 'Sonuçlarım | Akıllı Klinik', aciklama: 'Tahlil sonuçları, reçeteler ve geçmiş randevular tek sayfada. Örnek hesap verileriyle gösterilir.',
+    baslik: 'Sonuçlarım | Gamzeli Klinik', aciklama: 'Tahlil sonuçları, reçeteler ve geçmiş randevular tek sayfada. Örnek hesap verileriyle gösterilir.',
     h1: 'Sonuçlarım', giris: 'Elif’in örnek hesabı gösteriliyor. Değerler gerçek bir kişiye ait değildir.',
     tahliller: 'Tahliller', tahlil: 'Tahlil', sonuc: 'Sonuç', aralik: 'Beklenen aralık',
     satirlar: [['Hemoglobin', '13,8 g/dL', '12,0 - 15,5'], ['Demir', '74 µg/dL', '50 - 170'], ['B12 vitamini', '412 pg/mL', '200 - 900']],
@@ -96,14 +96,14 @@ export default {
     gecmis: 'Geçmiş randevular', gecmisListe: [['12 Aralık 2026', 'Dr. Aslı Koran', 'Klinikte'], ['3 Kasım 2026', 'Dr. Nihat Ergun', 'Görüntülü']],
   },
   hesap: {
-    baslik: 'Hesabım | Akıllı Klinik', aciklama: 'Yaklaşan randevu, yakınlar ve hatırlatma tercihleri. Örnek hesapla gösterilir.',
+    baslik: 'Hesabım | Gamzeli Klinik', aciklama: 'Yaklaşan randevu, yakınlar ve hatırlatma tercihleri. Örnek hesapla gösterilir.',
     h1: 'Hesabım', giris: 'Bu öğrenci projesinde gerçek üyelik yok. Elif adlı örnek hesap açık gelir.',
     yakinlar: 'Yakınlarım', yakinListe: [['Elif, 32', 'Hesap sahibi'], ['Deniz, 6', 'Çocuğum']],
     tercihler: 'Hatırlatma tercihleri', sms: 'Bir saat önce SMS ile hatırlat', eposta: 'Sonucum çıkınca e-posta gönder', degistir: 'Randevuyu değiştir',
   },
   kurumsal: {
-    baslik: 'Kurumsal | Akıllı Klinik', aciklama: 'Akıllı Klinik hakkında bilgi, sık sorulan sorular, KVKK, çerez ve erişilebilirlik açıklamaları.',
-    h1: 'Kurumsal', giris: 'Akıllı Klinik, randevuyu, görüşmeyi ve sonucu tek hesapta birleştiren kurgusal bir kliniktir.',
+    baslik: 'Kurumsal | Gamzeli Klinik', aciklama: 'Gamzeli Klinik hakkında bilgi, sık sorulan sorular, KVKK, çerez ve erişilebilirlik açıklamaları.',
+    h1: 'Kurumsal', giris: 'Gamzeli Klinik, randevuyu, görüşmeyi ve sonucu tek hesapta birleştiren kurgusal bir akıllı kliniktir.',
     hakkinda: 'Hakkımızda', hakkindaMetin: [
       'Bir randevu için telefonda beklemek, sonuç için tekrar kliniğe gitmek gerekmesin istedik. Bu yüzden her şeyi boş saatten başlayarak kurduk: saate dokunursun, onayın anında gelir.',
       'Dokuz branşta klinikte ve görüntülü görüşme sunan bu klinik, Web Tasarımının Temelleri dersi için tasarlandı. Doktorlar, hastalar ve değerler gerçek değildir.',
@@ -120,16 +120,16 @@ export default {
     erisim: 'Erişilebilirlik', erisimMetin: 'Site yalnızca klavyeyle gezilebilir, odak her zaman görünür ve hareket azaltma tercihine uyar. Zorlandığın bir yer olursa iletişim sayfasından yaz.',
   },
   iletisim: {
-    baslik: 'İletişim ve ulaşım | Akıllı Klinik', aciklama: 'Akıllı Klinik’e mesaj yaz, 0850 000 00 00 numarasını ara ya da adres ve çalışma saatlerini gör.',
+    baslik: 'İletişim ve ulaşım | Gamzeli Klinik', aciklama: 'Gamzeli Klinik’e mesaj yaz, 0850 000 00 00 numarasını ara ya da adres ve çalışma saatlerini gör.',
     h1: 'İletişim ve ulaşım', giris: 'Randevu dışındaki soruların için yaz, bir iş günü içinde dönelim.',
     ad: 'Ad soyad', adOrnek: 'Elif Yılmaz', eposta: 'E-posta', epostaOrnek: 'elif@ornek.com', konu: 'Konu', konuSec: 'Konu seç',
     konular: ['Randevu', 'Sonuçlar', 'Görüntülü görüşme', 'Öneri veya şikâyet'], mesaj: 'Mesajın', mesajOrnek: 'Nasıl yardımcı olalım?', onay: 'aydınlatma metnini okudum', gonder: 'Mesajı gönder', gonderiliyor: 'Gönderiliyor', gonderHata: 'Mesaj gönderilemedi. Bağlantını kontrol edip yeniden dene ya da 0850 000 00 00 numarasını ara.',
-    tamam: 'Mesajın gönderildi, teşekkürler', tamamMetin: 'Mesajın e-posta olarak bize ulaştı. Bu bir öğrenci projesi olduğu için cevap gerçek bir klinikten gelmez.', epostaKonusu: 'Akıllı Klinik iletişim formu', yeni: 'Yeni mesaj yaz',
+    tamam: 'Mesajın gönderildi, teşekkürler', tamamMetin: 'Mesajın e-posta olarak bize ulaştı. Bu bir öğrenci projesi olduğu için cevap gerçek bir klinikten gelmez.', epostaKonusu: 'Gamzeli Klinik iletişim formu', yeni: 'Yeni mesaj yaz',
     ulasim: 'Klinik bilgileri', adres: 'Adres', adresMetin: 'Örnek Mahallesi, Sağlık Caddesi No: 1, Uşak', telefon: 'Telefon', calisma: 'Çalışma saatleri',
-    nasil: 'Nasıl gelirsin?', nasilMetin: 'Otobüsle “Akıllı Klinik” durağında in, giriş hemen karşında. Otopark binanın arkasında, ilk iki saat ücretsiz.',
+    nasil: 'Nasıl gelirsin?', nasilMetin: 'Otobüsle “Gamzeli Klinik” durağında in, giriş hemen karşında. Otopark binanın arkasında, ilk iki saat ücretsiz.',
   },
   randevu: {
-    baslik: 'Randevu al | Akıllı Klinik', aciklama: 'Kimin için olduğunu, branşı ve saati seç, randevunu üç adımda onayla.',
+    baslik: 'Randevu al | Gamzeli Klinik', aciklama: 'Kimin için olduğunu, branşı ve saati seç, randevunu üç adımda onayla.',
     h1: 'Randevu al', adimlar: ['Branş ve kişi', 'Doktor ve saat', 'Onay'], adim: 'Adım',
     kimin: 'Randevu kimin için?', kisiler: [['kendim', 'Kendim', 'Elif, 32'], ['cocuk', 'Çocuğum', 'Deniz, 6'], ['yakin', 'Başka yakınım', 'Yeni kişi ekle']], yakinAd: 'Yakınının adı',
     nasil: 'Nasıl görüşmek istersin?', bransBaslik: 'Branş ve şikâyet', brans: 'Branş', sikayet: 'Şikâyetin (isteğe bağlı)', sikayetOrnek: 'Örneğin: geçmeyen öksürük',
@@ -148,7 +148,7 @@ export default {
     mesaj: 'En az 10 karakterlik bir mesaj yaz.', kvkk: 'Devam etmek için aydınlatma metnini onayla.', yakin: 'Yakınının adını yaz.', saat: 'Bir doktor ve saat seç.',
   },
   yok: {
-    baslik: 'Sayfa bulunamadı | Akıllı Klinik', aciklama: 'Aradığın sayfa taşınmış ya da hiç olmamış olabilir.',
+    baslik: 'Sayfa bulunamadı | Gamzeli Klinik', aciklama: 'Aradığın sayfa taşınmış ya da hiç olmamış olabilir.',
     h1: 'Bu sayfanın randevusu yok', metin: 'Aradığın adres taşınmış ya da yanlış yazılmış olabilir. Buradan devam edebilirsin:', ana: 'Ana sayfaya dön', doktor: 'Doktor bul',
   },
 };

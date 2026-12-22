@@ -12,7 +12,7 @@ export const GET: APIRoute = () => {
     ['branslar', m.branslar.h1, m.branslar.aciklama], ['gorusme', m.gorusme.h1, m.gorusme.aciklama], ['sonuclar', m.sonuclar.h1, m.sonuclar.aciklama],
     ['kurumsal', m.kurumsal.h1, m.kurumsal.aciklama], ['iletisim', m.iletisim.h1, m.iletisim.aciklama],
   ];
-  return new Response(`# Akıllı Klinik
+  return new Response(`# ${m.site}
 
 > ${m.kurumsal.giris} Web Tasarımının Temelleri dersi için hazırlanmış bir öğrenci projesidir; doktorlar, hastalar ve değerler gerçek değildir.
 

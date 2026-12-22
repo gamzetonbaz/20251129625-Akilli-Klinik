@@ -1,7 +1,7 @@
 import type { Metin } from '.';
 
 const en: Metin = {
-  site: 'Akıllı Klinik',
+  site: 'Gamzeli Klinik', slogan: 'smart clinic',
   atla: 'Skip to content',
   digerDil: 'Türkçe',
   digerDilKisa: 'TR',
@@ -24,7 +24,7 @@ const en: Metin = {
     dolu: 'taken', saatSec: 'choose this time', tumu: 'All', bransSuz: 'Filter by department', profil: 'Doctor page', portre: 'portrait photo',
   },
   ana: {
-    baslik: 'Akıllı Klinik | Appointments, video visits and results',
+    baslik: 'Gamzeli Klinik | Smart clinic for visits and results',
     aciklama: 'Choose your doctor, tap a free time and your appointment is ready. Video visits and test results are in the same place.',
     slaytlar: [
       { baslik: ['Your health,', 'on your time'], metin: 'Book a visit, see your doctor by video and open your results in one place.', alt: 'Woman with glasses smiling at her phone' },
@@ -59,7 +59,7 @@ const en: Metin = {
     yakinBaslik: 'Book for your family too', yakinMetin: 'Add your parents or your child to your account.', yakinAlt: 'Older woman smiling at her phone',
   },
   doktor: {
-    baslik: '{ad}, {unvan} | Akıllı Klinik', aciklama: 'Book {ad} in clinic or by video. Areas of expertise, free times and common questions.',
+    baslik: '{ad}, {unvan} | Gamzeli Klinik', aciklama: 'Book {ad} in clinic or by video. Areas of expertise, free times and common questions.',
     mobil: 'Doctor details', yol: 'Breadcrumb', turler: 'In clinic and by video', ilkBos: 'First free time',
     alanlar: 'Areas of expertise', gecmis: 'Education and experience', sss: 'Common questions before a visit',
     sorular: [
@@ -75,22 +75,22 @@ const en: Metin = {
     diger: 'Doctor available tomorrow',
   },
   doktorlar: {
-    baslik: 'Doctors | Akıllı Klinik', aciklama: 'Find doctors in nine departments by name or specialty and book the next free time.',
+    baslik: 'Doctors | Gamzeli Klinik', aciklama: 'Find doctors in nine departments by name or specialty and book the next free time.',
     h1: 'Doctors', giris: 'Find by name or department, then tap a free time.', ara: 'Doctor name', araOrnek: 'For example: Kerem', bulunan: '{n} doctors found', yok: 'No doctor matches this search. Try another name or department.',
   },
   branslar: {
-    baslik: 'Departments | Akıllı Klinik', aciklama: 'Nine departments from cardiology to nutrition. If you are not sure, describe your symptom and we will suggest one.',
+    baslik: 'Departments | Gamzeli Klinik', aciklama: 'Nine departments from cardiology to nutrition. If you are not sure, describe your symptom and we will suggest one.',
     h1: 'Departments', giris: 'Book in clinic or by video in nine departments.', doktor: 'See the doctor', randevu: 'Book a visit',
   },
   gorusme: {
-    baslik: 'Video visit | Akıllı Klinik', aciklama: 'How a video visit works, what you need and when you should come to the clinic instead.',
+    baslik: 'Video visit | Gamzeli Klinik', aciklama: 'How a video visit works, what you need and when you should come to the clinic instead.',
     h1: 'Video visit', giris: 'You do not need to come in for a check-up, a result review or a prescription renewal.',
     gerekenler: 'Before the visit', gerekenListe: ['A phone or computer with a camera', 'A quiet, well-lit place', 'A list of the medicines you take'],
     acil: 'In an emergency', acilMetin: 'With chest pain, shortness of breath or loss of consciousness, do not wait for a video visit. Call 112.',
     al: 'Book a video visit',
   },
   sonuclar: {
-    baslik: 'My results | Akıllı Klinik', aciklama: 'Test results, prescriptions and past appointments on one page, shown with sample account data.',
+    baslik: 'My results | Gamzeli Klinik', aciklama: 'Test results, prescriptions and past appointments on one page, shown with sample account data.',
     h1: 'My results', giris: 'You are viewing Elif’s sample account. The values do not belong to a real person.',
     tahliller: 'Tests', tahlil: 'Test', sonuc: 'Result', aralik: 'Expected range',
     satirlar: [['Haemoglobin', '13.8 g/dL', '12.0 - 15.5'], ['Iron', '74 µg/dL', '50 - 170'], ['Vitamin B12', '412 pg/mL', '200 - 900']],
@@ -98,14 +98,14 @@ const en: Metin = {
     gecmis: 'Past appointments', gecmisListe: [['12 December 2026', 'Dr. Aslı Koran', 'In clinic'], ['3 November 2026', 'Dr. Nihat Ergun', 'By video']],
   },
   hesap: {
-    baslik: 'My account | Akıllı Klinik', aciklama: 'Next appointment, family members and reminder settings, shown with a sample account.',
+    baslik: 'My account | Gamzeli Klinik', aciklama: 'Next appointment, family members and reminder settings, shown with a sample account.',
     h1: 'My account', giris: 'This student project has no real sign-in. A sample account named Elif is open by default.',
     yakinlar: 'My family', yakinListe: [['Elif, 32', 'Account owner'], ['Deniz, 6', 'My child']],
     tercihler: 'Reminder settings', sms: 'Text me one hour before', eposta: 'Email me when results are in', degistir: 'Change appointment',
   },
   kurumsal: {
-    baslik: 'About | Akıllı Klinik', aciklama: 'About Akıllı Klinik, common questions, and notes on privacy, cookies and accessibility.',
-    h1: 'About', giris: 'Akıllı Klinik is a fictional clinic that brings appointments, visits and results into one account.',
+    baslik: 'About | Gamzeli Klinik', aciklama: 'About Gamzeli Klinik, common questions, and notes on privacy, cookies and accessibility.',
+    h1: 'About', giris: 'Gamzeli Klinik is a fictional smart clinic that brings appointments, visits and results into one account.',
     hakkinda: 'About us', hakkindaMetin: [
       'You should not have to wait on the phone for an appointment or return to the clinic for a result. So we built everything around the free time slot: tap a time and your confirmation arrives at once.',
       'This clinic, with in-person and video visits in nine departments, was designed for the Web Design Basics course. The doctors, patients and values are not real.',
@@ -122,16 +122,16 @@ const en: Metin = {
     erisim: 'Accessibility', erisimMetin: 'The site works with a keyboard alone, focus is always visible and it respects the reduced motion setting. If something is hard to use, write to us on the contact page.',
   },
   iletisim: {
-    baslik: 'Contact and directions | Akıllı Klinik', aciklama: 'Write to Akıllı Klinik, call 0850 000 00 00, or see the address and opening hours.',
+    baslik: 'Contact and directions | Gamzeli Klinik', aciklama: 'Write to Gamzeli Klinik, call 0850 000 00 00, or see the address and opening hours.',
     h1: 'Contact and directions', giris: 'Write to us about anything other than appointments. We reply within one working day.',
     ad: 'Full name', adOrnek: 'Elif Yılmaz', eposta: 'Email', epostaOrnek: 'elif@example.com', konu: 'Topic', konuSec: 'Choose a topic',
     konular: ['Appointment', 'Results', 'Video visit', 'Suggestion or complaint'], mesaj: 'Your message', mesajOrnek: 'How can we help?', onay: 'I have read the', gonder: 'Send message', gonderiliyor: 'Sending', gonderHata: 'The message could not be sent. Check your connection and try again, or call 0850 000 00 00.',
-    tamam: 'Your message was sent, thank you', tamamMetin: 'It reached us as an email. As this is a student project, any reply will not come from a real clinic.', epostaKonusu: 'Akıllı Klinik contact form', yeni: 'Write another message',
+    tamam: 'Your message was sent, thank you', tamamMetin: 'It reached us as an email. As this is a student project, any reply will not come from a real clinic.', epostaKonusu: 'Gamzeli Klinik contact form', yeni: 'Write another message',
     ulasim: 'Clinic details', adres: 'Address', adresMetin: 'Örnek Mahallesi, Sağlık Caddesi No: 1, Uşak, Türkiye', telefon: 'Phone', calisma: 'Opening hours',
-    nasil: 'Getting here', nasilMetin: 'Take the bus to the “Akıllı Klinik” stop; the entrance is right across. Parking is behind the building and free for the first two hours.',
+    nasil: 'Getting here', nasilMetin: 'Take the bus to the “Gamzeli Klinik” stop; the entrance is right across. Parking is behind the building and free for the first two hours.',
   },
   randevu: {
-    baslik: 'Book a visit | Akıllı Klinik', aciklama: 'Choose who it is for, the department and the time, and confirm your appointment in three steps.',
+    baslik: 'Book a visit | Gamzeli Klinik', aciklama: 'Choose who it is for, the department and the time, and confirm your appointment in three steps.',
     h1: 'Book a visit', adimlar: ['Department', 'Doctor and time', 'Confirm'], adim: 'Step',
     kimin: 'Who is the visit for?', kisiler: [['kendim', 'Myself', 'Elif, 32'], ['cocuk', 'My child', 'Deniz, 6'], ['yakin', 'Another relative', 'Add a person']], yakinAd: 'Your relative’s name',
     nasil: 'How would you like to meet?', bransBaslik: 'Department and symptom', brans: 'Department', sikayet: 'Your symptom (optional)', sikayetOrnek: 'For example: a lasting cough',
@@ -150,7 +150,7 @@ const en: Metin = {
     mesaj: 'Write a message of at least 10 characters.', kvkk: 'Accept the privacy notice to continue.', yakin: 'Enter your relative’s name.', saat: 'Choose a doctor and a time.',
   },
   yok: {
-    baslik: 'Page not found | Akıllı Klinik', aciklama: 'The page you are looking for may have moved or never existed.',
+    baslik: 'Page not found | Gamzeli Klinik', aciklama: 'The page you are looking for may have moved or never existed.',
     h1: 'This page has no appointment', metin: 'The address may have moved or been mistyped. You can continue from here:', ana: 'Back to home', doktor: 'Find a doctor',
   },
 };

@@ -32,7 +32,7 @@ export interface Doktor {
 const SAATLER = ['09.30', '11.00', '13.00', '14.30', '16.00', '17.30'];
 const klinik = (yil: string, tr: string, en: string) => ({
   yil: { tr: `${yil} - bugün`, en: `${yil} - present` },
-  yer: { tr: `Akıllı Klinik, ${tr}`, en: `Akıllı Klinik, ${en}` },
+  yer: { tr: `Gamzeli Klinik ${tr}`, en: `Gamzeli Klinik, ${en}` },
 });
 const hastane = (yil: string) => ({
   yil: { tr: yil, en: yil },

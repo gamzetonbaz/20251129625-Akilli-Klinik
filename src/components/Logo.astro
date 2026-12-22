@@ -1,19 +1,25 @@
 ---
-interface Props { acik?: boolean }
-const { acik = false } = Astro.props;
+import { metin, type Dil } from '../i18n';
+interface Props { dil: Dil; acik?: boolean }
+const { dil, acik = false } = Astro.props;
+const m = metin(dil);
 ---
 <span class:list={['logo', { acik }]}>
   <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
     <rect class="kare" width="36" height="36" rx="10" />
     <path class="arti" d="M18 11v14M11 18h14" fill="none" stroke-width="6" stroke-linecap="round" />
   </svg>
-  <span>Akıllı Klinik</span>
+  <span class="ad">{m.site}{' '}<small>{m.slogan}</small></span>
 </span>
 <style>
-  .logo { display: inline-flex; align-items: center; gap: 10px; font: 700 24px / 36px var(--font-baslik); letter-spacing: -0.01em; color: var(--erik); white-space: nowrap; }
+  /* PSD: logo_mor ve logo_acik, 190 x 40 px kutu */
+  .logo { display: inline-flex; align-items: center; gap: 10px; height: 40px; color: var(--erik); white-space: nowrap; }
+  .ad { font: 700 20.5px / 23px var(--font-baslik); }
+  small { display: block; margin-top: -1px; font: 600 13px / 15px var(--font-metin); color: var(--gri); }
   .kare { fill: var(--erik); }
   .arti { stroke: var(--seftali); }
   .acik { color: var(--beyaz); }
+  .acik small { color: #e4dcea; }
   .acik .kare { fill: var(--beyaz); }
   .acik .arti { stroke: var(--erik); }
 </style>

@@ -22,7 +22,7 @@ const simdi = (s: Sayfa) => (aktif === s ? 'page' : undefined);
 <header class:list={['ust', { detay: mobilBaslik }]}>
   <div class="sarmal satir">
     {geri && <a class="kare-buton geri" href={geri} aria-label={m.menu.geri}><Icon ad="sol" /></a>}
-    <a class="logo-bag" href={yol('ana', dil)} aria-label={`${m.site}, ${m.sekme.ana}`}><Logo /></a>
+    <a class="logo-bag" href={yol('ana', dil)} aria-label={`${m.site} ${m.slogan}, ${m.sekme.ana}`}><Logo dil={dil} /></a>
     {mobilBaslik && <span class="mobil-baslik">{mobilBaslik}</span>}
 
     <nav class="genis" aria-label={m.menu.ad}>
@@ -54,7 +54,7 @@ const simdi = (s: Sayfa) => (aktif === s ? 'page' : undefined);
 
 <dialog class="mobil koyu" aria-label={m.menu.ad} data-menu>
   <div class="mobil-ust">
-    <a href={yol('ana', dil)} aria-label={`${m.site}, ${m.sekme.ana}`}><Logo acik /></a>
+    <a href={yol('ana', dil)} aria-label={`${m.site} ${m.slogan}, ${m.sekme.ana}`}><Logo dil={dil} acik /></a>
     <a class="dil acik" href={digerYol} hreflang={diger} lang={diger} aria-label={`${m.digerDilKisa}, ${m.digerDil}`} data-dil>{m.digerDilKisa}</a>
     <button type="button" class="kare-buton beyaz" aria-label={m.menu.kapat} data-menu-kapat><Icon ad="kapat" /></button>
   </div>

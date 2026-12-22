@@ -13,7 +13,7 @@ const kolonlar = [
 <footer class="koyu">
   <div class="sarmal">
     <div class="ust">
-      <div class="tanitim"><Logo acik /><p>{m.altbilgi.tanitim}</p></div>
+      <div class="tanitim"><Logo dil={dil} acik /><p>{m.altbilgi.tanitim}</p></div>
       {kolonlar.map((k, i) => (
         <nav class={`kolon k${i + 1}`} aria-label={k.baslik}>
           <p class="baslik">{k.baslik}</p>
@@ -63,7 +63,8 @@ const kolonlar = [
     .kolon ul { margin-top: 6px; }
     .kolon a { min-height: 30px; }
     .telefon { padding-block: 6px 1px; }
-    .tanitim p { margin-top: 11px; }
+    .tanitim { margin-top: -2px; }
+    .tanitim p { margin-top: 9px; }
     .alt ul { column-gap: 14px; }
     .alt a { min-width: 0; }
     .alt { display: flex; align-items: center; justify-content: space-between; padding-block: 4px 10px; }
