@@ -143,7 +143,7 @@ const kerem = doktorlar[0];
   .kisayollar small { display: none; font-size: 14px; line-height: 20px; }
   @media (max-width: 359px) { .kisayollar a { flex-direction: column; align-items: flex-start; } }
 
-  .saatler { display: grid; grid-template-columns: 1fr auto; align-items: center; margin-top: 18px; }
+  .saatler { display: grid; grid-template-columns: 1fr auto; align-items: center; margin-top: 13px; }
   .saatler .cipler { grid-column: 1 / -1; order: 3; margin-bottom: 14px; }
   .saatler-not { display: none; }
   .tum { display: flex; align-items: center; justify-content: flex-end; min-width: 44px; gap: 5px; min-height: 44px; font-weight: 600; font-size: 15px; }
@@ -241,27 +241,38 @@ const kerem = doktorlar[0];
     .hero-metin { margin-top: 28px; font-size: 20px; line-height: 31px; }
     .hero-sabit { top: 374px; bottom: auto; }
     .hero-buton { gap: 16px; }
-    .guven { margin-top: 34px; }
+    .en-yakin > :global(.kare) { margin-bottom: 4px; }
+    .guven { gap: 9px; margin: 34px 0 0 -2px; }
     .noktalar { margin: 50px 0 0 -4px; }
-    .noktalar button:nth-child(2) { margin-left: -14px; }
-    .en-yakin { right: auto; bottom: auto; top: 95px; left: 495px; }
+    .noktalar button:nth-child(2) { margin-left: -11px; }
+    .en-yakin { right: auto; bottom: auto; top: 97px; left: 494px; }
     .kisayollar { margin-top: 40px; }
-    .kisayollar ul { grid-template-columns: repeat(4, 1fr); gap: 0; min-height: 120px; padding: 16px 8px 16px 16px; }
+    .kisayollar ul { grid-template-columns: repeat(3, 277.5px) 1fr; gap: 0; min-height: 120px; padding: 16px 8px 16px 16px; }
+    .kisayollar a > span:last-child { padding-top: 5px; }
+    .kisayollar small { margin-top: 3px; }
     .saatler { margin-top: 84px; }
+    .tum { gap: 6px; margin-right: 2px; padding-bottom: 6px; }
     .saatler .cipler { gap: 12px; }
     .saatler .cipler { margin-block: 24px 28px; }
     .kartlar { grid-template-columns: repeat(3, 350px); }
     .sarmal > :global(.oneri) { margin-top: 85px; }
     .gorus { grid-template-columns: 540px 1fr; gap: 60px; margin-top: 106px; }
-    .gorus ol { gap: 30px; margin-block: 28px 34px; }
+    .gorus > div { padding-top: 10px; }
+    .gorus li { gap: 18px; }
+    .gorus li > span { margin-top: 4px; }
+    .gorus li p { margin-top: 1px; }
+    .gorus ol { gap: 29px; margin-block: 32px 34px; }
     .ikili { grid-template-columns: 635px 445px; margin-top: 93px; }
     .sonuclar { grid-template-columns: 1fr 244px; gap: 0; min-height: 350px; padding: 39px 25px 39px 48px; }
-    .sonuc-yazi { display: flex; flex-direction: column; align-items: flex-start; }
+    .sonuc-yazi { display: flex; flex-direction: column; align-items: flex-start; margin-bottom: -3px; }
+    .tahlil { padding-bottom: 14px; }
+    .tahlil dl { margin-top: 12px; }
+    .rozet { margin-top: 9px; }
     .sonuclar h2 { font-size: 34px; line-height: 40px; }
-    .sonuc-yazi p { max-width: 225px; margin-block: 20px auto; }
+    .sonuc-yazi p { max-width: 225px; margin-block: 18px auto; }
     .yakin { display: block; }
-    .yakin > div { padding: 12px 28px; }
-    .yakin h2 { font-size: 24px; }
+    .yakin > div { padding: 16px 28px 7px; }
+    .yakin h2 { margin-bottom: 1px; font-size: 24px; }
   }
 </style>
 <script>

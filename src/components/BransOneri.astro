@@ -47,9 +47,10 @@ const adlar = Object.fromEntries(branslar.map((b) => [b.id, b[dil]]));
     /* PSD: başlık 210 px'te, form 7. kolonda (735 px) başlar */
     .oneri { grid-template-columns: 522px 1fr; gap: 0; min-height: 300px; padding: 42px 48px 38px; align-items: start; }
     .oneri h2 { max-width: 346px; text-wrap: wrap; font-size: 36px; line-height: 42.5px; }
-    .oneri > div p { max-width: 400px; }
-    form { padding-top: 12px; }
-    .giris :global(.buton) { min-width: 158px; padding-inline: 20px; }
+    .oneri > div p { max-width: 400px; margin-top: 14px; }
+    form { padding-top: 8px; }
+    .sik { margin-block: 28px 13px; }
+    .giris :global(.buton) { min-width: 158px; margin-bottom: 2px; padding-inline: 20px; }
   }
 </style>
 <script>

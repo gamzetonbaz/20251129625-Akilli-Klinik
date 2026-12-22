@@ -30,7 +30,7 @@ const haftalar = Array.from({ length: 7 }, (_, i) => bicimle(`2026-12-${21 + i}`
   .takvim .ay-ust { display: flex; align-items: center; justify-content: space-between; min-height: 27px; }
   .takvim .ay-ad, .takvim .gun-ad { font: 700 18.5px / 27px var(--font-baslik); }
   .takvim .ay-ok, .takvim .hafta, .takvim .ay-izgara { display: none; }
-  .takvim .gun-ad { margin-block: 16px 9px; }
+  .takvim .gun-ad { margin-block: 13px 8px; }
   .takvim .saatler { display: grid; grid-template-columns: repeat(3, 96px); justify-content: space-between; gap: 10px 0; margin: 0; }
   .takvim .serit { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 30px) / 5); gap: 7.5px; margin: 5px -4px 0; padding: 4px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 4px; scrollbar-width: none; }
   .takvim .serit button { display: grid; justify-items: center; align-content: center; min-height: 74px; padding: 0; border: 1.5px solid var(--kenarlik); border-radius: 18px; background: var(--beyaz); font: 700 22px / 32px var(--font-baslik); scroll-snap-align: start; transition: background var(--gecis); }
@@ -41,18 +41,19 @@ const haftalar = Array.from({ length: 7 }, (_, i) => bicimle(`2026-12-${21 + i}`
 
   @media (min-width: 768px) {
     .takvim .serit { display: none; }
-    .takvim .ay-ok { display: flex; margin-right: -12px; }
+    .takvim .ay-ok { display: flex; margin: -4px -10px 0 0; }
+    .takvim .ay-ok button + button { margin-left: -7px; }
     .takvim .ay-ok button { display: grid; place-items: center; width: 44px; height: 44px; margin-block: -9px; padding: 0; border: 0; border-radius: var(--kose-kucuk); background: none; color: var(--erik); }
     .takvim .ay-ok button:hover:enabled { background: var(--acik-mor); }
     .takvim .ay-ok button:disabled { color: var(--gri); cursor: not-allowed; }
     .takvim .hafta, .takvim .ay-izgara { display: grid; grid-template-columns: repeat(7, 1fr); justify-items: center; }
     .takvim .hafta { margin-top: 12px; font-size: 14px; line-height: 20px; color: var(--gri); }
-    .takvim .ay-izgara { gap: 2px 0; margin-top: 12px; }
+    .takvim .ay-izgara { gap: 2px 0; margin-top: 10px; }
     .takvim .ay-izgara button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--kose-kucuk); background: none; font: 600 16px / 23px var(--font-metin); transition: background var(--gecis); }
     .takvim .ay-izgara button:hover:enabled { background: var(--acik-mor); }
     .takvim .ay-izgara button:disabled { font-weight: 400; color: var(--gri); cursor: not-allowed; }
     .takvim .ay-izgara [aria-pressed='true'], .takvim .ay-izgara [aria-pressed='true']:hover:enabled { background: var(--erik); color: var(--beyaz); }
-    .takvim .gun-ad { margin-block: 14px 11px; font: 600 17px / 25px var(--font-metin); }
+    .takvim .gun-ad { margin-block: 16px 11px; font: 600 17px / 25px var(--font-metin); }
     .takvim .saatler { gap: 12px 0; }
   }
 </style>
