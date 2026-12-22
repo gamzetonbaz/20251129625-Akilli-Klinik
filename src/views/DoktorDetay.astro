@@ -189,13 +189,17 @@ const sema = [
   const onayla = kart.querySelector<HTMLButtonElement>('[data-onayla]')!;
   const kimin = document.querySelector<HTMLSelectElement>('#kimin')!;
   let secim: Secim | undefined;
+  let hazir = false;
   const takvim = takvimKur(kart.querySelector<HTMLElement>('[data-takvim]')!, (s) => {
     secim = s;
     onayla.disabled = !s.saat;
+    // Seçim adrese yazılır: dil değişince, sayfa yenilenince ve bağlantı paylaşılınca korunur.
+    if (hazir) history.replaceState(null, '', `?${new URLSearchParams(s.saat ? { gun: s.gun, saat: s.saat } : { gun: s.gun })}${location.hash}`);
   });
   const adres = new URLSearchParams(location.search);
   if (adres.get('gun')) takvim.ayarla(JSON.parse(kart.querySelector<HTMLElement>('[data-takvim]')!.dataset.doktorVeri!), adres.get('gun'), adres.get('saat'));
   else takvim.varsayilan();
+  hazir = true;
 
   onayla.addEventListener('click', () => {
     const hedef = new URLSearchParams({
