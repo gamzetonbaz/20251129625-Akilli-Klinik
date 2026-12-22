@@ -1,0 +1,5 @@
+---
+interface Props { baslik: string; giris?: string }
+const { baslik, giris } = Astro.props;
+---
+<div class="sayfa-ust"><h1>{baslik}</h1>{giris && <p>{giris}</p>}</div>
