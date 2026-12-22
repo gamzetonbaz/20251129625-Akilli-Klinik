@@ -16,13 +16,13 @@ const t = m.iletisim;
     <SayfaUst baslik={t.h1} giris={t.giris} />
     <div class="izgara">
       <div>
-        <form novalidate data-iletisim data-hata={JSON.stringify(m.hata)}>
+        <form novalidate method="post" action="/api/iletisim" data-iletisim data-hata={JSON.stringify(m.hata)} data-gonderiliyor={t.gonderiliyor}>
           <div class="alan"><label for="ad">{t.ad}</label><input class="kutu" id="ad" name="ad" autocomplete="name" placeholder={t.adOrnek} data-kural="ad" aria-describedby="ad-hata" required /><p class="hata" id="ad-hata" aria-live="polite"></p></div>
           <div class="alan"><label for="eposta">{t.eposta}</label><input class="kutu" id="eposta" name="eposta" type="email" autocomplete="email" placeholder={t.epostaOrnek} data-kural="eposta" aria-describedby="eposta-hata" required /><p class="hata" id="eposta-hata" aria-live="polite"></p></div>
           <div class="alan genis"><label for="konu">{t.konu}</label><select class="kutu" id="konu" name="konu" data-kural="konu" aria-describedby="konu-hata" required><option value="">{t.konuSec}</option>{t.konular.map((k) => <option>{k}</option>)}</select><p class="hata" id="konu-hata" aria-live="polite"></p></div>
           <div class="alan genis"><label for="mesaj">{t.mesaj}</label><textarea class="kutu" id="mesaj" name="mesaj" rows="5" placeholder={t.mesajOrnek} data-kural="mesaj" aria-describedby="mesaj-hata" required></textarea><p class="hata" id="mesaj-hata" aria-live="polite"></p></div>
           <div class="genis"><KvkkOnay dil={dil} id="kvkk" /></div>
-          <div class="genis gonder"><Buton type="submit">{t.gonder}</Buton></div>
+          <div class="genis gonder"><Buton type="submit">{t.gonder}</Buton><p class="hata" role="alert" data-gonder-hata hidden>{t.gonderHata}</p></div>
         </form>
         <div class="tamam" data-tamam hidden><span><Icon ad="onay" boyut={32} /></span><h2 tabindex="-1">{t.tamam}</h2><p>{t.tamamMetin}</p><Buton tur="ikincil" data-yeni>{t.yeni}</Buton></div>
       </div>
@@ -64,9 +64,24 @@ const t = m.iletisim;
   const tamam = document.querySelector<HTMLElement>('[data-tamam]')!;
   const hatalar = JSON.parse(form.dataset.hata!);
   canliDogrula(form, hatalar);
-  form.addEventListener('submit', (e) => {
+  const dugme = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+  const gonderHata = form.querySelector<HTMLElement>('[data-gonder-hata]')!;
+  const dugmeYazisi = dugme.textContent!;
+
+  async function gonder() {
+    try { return (await fetch(form.action, { method: 'POST', body: new FormData(form) })).ok; } catch { return false; }
+  }
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!dogrula(form, hatalar)) return;
+    if (dugme.disabled || !dogrula(form, hatalar)) return;
+    dugme.disabled = true;
+    dugme.textContent = form.dataset.gonderiliyor!;
+    gonderHata.hidden = true;
+    const gitti = await gonder();
+    dugme.disabled = false;
+    dugme.textContent = dugmeYazisi;
+    gonderHata.hidden = gitti;
+    if (!gitti) return dugme.focus();
     form.hidden = true;
     tamam.hidden = false;
     tamam.querySelector('h2')!.focus();
