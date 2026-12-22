@@ -9,6 +9,10 @@ Randevu alma, görüntülü görüşme ve tahlil sonuçlarını tek yerde toplay
 
 Doktorlar, hastalar, telefon ve sağlık değerleri gerçek değildir.
 
+## Fikir: bir gün, bir saat
+
+Ana sayfa tasarımdaki başlıktan yola çıkar: "Sağlığın, senin saatinde". Sayfa, kliniğin 08.00'de başlayan bir günüdür. Kaydırdıkça arka plan sabah şeftalisinden gece moruna döner ve on iki ilaç kapsülünden kurulan 3D saat bölümden bölüme uçar. Kalp akrep gibi dolaşıp saati gösterir, ortadaki nesne her bölümde değişir: fotoğraf, takvim, branş nesnesi, görüşme yapan telefon, tahlil tüpü.
+
 ## Kurulum
 
 Node.js 22.23.4 veya üstü gerekir.
@@ -47,7 +51,7 @@ src/
   views/               sayfaların içeriği, iki dil aynı dosyayı kullanır
   pages/               adresler: Türkçe kökte, İngilizce /en/ altında
   scripts/             form doğrulama, takvim, 3D modeller ve sahneler
-  assets/              fotoğraflar ve 3D modellerin durağan görüntüleri
+  assets/              fotoğraflar ve 3D sahnelerin durağan görüntüleri
 public/                fontlar, favicon, paylaşım görseli
 ```
 
@@ -64,7 +68,17 @@ public/                fontlar, favicon, paylaşım görseli
 
 Klinik adı tasarımın ilk hâlinde Akıllı Klinik'ti, 22 Aralık 2026'da Gamzeli Klinik oldu. Logo Photoshop dosyalarının yeni kopyalarında (`web-gamzeli.psd`, `mobil-gamzeli.psd`, `stil_rehberi-gamzeli.psd`) da değiştirildi, yerleşim aynı kaldı. Depo adı ve adres eski adı taşır.
 
-Tasarımda olmayıp eklenenler: iletişim, 404, doktorlar, branşlar, görüntülü görüşme, sonuçlarım, hesabım ve kurumsal sayfaları, dil bağlantısı ve 3D nesneler. Hepsi aynı stil rehberini kullanır. 3D nesneler tasarımın yerleşimini, renklerini ve bölüm sırasını değiştirmez.
+Site önce PSD'ye birebir uyularak yapıldı (`9c1759f` commit'i ve öncesi), sonra 22 Aralık 2026'da daha modern bir yoruma geçti. Bugünkü sürümde tasarımdan ayrılan yerler:
+
+| Yer | Tasarımda | Sitede |
+| --- | --- | --- |
+| Ana sayfa açılışı | Krem zemin, sağda dikdörtgen fotoğraf, 72 px başlık | Şeftali zemin, fotoğraf 3D saatin kadranında, tam genişlikte başlık |
+| Ana sayfa bölümleri | Krem zemin üzerinde panel ve kartlar | Aynı bölümler aynı sırayla, her biri tam genişlikte kendi renginde |
+| Görüntülü görüşme bölümü | Fotoğraf | Ekranı kaydırdıkça değişen 3D telefon. Fotoğraf Görüntülü görüşme sayfasında |
+| Üst menü | Sayfaya yapışık beyaz bant | Yüzen, yuvarlak köşeli menü. Öğeler ve sıraları aynı |
+| Randevu al başlığı | 46 px başlık | Renkli açılış bandı ve büyük başlık. Form tasarımdaki gibi |
+
+Renkler, fontlar, metinler, bölüm sırası, doktor detayı ve formlar tasarımdaki gibidir. Tasarımda olmayıp eklenenler: iletişim, 404, doktorlar, branşlar, görüntülü görüşme, sonuçlarım, hesabım ve kurumsal sayfaları, dil bağlantısı ve 3D nesneler.
 
 Takvimde "bugün" 21 Aralık 2026 olarak sabittir. Böylece "Yarın, 22 Aralık Salı" gibi yazılar tasarımdaki ekranlarla aynı kalır (`src/data/takvim.ts`).
 
@@ -72,11 +86,11 @@ Takvimde "bugün" 21 Aralık 2026 olarak sabittir. Böylece "Yarın, 22 Aralık 
 
 | Ölçüt | Nerede |
 | --- | --- |
-| **1. Tasarıma sadakat** | Yerleşim PSD katmanlarına göre ölçüldü (aşağıda Test bölümü); 12 kolon x 65 px, 30 px ara, 1110 px içerik ve tüm HEX, punto değerleri `src/styles/tokens.css` |
+| **1. Tasarıma sadakat** | Renk, font, metin, bölüm sırası ve doktor detayı tasarımdan gelir, ayrılan yerler yukarıdaki tabloda; HEX, punto, boşluk ve 12 kolonluk grid değerleri `src/styles/tokens.css` |
 | **2. Stil rehberi** | Değişkenler `tokens.css`; buton durumları `src/components/Buton.astro`; form durumları `global.css`; ortak parçalar `src/components/` |
 | **3. Sayfalar, menü, dil** | Menü ve hamburger `Header.astro`; etkin sayfa `aria-current="page"`; dil bağlantısı aynı sayfanın diğer dilini açar (`src/i18n/index.ts`); iletişim formu `Iletisim.astro` doğrular ve [Web3Forms](https://web3forms.com) ile e-posta olarak gönderir, servis adresi ve anahtarı `src/data/site.ts`; 404 `Yok.astro` |
 | **4. Responsive** | Stiller önce mobil yazıldı, 768 ve 1200 px'te genişler; mobil sekme çubuğu `SekmeCubugu.astro` |
-| **5. Etkileşim** | Slider ve menü durumları `Ana.astro`, `Header.astro`; kart eğimi `src/scripts/egim.ts`; `prefers-reduced-motion` kuralları `global.css` ve 3D sahnelerde |
+| **5. Etkileşim** | Kaydırmayla ilerleyen 3D saat `src/scripts/saat-sahnesi.ts`; slider ve menü durumları `Ana.astro`, `Header.astro`; kart eğimi ve ışığı `src/scripts/egim.ts`; süzme ve sayfa geçişleri `src/scripts/gecis.ts`, `global.css`; `prefers-reduced-motion` kuralları `global.css` ve 3D sahnelerde |
 | **6. Erişilebilirlik** | İçeriğe geç bağlantısı, sıralı başlıklar, etiketli form alanları, görünür odak, Esc ile kapanan menüler; 3D nesnelerin metin karşılığı `src/data/branslar.ts` |
 | **7. Performans, SEO, GEO** | Sayfaya özel başlık ve açıklama, OG ve JSON-LD `Sayfa.astro`; `src/pages/` içinde `sitemap.xml`, `robots.txt`, `llms.txt`; WebP görseller `astro:assets` ile |
 | **8. Yayın** | GitHub Pages'te yayında, `main` dalına gelen her commit siteyi günceller (`.github/workflows/pages.yml`). Kaynak kod ve commit geçmişi bu depoda |
@@ -92,7 +106,10 @@ Site statik olduğu için mesajı e-postaya Web3Forms çevirir. Koddaki anahtar 
 
 ## 3D nesneler
 
-- Kalp, artı, kapsül ve branş nesnelerinin geometrisi `src/scripts/modeller.ts` içinde kodla kurulur. Renkler stil rehberindendir.
+- Saat, telefon, tüp, kalp, kapsül ve branş nesnelerinin geometrisi `src/scripts/modeller.ts` içinde kodla kurulur. Renkler stil rehberindendir.
+- HTML'deki her bölümde bir durak kutusu vardır (`Durak.astro`). `saat-sahnesi.ts` kaydırma sırasında saati bir kutunun yerinden ötekine taşır, bu yüzden telefon ve masaüstü için ayrı koordinat yazılmadı.
+- Telefonun ekranı `telefon-ekrani.ts` içinde 2D canvas ile çizilir, sayfanın dilini kullanır.
+- "Hangi branş" bölümünde önerilen branşın nesnesi saatin ortasına gelir.
 - Sayfa önce modellerin durağan WebP görüntüsüyle açılır. three.js sonradan yüklenir: masaüstünde sayfa boşa çıkınca, mobilde ilk dokunuş veya kaydırmada.
 - Etkileşim olmazsa hareket 5 saniye sonra durur. Hareket azaltma açıksa yalnızca durağan görüntü kalır.
 
@@ -114,7 +131,7 @@ Diğer denetimler, Google Chrome ile:
 - **Klavye:** Tab ile bütün sayfa türleri gezildi, odak her öğede görünüyor. Menü ve branş paneli Esc ile kapanıyor, odak açan düğmeye dönüyor. Slider ok tuşlarıyla değişiyor.
 - **Karşıtlık:** Düğme, çip, saat ve menülerin normal, üzerine gelme ve basılı renkleri en az 8,2:1.
 - **Kod:** axe-core (WCAG 2.2 AA) ve html-validate taramalarında hata yok, `npm run check` temiz.
-- **PSD ölçümü:** 6 ekrandaki 444 yazı, simge ve kutu katmanının yeri site görüntüsüyle karşılaştırıldı. En büyük fark masaüstünde 2 px, mobilde 3 px.
+- **PSD ölçümü:** Birebir sürümde (`9c1759f`) 6 ekrandaki 444 yazı, simge ve kutu katmanının yeri site görüntüsüyle karşılaştırıldı. En büyük fark masaüstünde 2 px, mobilde 3 px.
 - **İletişim formu:** Boş alan, hatalı adres, bağlantı kesintisi ve gerçek gönderim denendi, mesaj e-posta kutusuna ulaştı.
 
 ## Kaynaklar
