@@ -108,10 +108,10 @@ const sema = [
   .randevu :global(.takvim) { margin-top: 18px; }
   .kimin { position: relative; display: grid; grid-template-columns: 44px 1fr 24px; column-gap: 14px; align-items: center; margin-top: 26px; padding: 9px 13px; border: 1.5px solid var(--cizgi); border-radius: 20px; background: var(--beyaz); }
   .kimin:hover, .kimin:focus-within { border-color: var(--erik); }
-  .kimin > :global(.kare) { grid-row: 1 / 3; }
-  .kimin label { font-size: 14px; line-height: 20px; color: var(--gri); }
-  .kimin select { grid-column: 2; appearance: none; position: static; padding: 0; border: 0; background: none; font-weight: 600; font-size: 16.5px; line-height: 24px; outline: none; }
-  .kimin select::after { content: ''; }
+  .kimin > :global(.kare) { grid-area: 1 / 1 / 3; }
+  .kimin label { grid-area: 1 / 2; pointer-events: none; font-size: 14px; line-height: 20px; color: var(--gri); }
+  /* Seçim kutusu kartın tamamını kaplar, kartın her yerine dokunulabilir */
+  .kimin select { grid-area: 1 / 1 / 3 / 4; appearance: none; align-self: stretch; width: auto; height: auto; min-height: 0; margin: -9px -13px; padding: 29px 48px 9px 71px; border: 0; border-radius: 20px; background: none; font-weight: 600; font-size: 16.5px; line-height: 24px; outline: none; cursor: pointer; }
   .kimin:has(select:focus-visible) { outline: 3px solid var(--erik); outline-offset: 3px; }
   .kimin > :global(svg) { grid-area: 1 / 3 / 3; color: var(--erik); pointer-events: none; }
   .kisa-not { margin-top: 14px; text-align: center; font-size: 15px; line-height: 23px; color: var(--gri); }
