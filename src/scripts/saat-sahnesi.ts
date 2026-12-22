@@ -14,7 +14,7 @@ export interface Durak { kutu: HTMLElement; saat: number }
 export interface Ayar { duraklar: Durak[]; ekran: EkranMetni; fotolar: { hero: string[]; yakin: string; doktor: string } }
 
 /** Durak kutusunun bir kenarı sahnede kaç birimdir */
-const KUTU = 5;
+const KUTU = 5.35;
 const YARICAP = 2.02;
 const { clamp, lerp, smoothstep } = MathUtils;
 
