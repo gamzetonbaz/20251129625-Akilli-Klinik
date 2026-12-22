@@ -67,6 +67,7 @@ const adlar = Object.fromEntries(branslar.map((b) => [b.id, b[dil]]));
     cevap.hidden = false;
     bag.hidden = !brans;
     cevap.textContent = !yazi ? form.dataset.bos! : brans ? form.dataset.sonuc!.replace('{brans}', adlar[brans]) : form.dataset.yok!;
+    if (brans) document.dispatchEvent(new CustomEvent('brans-onerildi', { detail: brans }));
     if (brans) bag.href = `${form.dataset.randevu}?${new URLSearchParams({ brans, sikayet: yazi })}`;
     if (!yazi) kutu.focus();
   });

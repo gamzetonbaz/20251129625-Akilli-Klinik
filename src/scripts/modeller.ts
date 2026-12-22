@@ -3,8 +3,8 @@
  * Her nesne yaklaşık 2 birim boyundadır ve merkezi (0, 0, 0) noktasındadır.
  */
 import {
-  BufferGeometry, CapsuleGeometry, CatmullRomCurve3, Color, CylinderGeometry, ExtrudeGeometry, Group, LatheGeometry, Mesh,
-  MeshPhysicalMaterial, Shape, SphereGeometry, SplineCurve, TorusGeometry, TubeGeometry, Vector2, Vector3,
+  BufferGeometry, CapsuleGeometry, CatmullRomCurve3, CircleGeometry, Color, CylinderGeometry, ExtrudeGeometry, Group, LatheGeometry, Mesh, MeshBasicMaterial,
+  MeshPhysicalMaterial, Shape, ShapeGeometry, SphereGeometry, SplineCurve, TorusGeometry, TubeGeometry, Vector2, Vector3, type Texture,
 } from 'three';
 
 const RENK = { erik: '#4a2c6d', koyu: '#371f54', seftali: '#ffb38a', acikSeftali: '#ffd9c2', acikMor: '#d9c8e6', beyaz: '#ffffff', yesil: '#2f9a76', kirmizi: '#e8735a' };
@@ -36,20 +36,6 @@ const yuvarlakKare = (w: number, h: number, r: number) => {
   s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
   return s;
 };
-
-/** Logodaki artı işareti */
-export function arti(renk: Renk = 'erik') {
-  const k = 0.34, u = 0.86, r = 0.2, s = new Shape();
-  const koseler = [[-k, -u], [k, -u], [k, -k], [u, -k], [u, k], [k, k], [k, u], [-k, u], [-k, k], [-u, k], [-u, -k], [-k, -k]];
-  koseler.forEach(([x, y], i) => {
-    const [ox, oy] = koseler[(i + 11) % 12], [sx, sy] = koseler[(i + 1) % 12];
-    const ic = i % 3 === 2 ? 0.06 : r;
-    const a = [x + Math.sign(ox - x) * ic, y + Math.sign(oy - y) * ic], b = [x + Math.sign(sx - x) * ic, y + Math.sign(sy - y) * ic];
-    if (i === 0) s.moveTo(a[0], a[1]); else s.lineTo(a[0], a[1]);
-    s.quadraticCurveTo(x, y, b[0], b[1]);
-  });
-  return grup(parca(kabart(s, 0.3, 0.14), renk));
-}
 
 export function kalp(ritim = true) {
   const s = new Shape();
@@ -171,7 +157,53 @@ function elma() {
   return g;
 }
 
-/** Randevu yaprağı: ana sayfa sahnesinde kullanılır */
+/** Saatin kadranı: iki yüzü ayrı resim taşıyan kalın bir para. Dönünce arkadaki resim görünür. */
+export function kadran(on: Texture, arka: Texture) {
+  const govde = parca(new CylinderGeometry(1, 1, 0.12, 96), 'beyaz');
+  govde.rotation.x = Math.PI / 2;
+  const kenar = parca(new TorusGeometry(1, 0.07, 20, 120), 'beyaz');
+  const yuz = (resim: Texture, yon: number) => {
+    const m = new Mesh(new CircleGeometry(0.97, 96), new MeshBasicMaterial({ map: resim }));
+    m.position.z = 0.065 * yon;
+    if (yon < 0) m.rotation.y = Math.PI;
+    return m;
+  };
+  return grup(govde, kenar, yuz(on, 1), yuz(arka, -1));
+}
+
+/** Görüntülü görüşme telefonu. Ekranı telefon-ekrani.ts çizer. */
+export function telefon(ekran: Texture) {
+  const w = 0.94, h = 1.98;
+  const cam = new ShapeGeometry(yuvarlakKare(w, h, 0.13), 12);
+  // ShapeGeometry köşe konumunu doğrudan uv yapar; resmin ekrana oturması için 0-1 aralığına çekilir.
+  const uv = cam.attributes.uv;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / w + 0.5, uv.getY(i) / h + 0.5);
+  const yuz = new Mesh(cam, new MeshBasicMaterial({ map: ekran }));
+  yuz.position.z = 0.086;
+  const g = grup(parca(kabart(yuvarlakKare(0.94, 1.98, 0.13), 0.07, 0.045), 'koyu', [0, 0, 0], 0.2), yuz);
+  for (const [x, y, u] of [[0.53, 0.42, 0.2], [-0.53, 0.55, 0.1], [-0.53, 0.26, 0.1]]) g.add(parca(new CapsuleGeometry(0.018, u, 6, 14), 'seftali', [x, y, 0]));
+  return g;
+}
+
+/** Kan tahlili tüpü */
+export function tup() {
+  const govde = (r: number, alt: number, ust: number) => {
+    const n: Vector2[] = [];
+    for (let i = 0; i <= 14; i++) n.push(new Vector2(Math.sin((i / 14) * Math.PI / 2) * r, alt + r - Math.cos((i / 14) * Math.PI / 2) * r));
+    n.push(new Vector2(r, ust));
+    return new LatheGeometry(n, 52);
+  };
+  const cam = new Mesh(govde(0.34, -1, 0.72), new MeshPhysicalMaterial({ color: '#ffffff', transparent: true, opacity: 0.28, roughness: 0.05, clearcoat: 1, depthWrite: false }));
+  const etiket = parca(new CylinderGeometry(0.347, 0.347, 0.5, 52, 1, true, -1.1, 2.2), 'beyaz', [0, 0.28, 0], 0.6);
+  const g = grup(parca(govde(0.29, -0.95, 0.02), 'kirmizi', [0, 0, 0], 0.15), parca(new CylinderGeometry(0.29, 0.29, 0.02, 52), 'kirmizi', [0, 0.02, 0]), etiket, cam);
+  g.add(parca(new CylinderGeometry(0.4, 0.4, 0.3, 52), 'seftali', [0, 0.86, 0]), parca(new TorusGeometry(0.37, 0.05, 16, 52), 'seftali', [0, 1.01, 0]));
+  g.children[g.children.length - 1].rotation.x = Math.PI / 2;
+  g.add(parca(new CylinderGeometry(0.37, 0.37, 0.09, 52), 'seftali', [0, 1.0, 0]));
+  g.rotation.z = -0.32;
+  return grup(g);
+}
+
+/** Randevu yaprağı: saatin ortasında, boş saatler bölümünde görünür */
 export function takvimYapragi() {
   const g = grup(parca(kabart(yuvarlakKare(1.5, 1.5, 0.28), 0.12, 0.07), 'beyaz', [0, -0.04, 0]), parca(kabart(yuvarlakKare(1.5, 0.42, 0.16), 0.14, 0.07), 'erik', [0, 0.58, 0.02]));
   for (const x of [-0.42, 0.42]) g.add(parca(new CapsuleGeometry(0.07, 0.22, 8, 20), 'seftali', [x, 0.86, 0.06]));

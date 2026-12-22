@@ -22,6 +22,8 @@
   --pasif-zemin: #e5deea;
   --pasif-yazi: #8b8097;
   --erik-acik: #5f4084;
+  /* Ana sayfada öğleden sonranın rengi: açık mor ile çizgi renginin arası */
+  --gun-mor: #dccfe6;
 
   --font-baslik: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif;
   --font-metin: 'Figtree', 'Segoe UI', sans-serif;
@@ -59,12 +61,16 @@
   --kenar: 20px;
   --ara: 30px;
 
+  /* Yüzen üst menünün kapladığı yükseklik */
+  --ust-yuk: 80px;
+
   --gecis: 180ms ease;
 }
 
 @media (min-width: 768px) {
   :root {
     --kenar: 40px;
+    --ust-yuk: 100px;
     --h1: 48px;
     --h1-satir: 54px;
     --h2: 34px;

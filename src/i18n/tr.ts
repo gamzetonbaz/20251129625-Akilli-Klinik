@@ -25,8 +25,8 @@ export default {
     baslik: 'Gamzeli Klinik | Akıllı klinikte randevu ve sonuçlar',
     aciklama: 'Doktorunu seç, boş saate dokun, randevun hazır olsun. Görüntülü görüşme ve tahlil sonuçların da aynı yerde.',
     slaytlar: [
-      { baslik: ['Sağlığın,', 'senin saatinde'], metin: 'Randevunu al, doktorunla görüntülü görüş, sonuçlarını aynı yerden aç.', alt: 'Telefonuna bakıp gülümseyen gözlüklü kadın' },
-      { baslik: ['Aynı gün,', 'aynı doktor'], metin: 'Çocuğun için de anne baban için de tek hesaptan randevu alırsın.', alt: 'Muayene odasında hastasını dinleyen doktor' },
+      { baslik: ['Sağlığın,', 'senin saatinde'], metin: 'Randevunu al, doktorunla görüntülü görüş, sonuçlarını aynı yerden aç.' },
+      { baslik: ['Aynı gün,', 'aynı doktor'], metin: 'Çocuğun için de anne baban için de tek hesaptan randevu alırsın.' },
     ],
     slayt: 'Slayt', slaytlarAd: 'Öne çıkanlar',
     guven: 'Telefonda beklemeden, onayın anında gelir.',
@@ -36,7 +36,15 @@ export default {
       randevu: ['Randevu al', 'Üç seçim, bir onay'], gorusme: ['Görüntülü görüşme', 'Evden doktoruna bağlan'],
       sonuclar: ['Sonuçlarım', 'Tahlil ve reçeteler'], doktor: ['Doktor bul', 'Branşa veya ada göre'],
     },
-    sahneAlt: 'Üç boyutlu kalp, artı işareti ve ilaç kapsülleri', sahneAltDar: 'Üç boyutlu kalp ve ilaç kapsülü',
+    // Günün saatleri: her bölüm, akıllı kliniğin bir gününden bir an
+    anlar: [[8, '08.00', 'Klinik açılıyor'], [9.5, '09.30', 'Boş saat arıyorsun'], [11, '11.00', 'Öksürük geçmiyor'], [14.5, '14.30', 'Doktorun ekranda'], [18, '18.00', 'Sonuçların geldi'], [20, '20.00', 'Sıra annende']] as [number, string, string][],
+    duraklar: [
+      'İlaç kapsüllerinden bir saat, ortasında telefonuna bakıp gülümseyen gözlüklü kadın, sekizde üç boyutlu bir kalp', 'Kapsül saatin ortasında üç boyutlu takvim yaprağı',
+      'Kapsül saatin ortasında üç boyutlu stetoskop', 'Kapsül saatin önünde, ekranında Dr. Kerem Aydın ile görüntülü görüşme açık üç boyutlu telefon',
+      'Kapsül saatin ortasında üç boyutlu kan tahlili tüpü', 'Kapsül saatin ortasında telefonuna bakıp gülümseyen yaşlı kadın, sekizde üç boyutlu bir kalp',
+    ],
+    durakIkinci: 'Kapsül saatin ortasında, muayene odasında hastasını dinleyen doktor',
+    ekran: { saatSec: 'Saatini seç', gun: '24 Aralık Perşembe', saatler: ['13.00', '14.30', '16.00'], onayla: 'Randevuyu onayla', doktor: 'Dr. Kerem Aydın', brans: 'Kardiyoloji', sure: '04.12', hazir: 'Reçeten hazır', satirlar: [['Doktorun', 'Dr. Kerem Aydın'], ['Kullanım', 'Sabah ve akşam, tok'], ['Kontrol', 'Bir hafta sonra']] as [string, string][], ac: 'Sonuçlarımda aç' },
     merhaba: 'Merhaba Elif', yaklasan: 'Yaklaşan randevun', yaklasanDoktor: 'Dr. Kerem Aydın, görüntülü', katil: 'Görüşmeye katıl',
     saatler: 'En yakın boş saatler', saatlerNot: 'Saate dokun, randevun hazır olsun.', tumDoktorlar: 'Tüm doktorları gör',
     onerBaslik: 'Hangi branşa gideceğini bilmiyor musun?',
@@ -54,7 +62,7 @@ export default {
     ],
     sonucBaslik: ['Sonucun çıkınca', 'haber veririz'], sonucMetin: 'Tahlillerini ve reçetelerini geçmişiyle birlikte görürsün.', sonucAc: 'Sonuçlarımı aç',
     tahlil: 'Kan tahlili', tahlilTarih: '18 Aralık 2026', degerler: [['Hemoglobin', '13,8'], ['Demir', '74'], ['B12 vitamini', '412']], normal: 'Değerler normal',
-    yakinBaslik: 'Yakının için de randevu al', yakinMetin: 'Anne babanı ya da çocuğunu hesabına ekle.', yakinAlt: 'Telefonuna bakıp gülümseyen yaşlı kadın',
+    yakinBaslik: 'Yakının için de randevu al', yakinMetin: 'Anne babanı ya da çocuğunu hesabına ekle.',
   },
   doktor: {
     baslik: '{ad}, {unvan} | Gamzeli Klinik', aciklama: '{ad} ile klinikte veya görüntülü randevu al. Uzmanlık alanları, boş saatler ve sık sorulanlar.',
