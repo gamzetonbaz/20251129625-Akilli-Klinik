@@ -48,3 +48,20 @@ export const acikGunler = (adet: number): string[] => {
   }
   return sonuc;
 };
+
+/** Takvimin ihtiyaç duyduğu doktor bilgisi. Sayfaya JSON olarak yazılır. */
+export interface TakvimDoktoru {
+  id: string;
+  ad: string;
+  brans: string;
+  saatler: string[];
+  dolu: Record<string, string[]>;
+  secili: { gun: string; saat: string };
+}
+
+/** Dolu saatler. Elle girilmemiş günlerde güne göre değişen iki saat dolu görünür. */
+export function doluSaatler(d: TakvimDoktoru, gun: string): string[] {
+  if (d.dolu[gun]) return d.dolu[gun];
+  const sayi = Number(gun.slice(8)) + d.id.length;
+  return [d.saatler[sayi % 6], d.saatler[(sayi * 5 + 1) % 6]];
+}

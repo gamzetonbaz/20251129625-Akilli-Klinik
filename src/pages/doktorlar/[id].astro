@@ -1,0 +1,7 @@
+---
+import DoktorDetay from '../../views/DoktorDetay.astro';
+import { doktorlar } from '../../data/doktorlar';
+export const getStaticPaths = () => doktorlar.map((doktor) => ({ params: { id: doktor.id }, props: { doktor } }));
+const { doktor } = Astro.props;
+---
+<DoktorDetay doktor={doktor} dil="tr" />

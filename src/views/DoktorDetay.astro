@@ -1,0 +1,195 @@
+---
+import { Image } from 'astro:assets';
+import Sayfa from '../layouts/Sayfa.astro';
+import Buton from '../components/Buton.astro';
+import Icon, { type IkonAdi } from '../components/Icon.astro';
+import IkonKare from '../components/IkonKare.astro';
+import Secici from '../components/Secici.astro';
+import Takvim from '../components/Takvim.astro';
+import Sorular from '../components/Sorular.astro';
+import DoktorKarti from '../components/DoktorKarti.astro';
+import { metin, yol, doktorYolu, type Dil } from '../i18n';
+import { basHarf, doktorlar, type Doktor } from '../data/doktorlar';
+import { bransAdi } from '../data/branslar';
+import { YARIN, gunAdi, saatYaz } from '../data/takvim';
+
+interface Props { doktor: Doktor; dil: Dil }
+const { doktor: d, dil } = Astro.props;
+const m = metin(dil);
+const t = m.doktor;
+const doldur = (s: string) => s.replaceAll('{ad}', d.ad).replace('{unvan}', d.unvan[dil]);
+const ilkGun = d.ilk.gun === YARIN ? m.ortak.yarin.toLocaleLowerCase(dil) : gunAdi(d.ilk.gun, dil);
+const bilgiler: [IkonAdi, string][] = [
+  ['konum', t.turler], ['saat', `${t.ilkBos} ${ilkGun} ${saatYaz(d.ilk.saatler[0], dil)}`], ['bilgi', d.diller[dil]],
+];
+const onceIkon: IkonAdi[] = ['kod', 'sonuc', 'kisi'];
+const diger = doktorlar.find((x) => x.id !== d.id && x.foto && x.ilk.gun === YARIN && x.id !== 'kerem-aydin') ?? doktorlar[0];
+const adres = { tr: doktorYolu(d.id, 'tr'), en: doktorYolu(d.id, 'en') };
+const mutlak = (y: string) => new URL(y, Astro.site).href;
+const sema = [
+  { '@type': 'Physician', name: d.ad, url: mutlak(adres[dil]), description: d.tanitim[dil], medicalSpecialty: bransAdi(d.brans, dil), parentOrganization: { '@id': mutlak('/#klinik') } },
+  { '@type': 'BreadcrumbList', itemListElement: [[m.menu.doktorlar, yol('doktorlar', dil)], [d.ad, adres[dil]]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item: mutlak(item) })) },
+  { '@type': 'FAQPage', mainEntity: t.sorular.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
+];
+---
+<Sayfa dil={dil} aktif="doktorlar" adres={adres} baslik={doldur(t.baslik)} aciklama={doldur(t.aciklama)} mobilBaslik={t.mobil} geri={yol('ana', dil)} sekme={false} sema={sema}>
+  <div class="sarmal">
+    <nav class="yol" aria-label={t.yol}>
+      <ol>
+        <li><a href={yol('doktorlar', dil)}>{m.menu.doktorlar}</a></li>
+        <li><a href={`${yol('doktorlar', dil)}?brans=${d.brans}`}>{bransAdi(d.brans, dil)}</a></li>
+        <li aria-current="page">{d.ad}</li>
+      </ol>
+    </nav>
+    <div class="izgara">
+      <section class="tanitim" aria-labelledby="ad">
+        {d.fotoBuyuk
+          ? <Image src={d.fotoBuyuk} alt={`${d.ad}, ${m.ortak.portre}`} widths={[224, 350].filter((g) => g <= d.fotoBuyuk!.width)} sizes="(min-width: 768px) 255px, 112px" loading="eager" fetchpriority="high" class="foto" />
+          : <span class="foto harf" aria-hidden="true">{basHarf(d.ad)}</span>}
+        <div class="kim">
+          <h1 id="ad">{d.ad}</h1>
+          <p class="unvan">{d.unvan[dil]}</p>
+          <ul>{bilgiler.map(([ikon, yazi], i) => <li class={`b${i}`}><Icon ad={ikon} boyut={22} />{yazi}</li>)}</ul>
+          <p class="metin">{d.tanitim[dil]}</p>
+        </div>
+      </section>
+
+      <aside>
+        <section class="randevu" id="randevu" aria-labelledby="randevu-baslik" data-hedef={yol('randevu', dil)} data-doktor-id={d.id}>
+          <h2 id="randevu-baslik">{t.randevu}</h2>
+          <Secici dil={dil} />
+          <Takvim doktor={d} dil={dil} />
+          <div class="kimin">
+            <IkonKare ad="kisi" acik boyut={44} />
+            <label for="kimin">{t.kimin}</label>
+            <select id="kimin">{t.kisiler.map(([deger, ad]) => <option value={deger}>{ad}</option>)}</select>
+            <Icon ad="asagi" />
+          </div>
+          <p class="kisa-not">{t.hatirlatKisa}</p>
+          <div class="onay-cubugu"><Buton data-onayla>{t.onayla}</Buton></div>
+        </section>
+        <p class="not"><Icon ad="hatirlat" boyut={22} />{t.hatirlat}</p>
+        <section class="once" aria-labelledby="once"><h2 id="once">{t.once}</h2><ul>{t.onceListe.map((o, i) => <li><Icon ad={onceIkon[i]} />{o}</li>)}</ul></section>
+        <section class="diger" aria-labelledby="diger"><h2 id="diger">{t.diger}</h2><DoktorKarti doktor={diger} dil={dil} /></section>
+      </aside>
+
+      <div class="ayrinti">
+        <section aria-labelledby="alanlar"><h2 id="alanlar">{t.alanlar}</h2><ul class="alanlar">{d.alanlar[dil].map((x) => <li><Icon ad="onay" boyut={22} />{x}</li>)}</ul></section>
+        <section aria-labelledby="gecmis"><h2 id="gecmis">{t.gecmis}</h2><ol class="gecmis">{d.gecmis.map((g) => <li><span>{g.yil[dil]}</span><strong>{g.yer[dil]}</strong></li>)}</ol></section>
+        <section aria-labelledby="sss"><h2 id="sss">{t.sss}</h2><Sorular sorular={t.sorular} /></section>
+      </div>
+    </div>
+  </div>
+</Sayfa>
+
+<style>
+  :global(body) { padding-bottom: 108px; }
+  .yol { display: none; }
+  .izgara { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .tanitim { display: flex; gap: 18px; margin-top: 10px; }
+  .foto { flex: none; width: 112px; height: 112px; border-radius: 16px; object-fit: cover; }
+  .harf { display: grid; place-items: center; background: var(--acik-seftali); color: var(--erik); font: 700 36px / 1 var(--font-baslik); }
+  h1 { font-size: 23px; line-height: 31px; }
+  .unvan { font-size: 16px; line-height: 23px; }
+  .kim ul { margin-top: 5px; }
+  .kim li { display: flex; align-items: center; gap: 6px; font-size: 15px; line-height: 25px; }
+  .kim li :global(svg) { flex: none; width: 20px; height: 20px; color: var(--erik); }
+  .kim .b1, .kim .metin { display: none; }
+
+  .randevu > h2 { display: none; }
+  .randevu :global(.takvim) { margin-top: 18px; }
+  .kimin { position: relative; display: grid; grid-template-columns: 44px 1fr 24px; column-gap: 14px; align-items: center; margin-top: 26px; padding: 9px 13px; border: 1.5px solid var(--cizgi); border-radius: 20px; background: var(--beyaz); }
+  .kimin:hover, .kimin:focus-within { border-color: var(--erik); }
+  .kimin > :global(.kare) { grid-row: 1 / 3; }
+  .kimin label { font-size: 14px; line-height: 20px; color: var(--gri); }
+  .kimin select { grid-column: 2; appearance: none; position: static; padding: 0; border: 0; background: none; font-weight: 600; font-size: 16.5px; line-height: 24px; outline: none; }
+  .kimin select::after { content: ''; }
+  .kimin:has(select:focus-visible) { outline: 3px solid var(--erik); outline-offset: 3px; }
+  .kimin > :global(svg) { grid-area: 1 / 3 / 3; color: var(--erik); pointer-events: none; }
+  .kisa-not { margin-top: 14px; text-align: center; font-size: 15px; line-height: 23px; color: var(--gri); }
+  .onay-cubugu { position: fixed; z-index: 15; inset: auto 0 0; padding: 18px var(--kenar) max(24px, env(safe-area-inset-bottom)); border-top: 1px solid var(--cizgi); background: var(--beyaz); }
+  .onay-cubugu :global(.buton) { width: 100%; }
+  .not { display: none; }
+  .once { margin-top: 28px; padding: 22px 28px 26px; border-radius: 28px; background: var(--acik-seftali); }
+  .once h2, .diger h2 { font-size: 22px; line-height: 32px; }
+  .once h2 { color: var(--metin); }
+  .once li { display: flex; align-items: center; gap: 14px; margin-top: 12px; font-size: 16.5px; line-height: 28px; }
+  .once li :global(svg) { flex: none; color: var(--erik); }
+  .diger { margin-top: 28px; }
+  .diger h2 { margin-bottom: 14px; }
+
+  .ayrinti { display: grid; gap: 36px; margin-top: 12px; }
+  .ayrinti h2 { margin-bottom: 16px; font-size: 24px; line-height: 30px; }
+  .alanlar { display: grid; gap: 12px; }
+  .alanlar li { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 16px; border: 1.5px solid var(--cizgi); border-radius: 16px; background: var(--beyaz); font-weight: 600; font-size: 16.5px; line-height: 24px; }
+  .alanlar :global(svg) { flex: none; color: var(--yesil); }
+  .gecmis li { position: relative; display: grid; padding: 0 0 24px 35px; }
+  .gecmis li::before { content: ''; position: absolute; z-index: 1; top: 4px; left: 1px; width: 14px; height: 14px; border: 2px solid var(--erik); border-radius: 50%; background: var(--seftali); }
+  .gecmis li::after { content: ''; position: absolute; top: 12px; bottom: -4px; left: 7px; width: 2px; background: var(--kenarlik); }
+  .gecmis li:last-child { padding-bottom: 0; }
+  .gecmis span { font-size: 15.5px; line-height: 22px; color: var(--gri); }
+  .gecmis strong { font-weight: 600; font-size: 17.5px; line-height: 26px; }
+
+  @media (min-width: 768px) {
+    :global(body) { padding-bottom: 0; }
+    .yol { display: block; margin-top: 18px; font-size: 15.5px; line-height: 22px; color: var(--gri); }
+    .yol ol { display: flex; flex-wrap: wrap; align-items: center; }
+    .yol li { display: flex; align-items: center; }
+    .yol li + li::before { content: '/'; margin-inline: 8px; }
+    .yol a { display: flex; align-items: center; min-height: 44px; }
+    .yol a:hover { color: var(--erik); text-decoration: underline; text-underline-offset: 3px; }
+    .yol [aria-current] { font-weight: 600; color: var(--metin); }
+    .izgara { gap: 40px; margin-top: 12px; }
+    .tanitim { gap: 30px; margin: 0; }
+    .foto { width: 255px; height: 312px; border-radius: var(--kose-kart); }
+    .harf { font-size: 80px; }
+    h1 { margin-top: 6px; font-size: 42px; line-height: 50px; }
+    .unvan { margin-top: 7px; font-weight: 600; font-size: 19px; line-height: 28px; }
+    .kim ul { margin-top: 8px; }
+    .kim li, .kim .b1 { display: flex; gap: 12px; font-size: 17px; line-height: 36px; }
+    .kim li :global(svg) { width: 22px; height: 22px; }
+    .kim .metin { display: block; margin-top: 16px; font-size: 17px; line-height: 26px; color: var(--gri); }
+    .randevu { max-width: 445px; padding: 20px 46px 26px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-panel); background: var(--beyaz); }
+    .randevu > h2 { display: block; margin-bottom: 17px; font-size: 28px; line-height: 33px; }
+    .randevu :global(.takvim) { margin-top: 23px; }
+    .kimin, .kisa-not { display: none; }
+    .onay-cubugu { position: static; margin-top: 28px; padding: 0; border: 0; }
+    .not { display: flex; gap: 10px; max-width: 445px; margin-top: 22px; padding-left: 2px; font-size: 15.5px; line-height: 24px; color: var(--gri); }
+    .not :global(svg) { flex: none; color: var(--erik); }
+    .once { max-width: 445px; margin-top: 45px; padding: 22px 30px 24px; }
+    .diger { max-width: 350px; }
+    .ayrinti h2 { font-size: 30px; line-height: 36px; }
+    .alanlar { grid-template-columns: 1fr 1fr; gap: 14px 15px; }
+  }
+  @media (min-width: 1200px) {
+    /* 12 kolonun 7'si içerik (635 px), 5'i randevu kartı (445 px) */
+    .izgara { grid-template: 'tanitim yan' auto 'ayrinti yan' 1fr / 635px 445px; gap: 0 30px; }
+    .tanitim { grid-area: tanitim; }
+    aside { grid-area: yan; }
+    .ayrinti { grid-area: ayrinti; align-content: start; gap: 58px; margin-top: 86px; }
+  }
+</style>
+<script>
+  import { takvimKur, type Secim } from '../scripts/takvim';
+  const kart = document.querySelector<HTMLElement>('#randevu')!;
+  const onayla = kart.querySelector<HTMLButtonElement>('[data-onayla]')!;
+  const kimin = document.querySelector<HTMLSelectElement>('#kimin')!;
+  let secim: Secim | undefined;
+  const takvim = takvimKur(kart.querySelector<HTMLElement>('[data-takvim]')!, (s) => {
+    secim = s;
+    onayla.disabled = !s.saat;
+  });
+  const adres = new URLSearchParams(location.search);
+  if (adres.get('gun')) takvim.ayarla(JSON.parse(kart.querySelector<HTMLElement>('[data-takvim]')!.dataset.doktorVeri!), adres.get('gun'), adres.get('saat'));
+  else takvim.varsayilan();
+
+  onayla.addEventListener('click', () => {
+    const hedef = new URLSearchParams({
+      doktor: kart.dataset.doktorId!, gun: secim!.gun, saat: secim!.saat,
+      tur: kart.querySelector<HTMLInputElement>('input[name=tur]:checked')!.value,
+    });
+    // "Kimin için?" yalnızca mobilde görünür.
+    if (kimin.offsetParent) hedef.set('kim', kimin.value);
+    location.href = `${kart.dataset.hedef}?${hedef}`;
+  });
+</script>

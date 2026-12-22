@@ -1,0 +1,58 @@
+---
+import Icon from './Icon.astro';
+import { metin, type Dil } from '../i18n';
+import { ayAdi, bicimle, gunAdi, type TakvimDoktoru } from '../data/takvim';
+import type { Doktor } from '../data/doktorlar';
+import { ayHtml, saatHtml, seritHtml } from '../scripts/takvim-html';
+interface Props { doktor: Doktor; dil: Dil }
+const { doktor, dil } = Astro.props;
+const m = metin(dil).doktor;
+const { gun, saat } = doktor.secili;
+const veri: TakvimDoktoru = { id: doktor.id, ad: doktor.ad, brans: doktor.brans, saatler: doktor.saatler, dolu: doktor.dolu, secili: doktor.secili };
+// 21 Aralık 2026 pazartesidir
+const haftalar = Array.from({ length: 7 }, (_, i) => bicimle(`2026-12-${21 + i}`, dil, { weekday: 'short' }));
+---
+<div class="takvim" data-takvim data-dil={dil} data-dolu={metin(dil).ortak.dolu} data-doktor-veri={JSON.stringify(veri)}>
+  <div class="ay-ust">
+    <p class="ay-ad" data-ay-ad aria-live="polite">{ayAdi(gun, dil)}</p>
+    <div class="ay-ok">
+      <button type="button" aria-label={m.oncekiAy} data-ay="-1" disabled><Icon ad="sol" /></button>
+      <button type="button" aria-label={m.sonrakiAy} data-ay="1"><Icon ad="sag" /></button>
+    </div>
+  </div>
+  <div class="hafta" aria-hidden="true">{haftalar.map((h) => <span>{h}</span>)}</div>
+  <div class="ay-izgara" role="group" aria-label={m.gunSec} data-izgara set:html={ayHtml(gun.slice(0, 7), gun, dil)} />
+  <div class="serit" role="group" aria-label={m.gunSec} data-serit set:html={seritHtml(gun, dil)} />
+  <p class="gun-ad" data-gun-ad aria-live="polite">{gunAdi(gun, dil)}</p>
+  <div class="saatler" role="group" aria-label={m.saatSec} data-saatler set:html={saatHtml(veri, gun, saat, dil, metin(dil).ortak.dolu)} />
+</div>
+<style is:global>
+  .takvim .ay-ust { display: flex; align-items: center; justify-content: space-between; min-height: 27px; }
+  .takvim .ay-ad, .takvim .gun-ad { font: 700 18.5px / 27px var(--font-baslik); }
+  .takvim .ay-ok, .takvim .hafta, .takvim .ay-izgara { display: none; }
+  .takvim .gun-ad { margin-block: 16px 9px; }
+  .takvim .saatler { display: grid; grid-template-columns: repeat(3, 96px); justify-content: space-between; gap: 10px 0; margin: 0; }
+  .takvim .serit { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 30px) / 5); gap: 7.5px; margin: 5px -4px 0; padding: 4px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .takvim .serit button { display: grid; justify-items: center; align-content: center; min-height: 74px; padding: 0; border: 1.5px solid var(--kenarlik); border-radius: 18px; background: var(--beyaz); font: 700 22px / 32px var(--font-baslik); scroll-snap-align: start; transition: background var(--gecis); }
+  .takvim .serit small { font: 400 14px / 20px var(--font-metin); color: var(--gri); }
+  .takvim .serit button:hover { background: var(--acik-mor); }
+  .takvim .serit [aria-pressed='true'], .takvim .serit [aria-pressed='true']:hover { border-color: var(--erik); background: var(--erik); color: var(--beyaz); }
+  .takvim .serit [aria-pressed='true'] small { color: var(--beyaz); }
+
+  @media (min-width: 768px) {
+    .takvim .serit { display: none; }
+    .takvim .ay-ok { display: flex; margin-right: -12px; }
+    .takvim .ay-ok button { display: grid; place-items: center; width: 44px; height: 44px; margin-block: -9px; padding: 0; border: 0; border-radius: var(--kose-kucuk); background: none; color: var(--erik); }
+    .takvim .ay-ok button:hover:enabled { background: var(--acik-mor); }
+    .takvim .ay-ok button:disabled { color: var(--gri); cursor: not-allowed; }
+    .takvim .hafta, .takvim .ay-izgara { display: grid; grid-template-columns: repeat(7, 1fr); justify-items: center; }
+    .takvim .hafta { margin-top: 12px; font-size: 14px; line-height: 20px; color: var(--gri); }
+    .takvim .ay-izgara { gap: 2px 0; margin-top: 12px; }
+    .takvim .ay-izgara button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--kose-kucuk); background: none; font: 600 16px / 23px var(--font-metin); transition: background var(--gecis); }
+    .takvim .ay-izgara button:hover:enabled { background: var(--acik-mor); }
+    .takvim .ay-izgara button:disabled { font-weight: 400; color: var(--gri); cursor: not-allowed; }
+    .takvim .ay-izgara [aria-pressed='true'], .takvim .ay-izgara [aria-pressed='true']:hover:enabled { background: var(--erik); color: var(--beyaz); }
+    .takvim .gun-ad { margin-block: 14px 11px; font: 600 17px / 25px var(--font-metin); }
+    .takvim .saatler { gap: 12px 0; }
+  }
+</style>
