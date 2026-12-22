@@ -18,7 +18,7 @@ const sema = [{ '@type': 'FAQPage', mainEntity: t.sorular.map(([name, text]) => 
       <div>
         <section id="hakkimizda"><h2>{t.hakkinda}</h2>{t.hakkindaMetin.map((p) => <p>{p}</p>)}</section>
         <section id="sss"><h2>{t.sss}</h2><Sorular sorular={t.sorular} /></section>
-        <section id="kvkk"><h2>{t.kvkk}</h2><p>{t.kvkkMetin}</p></section>
+        <section id="kvkk"><h2>{t.kvkk}</h2><p>{import.meta.env.PUBLIC_SUNUCUSUZ ? t.kvkkYerel : t.kvkkMetin}</p></section>
         <section id="cerez"><h2>{t.cerez}</h2><p>{t.cerezMetin}</p></section>
         <section id="erisim"><h2>{t.erisim}</h2><p>{t.erisimMetin}</p></section>
       </div>

@@ -1,12 +1,12 @@
 ---
 import Sayfa from '../layouts/Sayfa.astro';
 import Buton from '../components/Buton.astro';
-import { metin, yol, type Dil } from '../i18n';
+import { kok, metin, yol, type Dil } from '../i18n';
 interface Props { dil: Dil }
 const { dil } = Astro.props;
 const t = metin(dil).yok;
 ---
-<Sayfa dil={dil} baslik={t.baslik} aciklama={t.aciklama} dizin={false} adres={{ tr: '/404.html', en: '/en/404/' }}>
+<Sayfa dil={dil} baslik={t.baslik} aciklama={t.aciklama} dizin={false} adres={{ tr: kok('/404.html'), en: kok('/en/404/') }}>
   <slot name="head" slot="head" />
   <section class="sarmal">
     <!-- Takvimde olmayan gün: seçili gün kutusunda 404 -->

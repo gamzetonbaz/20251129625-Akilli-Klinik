@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 
+// GitHub Pages siteyi /depo-adi/ altında yayınlar, bu klasör BASE_PATH ile gelir.
 // Canlı adres tek yerden gelir: SITE_URL ya da Vercel'in verdiği üretim adresi.
 const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const site = process.env.SITE_URL ?? (vercel ? `https://${vercel}` : 'http://localhost:4321');
@@ -23,6 +24,7 @@ const yerelApi = {
 
 export default defineConfig({
   site,
+  base: process.env.BASE_PATH || '/',
   trailingSlash: 'always',
   devToolbar: { enabled: false },
   build: { inlineStylesheets: 'always' },
