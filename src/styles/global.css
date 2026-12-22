@@ -187,6 +187,17 @@ select.kutu {
   body { padding-bottom: 0; }
 }
 
+/* Saat kutusu: boş, seçili, dolu */
+.saat { display: grid; place-items: center; width: 100%; min-height: 46px; padding: 0; border: 1.5px solid var(--kenarlik); border-radius: var(--kose-kucuk); background: var(--beyaz); font: 600 16px / 23px var(--font-metin); color: var(--metin); transition: background var(--gecis), border-color var(--gecis); }
+.saat:hover { border-color: var(--erik); background: var(--acik-mor); }
+.saat[aria-pressed='true'] { border-color: var(--seftali); background: var(--seftali); }
+.saat:disabled { border-color: var(--pasif-zemin); background: var(--pasif-zemin); color: var(--pasif-yazi); cursor: not-allowed; }
+/* Çip */
+.cip { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 17px; border: 1.5px solid var(--kenarlik); border-radius: var(--kose-tam); background: var(--beyaz); font: 600 15.5px / 22px var(--font-metin); color: var(--metin); transition: background var(--gecis), border-color var(--gecis); }
+.cip:hover { border-color: var(--erik); background: var(--acik-mor); }
+.cip[aria-pressed='true'] { border-color: var(--erik); background: var(--erik); color: var(--beyaz); }
+.cipler { display: flex; flex-wrap: wrap; gap: 8px; }
+
 /* Derinlik: egim.ts imlece göre açıyı verir */
 [data-egim] { transform: perspective(900px) rotateX(var(--egim-x, 0deg)) rotateY(var(--egim-y, 0deg)); transition: transform 260ms ease-out, border-color var(--gecis); }
 

@@ -86,7 +86,7 @@ const kerem = doktorlar[0];
       <button type="button" class="cip" aria-pressed="true" data-brans="">{m.ortak.tumu}</button>
       {suzgec.map((b) => <button type="button" class="cip" aria-pressed="false" data-brans={b}>{bransAdi(b, dil)}</button>)}
     </div>
-    <a class="tum" href={yol('doktorlar', dil)}><span class="uzun">{a.tumDoktorlar}</span><span class="kisa" aria-hidden="true">{m.ortak.tumu}</span><Icon ad="ok" boyut={22} /></a>
+    <a class="tum" href={yol('doktorlar', dil)} aria-label={a.tumDoktorlar}><span class="uzun">{a.tumDoktorlar}</span><span class="kisa" aria-hidden="true">{m.ortak.tumu}</span><Icon ad="ok" boyut={22} /></a>
     <div class="kartlar" data-kartlar>{kartlar.map((d, i) => <DoktorKarti doktor={d} dil={dil} hidden={i > 2} class={`k-${d.id}`} />)}</div>
   </section>
 
@@ -134,18 +134,19 @@ const kerem = doktorlar[0];
   .hero { display: none; }
 
   .kisayollar { margin-top: var(--b2); }
-  .kisayollar ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kisayollar ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .kisayollar a { display: flex; align-items: center; gap: 10px; min-height: 72px; padding: 12px 10px; border: 1.5px solid var(--cizgi); border-radius: 20px; background: var(--beyaz); transition: border-color var(--gecis), background var(--gecis); }
   .kisayollar a:hover { border-color: var(--erik); }
   .kisayollar a > :global(.kare) { --boy: 44px !important; }
   .kisayollar a > :global(.kare svg) { width: 21px; height: 21px; }
   .kisayollar strong { display: block; font-weight: 600; font-size: 15px; line-height: 19px; }
   .kisayollar small { display: none; font-size: 14px; line-height: 20px; }
+  @media (max-width: 359px) { .kisayollar a { flex-direction: column; align-items: flex-start; } }
 
   .saatler { display: grid; grid-template-columns: 1fr auto; align-items: center; margin-top: 18px; }
   .saatler .cipler { grid-column: 1 / -1; order: 3; margin-bottom: 14px; }
   .saatler-not { display: none; }
-  .tum { display: flex; align-items: center; gap: 5px; min-height: 44px; font-weight: 600; font-size: 15px; }
+  .tum { display: flex; align-items: center; justify-content: flex-end; min-width: 44px; gap: 5px; min-height: 44px; font-weight: 600; font-size: 15px; }
   .tum .uzun, .tum :global(svg) { display: none; }
   .tum:hover { text-decoration: underline; text-underline-offset: 3px; }
   .kartlar { grid-column: 1 / -1; order: 2; display: grid; gap: var(--b2); margin-bottom: 18px; }
