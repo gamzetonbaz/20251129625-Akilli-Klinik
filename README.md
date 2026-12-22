@@ -93,14 +93,15 @@ Takvimde "bugün" 21 Aralık 2026 olarak sabittir. Böylece "Yarın, 22 Aralık 
 
 ## Test
 
-22 Aralık 2026'da, yayın öncesi yerel derlemede ölçüldü. Lighthouse varsayılan mobil ayarla çalıştırıldı. Canlı adreste yeniden ölçülecek.
+22 Aralık 2026'da canlı adreste, Lighthouse'un varsayılan mobil ayarıyla ölçüldü.
 
 | Sayfa | Performans | Erişilebilirlik | En iyi uygulamalar | SEO |
 | --- | --- | --- | --- | --- |
-| Ana sayfa | 100 | 100 | 100 | 100 |
-| Doktor detayı | 100 | 100 | 100 | 100 |
-| Randevu al | 100 | 100 | 100 | 100 |
-| İletişim | 100 | 100 | 100 | 100 |
+| [Ana sayfa](https://20251129625-akilli-klinik.vercel.app/) | 100 | 100 | 100 | 100 |
+| [Doktor detayı](https://20251129625-akilli-klinik.vercel.app/doktorlar/kerem-aydin/) | 100 | 100 | 100 | 100 |
+| [Randevu al](https://20251129625-akilli-klinik.vercel.app/randevu-al/) | 99 | 100 | 100 | 100 |
+| [İletişim](https://20251129625-akilli-klinik.vercel.app/iletisim/) | 100 | 100 | 100 | 100 |
+| [Home (İngilizce)](https://20251129625-akilli-klinik.vercel.app/en/) | 100 | 100 | 100 | 100 |
 
 38 sayfanın tamamı 320, 390, 768, 1024, 1200 ve 1440 px'te Chrome ile açıldı: yatay kaydırma, kırık bağlantı ve JavaScript hatası bulunmadı, 390 px genişlikte düğme ve bağlantıların dokunma yüksekliği en az 44 px.
 
