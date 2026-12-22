@@ -3,7 +3,8 @@
 Randevu alma, görüntülü görüşme ve tahlil sonuçlarını tek yerde toplayan kurgusal bir klinik sitesi. Grafik Animasyon 1 dersinde Photoshop'ta çizdiğim web ve mobil tasarımın, Web Tasarımının Temelleri dersi için çalışan ve iki dilli (Türkçe, İngilizce) bir siteye dönüştürülmüş halidir.
 
 - **Öğrenci:** Gamze Tonbaz, 20251129625 (son hane tek, konu Akıllı Klinik)
-- **Canlı adres:** https://20251129625-akilli-klinik.vercel.app
+- **Canlı adres:** https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/
+- **Yedek adres:** https://20251129625-akilli-klinik.vercel.app (bazı ağlar `vercel.app` adreslerini engelliyor)
 - **Tanıtım videosu:** henüz çekilmedi, çekilince buraya eklenecek
 
 Doktorlar, hastalar, telefon ve sağlık değerleri gerçek değildir.
@@ -22,7 +23,7 @@ npm run preview   # üretilen siteyi yerelde açar
 npm run check     # TypeScript ve Astro denetimi
 ```
 
-Canlı adres `SITE_URL` ortam değişkeninden okunur. Vercel'de tanımlanmazsa projenin üretim adresi kullanılır. Canonical, hreflang, site haritası ve paylaşım bağlantıları bu değerden üretilir.
+Asıl adres `src/data/site.ts` içinde tek yerde durur. Canonical, hreflang, site haritası ve paylaşım bağlantıları ondan üretilir. Site GitHub Pages'te `/20251129625-Akilli-Klinik/` klasöründe çalışır, bu klasör derlemeye `BASE_PATH` ile verilir (`.github/workflows/pages.yml`).
 
 ## Teknolojiler
 
@@ -40,7 +41,7 @@ src/
   styles/tokens.css    stil rehberi: renk, yazı, boşluk, köşe, grid
   styles/global.css    fontlar, form öğeleri, çip, saat kutusu, hareket kuralları
   i18n/                tr.ts ve en.ts metinleri, iki dilin adres eşleşmesi
-  data/                doktorlar, branşlar, takvim, şikâyetten branş önerisi
+  data/                asıl adres, doktorlar, branşlar, takvim, şikâyetten branş önerisi
   components/          tekrar kullanılan parçalar (Buton, Header, DoktorKarti, Takvim...)
   layouts/Sayfa.astro  ortak iskelet: başlık, açıklama, OG, JSON-LD, menü, alt bilgi
   views/               sayfaların içeriği, iki dil aynı dosyayı kullanır
@@ -77,12 +78,12 @@ Takvimde "bugün" 21 Aralık 2026 olarak sabittir. Böylece "Yarın, 22 Aralık 
 | **5. Etkileşim** | Slider ve menü durumları `Ana.astro`, `Header.astro`; kart eğimi `src/scripts/egim.ts`; `prefers-reduced-motion` kuralları `global.css` ve 3D sahnelerde |
 | **6. Erişilebilirlik** | İçeriğe geç bağlantısı, sıralı başlıklar, etiketli form alanları, görünür odak, Esc ile kapanan menüler; 3D nesnelerin metin karşılığı `src/data/branslar.ts` |
 | **7. Performans, SEO, GEO** | Sayfaya özel başlık ve açıklama, OG ve JSON-LD `Sayfa.astro`; `src/pages/` içinde `sitemap.xml`, `robots.txt`, `llms.txt`; WebP görseller `astro:assets` ile |
-| **8. Yayın** | Vercel'de yayında, `main` dalına gelen her commit siteyi günceller. Kaynak kod ve commit geçmişi bu depoda |
+| **8. Yayın** | GitHub Pages'te yayında, `main` dalına gelen her commit siteyi günceller (`.github/workflows/pages.yml`). Kaynak kod ve commit geçmişi bu depoda |
 
 ### Eksik kalanlar
 
 - Tanıtım videosu henüz yok.
-- İletişim formu mesajı sunucuya gönderir ve sunucu alanları yeniden denetler, fakat öğrenci projesi olduğu için mesajı saklamaz ve kimseye iletmez. `npm run preview` yalnızca statik dosyaları açar, formu yerelde denemek için `npm run dev` kullanılır.
+- İletişim formunun davranışı yayına göre değişir. GitHub Pages'te sunucu yoktur: form alanları doğrular, mesajın gönderilmediğini açıkça yazar. Vercel'de ve `npm run dev` sırasında form mesajı `api/iletisim.ts` dosyasına gönderir, sunucu alanları yeniden denetler. Öğrenci projesi olduğu için mesaj hiçbir yerde saklanmaz.
 - Randevu formu gerçek kayıt oluşturmaz.
 
 ## 3D nesneler
@@ -97,11 +98,11 @@ Takvimde "bugün" 21 Aralık 2026 olarak sabittir. Böylece "Yarın, 22 Aralık 
 
 | Sayfa | Performans | Erişilebilirlik | En iyi uygulamalar | SEO |
 | --- | --- | --- | --- | --- |
-| [Ana sayfa](https://20251129625-akilli-klinik.vercel.app/) | 100 | 100 | 100 | 100 |
-| [Doktor detayı](https://20251129625-akilli-klinik.vercel.app/doktorlar/kerem-aydin/) | 100 | 100 | 100 | 100 |
-| [Randevu al](https://20251129625-akilli-klinik.vercel.app/randevu-al/) | 99 | 100 | 100 | 100 |
-| [İletişim](https://20251129625-akilli-klinik.vercel.app/iletisim/) | 100 | 100 | 100 | 100 |
-| [Home (İngilizce)](https://20251129625-akilli-klinik.vercel.app/en/) | 100 | 100 | 100 | 100 |
+| [Ana sayfa](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/) | 100 | 100 | 100 | 100 |
+| [Doktor detayı](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/doktorlar/kerem-aydin/) | 100 | 100 | 100 | 100 |
+| [Randevu al](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/randevu-al/) | 100 | 100 | 100 | 100 |
+| [İletişim](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/iletisim/) | 100 | 100 | 100 | 100 |
+| [Home (İngilizce)](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/en/) | 100 | 100 | 100 | 100 |
 
 38 sayfanın tamamı 320, 390, 768, 1024, 1200 ve 1440 px'te Chrome ile açıldı: yatay kaydırma, kırık bağlantı ve JavaScript hatası bulunmadı, 390 px genişlikte düğme ve bağlantıların dokunma yüksekliği en az 44 px.
 
