@@ -98,7 +98,7 @@ Site statik olduğu için mesajı e-postaya Web3Forms çevirir. Koddaki anahtar 
 
 ## Test
 
-22 Aralık 2026'da canlı adreste, Lighthouse'un varsayılan mobil ayarıyla 13 sayfa ölçüldü: ana sayfa, doktorlar, doktor detayı, branşlar, randevu al, görüntülü görüşme, sonuçlarım, hesabım, kurumsal, iletişim ve üç İngilizce sayfa. Hepsinde dört puan da 100 çıktı. Zorunlu sayfalar:
+22 Aralık 2026'da canlı adreste, Lighthouse'un varsayılan mobil ayarıyla 13 sayfa ölçüldü: ana sayfa, doktorlar, doktor detayı, branşlar, randevu al, görüntülü görüşme, sonuçlarım, hesabım, kurumsal, iletişim ve üç İngilizce sayfa. Kurumsal sayfasının performansı 99, kalan bütün puanlar 100 çıktı. Zorunlu sayfalar:
 
 | Sayfa | Performans | Erişilebilirlik | En iyi uygulamalar | SEO |
 | --- | --- | --- | --- | --- |
