@@ -1,0 +1,22 @@
+---
+/** Erik zeminli panellerdeki ikonlu bilgi listesi: ikon, etiket ve değer (randevu özeti, iletişim bilgileri) */
+import IkonKare from './IkonKare.astro';
+import type { IkonAdi } from './Icon.astro';
+interface Satir { ikon: IkonAdi; etiket: string; deger: string; href?: string; ozet?: string }
+interface Props { satirlar: Satir[] }
+---
+<dl>{Astro.props.satirlar.map((s) => (
+  <div>
+    <dt><IkonKare ad={s.ikon} boyut={48} />{s.etiket}</dt>
+    <dd data-ozet={s.ozet}>{s.href ? <a href={s.href}>{s.deger}</a> : s.deger}</dd>
+  </div>
+))}</dl>
+<style>
+  dl { display: grid; gap: var(--liste-ara, 20px); margin-top: 21px; }
+  dl > div { position: relative; display: grid; align-content: center; min-height: 48px; padding-left: 64px; }
+  dt { font-size: 14.5px; line-height: 21px; }
+  dt :global(.kare) { position: absolute; top: calc(50% - 24px); left: 0; }
+  dd { font-weight: 600; font-size: 17px; line-height: 23px; overflow-wrap: anywhere; }
+  dd a { display: inline-block; margin-block: -11px; padding-block: 11px; }
+  dd a:hover { color: var(--seftali); }
+</style>

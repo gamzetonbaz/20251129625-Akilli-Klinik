@@ -3,7 +3,7 @@ import Sayfa from '../layouts/Sayfa.astro';
 import SayfaUst from '../components/SayfaUst.astro';
 import Buton from '../components/Buton.astro';
 import Icon from '../components/Icon.astro';
-import IkonKare from '../components/IkonKare.astro';
+import BilgiListesi from '../components/BilgiListesi.astro';
 import KvkkOnay from '../components/KvkkOnay.astro';
 import { metin, type Dil } from '../i18n';
 interface Props { dil: Dil }
@@ -29,11 +29,11 @@ const t = m.iletisim;
       <aside>
         <section class="bilgi koyu" aria-labelledby="ulasim">
           <h2 id="ulasim">{t.ulasim}</h2>
-          <dl>
-            <div><IkonKare ad="konum" boyut={48} /><div><dt>{t.adres}</dt><dd>{t.adresMetin}</dd></div></div>
-            <div><IkonKare ad="telefon" boyut={48} /><div><dt>{t.telefon}</dt><dd><a href="tel:08500000000">0850 000 00 00</a></dd></div></div>
-            <div><IkonKare ad="saat" boyut={48} /><div><dt>{t.calisma}</dt><dd>{m.altbilgi.saatler}</dd></div></div>
-          </dl>
+          <BilgiListesi satirlar={[
+            { ikon: 'konum', etiket: t.adres, deger: t.adresMetin },
+            { ikon: 'telefon', etiket: t.telefon, deger: '0850 000 00 00', href: 'tel:08500000000' },
+            { ikon: 'saat', etiket: t.calisma, deger: m.altbilgi.saatler },
+          ]} />
         </section>
         <section class="nasil" aria-labelledby="nasil"><h2 id="nasil">{t.nasil}</h2><p>{t.nasilMetin}</p></section>
       </aside>
@@ -47,14 +47,8 @@ const t = m.iletisim;
   .tamam { display: grid; justify-items: start; gap: 12px; padding: 28px 24px; border-radius: var(--kose-panel); background: var(--yesil-zemin); }
   .tamam span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--yesil); color: var(--beyaz); }
   .tamam h2 { font-size: 26px; line-height: 31px; outline: none; }
-  .bilgi { padding: 26px 28px 32px; border-radius: var(--kose-panel); background: var(--erik); color: var(--beyaz); }
+  .bilgi { --liste-ara: 24px; padding: 26px 28px 32px; border-radius: var(--kose-panel); background: var(--erik); color: var(--beyaz); }
   .bilgi h2 { font-size: 26px; line-height: 31px; color: var(--beyaz); }
-  dl { display: grid; gap: 24px; margin-top: 21px; }
-  dl > div { display: flex; align-items: center; gap: 16px; }
-  dt { font-size: 14.5px; line-height: 21px; }
-  dd { font-weight: 600; font-size: 17px; line-height: 23px; }
-  dd a { display: inline-block; padding-block: 6px; }
-  dd a:hover { color: var(--seftali); }
   .nasil { margin-top: 20px; padding: 22px 30px 26px; border-radius: 28px; background: var(--acik-seftali); font-size: 16.5px; line-height: 26px; }
   .nasil h2 { margin-bottom: 8px; font-size: 22px; line-height: 32px; color: var(--metin); }
   @media (min-width: 768px) {

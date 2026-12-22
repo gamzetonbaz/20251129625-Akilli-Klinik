@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import takvim3d from '../assets/3d/takvim.png';
 import Buton from '../components/Buton.astro';
 import Icon from '../components/Icon.astro';
-import IkonKare from '../components/IkonKare.astro';
+import BilgiListesi from '../components/BilgiListesi.astro';
 import Secici from '../components/Secici.astro';
 import Takvim from '../components/Takvim.astro';
 import KvkkOnay from '../components/KvkkOnay.astro';
@@ -93,7 +93,10 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
       <aside>
         <section class="ozet" aria-labelledby="ozet-baslik">
           <h2 id="ozet-baslik">{r.ozet}</h2>
-          <dl>{ozet.map(([ad, ikon, etiket]) => <div><IkonKare ad={ikon} boyut={48} /><div><dt>{etiket}</dt><dd data-ozet={ad}>{ad === 'kim' ? 'Deniz, 6' : ad === 'tur' ? m.ortak.klinikte : ad === 'brans' ? branslar[1][dil] : r.sonraki}</dd></div></div>)}</dl>
+          <BilgiListesi satirlar={ozet.map(([ad, ikon, etiket]) => ({
+            ikon, etiket, ozet: ad,
+            deger: ad === 'kim' ? 'Deniz, 6' : ad === 'tur' ? m.ortak.klinikte : ad === 'brans' ? branslar[1][dil] : r.sonraki,
+          }))} />
         </section>
         <section class="telefonla" aria-labelledby="telefonla"><h2 id="telefonla">{r.telefonla}</h2><a href="tel:08500000000"><Icon ad="telefon" />0850 000 00 00</a><p>{m.altbilgi.saatler}</p></section>
       </aside>
@@ -104,9 +107,9 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
   .izgara { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
   form h2, legend h2 { font-size: 22px; line-height: 28px; outline: none; }
   form h2:not(:first-child) { margin-top: 32px; }
-  .adimlar { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
-  .adimlar li { display: flex; align-items: center; gap: 10px; }
-  .adimlar li:not(:last-child)::after { content: ''; width: 20px; height: 2px; background: var(--kenarlik); }
+  .adimlar { display: flex; align-items: center; gap: clamp(4px, 2.5vw, 12px); margin-bottom: 32px; }
+  .adimlar li { display: flex; align-items: center; gap: clamp(5px, 2vw, 10px); }
+  .adimlar li:not(:last-child)::after { content: ''; width: clamp(8px, 5vw, 20px); height: 2px; background: var(--kenarlik); }
   .adimlar li > span { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 2px solid var(--kenarlik); border-radius: 50%; background: var(--beyaz); font: 700 19px / 28px var(--font-baslik); color: var(--gri); }
   .adimlar strong { font-weight: 600; font-size: 17px; line-height: 22px; color: var(--gri); }
   .adimlar li:not([aria-current]) strong { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
@@ -157,10 +160,6 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
 
   .ozet { padding: 26px 28px 32px; border-radius: var(--kose-panel); background: var(--erik); color: var(--beyaz); }
   .ozet h2 { font-size: 26px; line-height: 31px; color: var(--beyaz); }
-  .ozet dl { display: grid; gap: 20px; margin-top: 21px; }
-  .ozet dl > div { display: flex; align-items: center; gap: 16px; }
-  .ozet dt { font-size: 14.5px; line-height: 21px; }
-  .ozet dd { font-weight: 600; font-size: 17px; line-height: 23px; overflow-wrap: anywhere; }
   .telefonla { margin-top: 20px; padding: 24px 30px 22px; border-radius: 28px; background: var(--acik-seftali); font-size: 15.5px; line-height: 22px; }
   .telefonla h2 { font-size: 19px; line-height: 27px; color: var(--metin); }
   .telefonla a { display: flex; align-items: center; gap: 10px; min-height: 48px; font: 700 22px / 32px var(--font-baslik); color: var(--erik); }
@@ -190,8 +189,7 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
     .izgara { grid-template-columns: 635px 350px; justify-content: space-between; }
     aside { position: sticky; top: 108px; display: block; align-self: start; }
     .telefonla { margin-top: 20px; }
-    .ozet { padding: 26px 30px 57px; }
-    .ozet dl { gap: 32px; }
+    .ozet { --liste-ara: 32px; padding: 26px 30px 57px; }
   }
 </style>
 <script>
