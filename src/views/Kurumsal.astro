@@ -18,7 +18,7 @@ const sema = [{ '@type': 'FAQPage', mainEntity: t.sorular.map(([name, text]) => 
       <div>
         <section id="hakkimizda"><h2>{t.hakkinda}</h2>{t.hakkindaMetin.map((p) => <p>{p}</p>)}</section>
         <section id="sss"><h2>{t.sss}</h2><Sorular sorular={t.sorular} /></section>
-        <section id="kvkk"><h2>{t.kvkk}</h2><p>{import.meta.env.PUBLIC_SUNUCUSUZ ? t.kvkkYerel : t.kvkkMetin}</p></section>
+        <section id="kvkk"><h2>{t.kvkk}</h2><p>{t.kvkkMetin}</p></section>
         <section id="cerez"><h2>{t.cerez}</h2><p>{t.cerezMetin}</p></section>
         <section id="erisim"><h2>{t.erisim}</h2><p>{t.erisimMetin}</p></section>
       </div>
@@ -32,7 +32,7 @@ const sema = [{ '@type': 'FAQPage', mainEntity: t.sorular.map(([name, text]) => 
   nav a:hover { background: var(--beyaz); }
   section + section { margin-top: 44px; }
   h2 { margin-bottom: 14px; font-size: 26px; line-height: 32px; }
-  section > p { max-width: 65ch; }
+  section > p { max-width: 55ch; }
   section > p + p { margin-top: 14px; }
   @media (min-width: 1200px) { .izgara { grid-template-columns: 255px 730px; justify-content: space-between; } nav ul { position: sticky; top: 112px; } h2 { font-size: 30px; line-height: 36px; } section + section { margin-top: 58px; } }
 </style>

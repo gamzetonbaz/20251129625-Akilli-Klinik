@@ -48,7 +48,6 @@ src/
   pages/               adresler: Türkçe kökte, İngilizce /en/ altında
   scripts/             form doğrulama, takvim, 3D modeller ve sahneler
   assets/              fotoğraflar ve 3D modellerin durağan görüntüleri
-api/iletisim.ts        iletişim formunu sunucuda denetleyen Vercel Function
 public/                fontlar, favicon, paylaşım görseli
 ```
 
@@ -73,7 +72,7 @@ Takvimde "bugün" 21 Aralık 2026 olarak sabittir. Böylece "Yarın, 22 Aralık 
 | --- | --- |
 | **1. Tasarıma sadakat** | 12 kolon x 65 px, 30 px ara, 1110 px içerik ve tüm HEX, punto değerleri `src/styles/tokens.css` |
 | **2. Stil rehberi** | Değişkenler `tokens.css`; buton durumları `src/components/Buton.astro`; form durumları `global.css`; ortak parçalar `src/components/` |
-| **3. Sayfalar, menü, dil** | Menü ve hamburger `Header.astro`; etkin sayfa `aria-current="page"`; dil bağlantısı aynı sayfanın diğer dilini açar (`src/i18n/index.ts`); iletişim formu `Iletisim.astro`, sunucu tarafı `api/iletisim.ts`; 404 `Yok.astro` |
+| **3. Sayfalar, menü, dil** | Menü ve hamburger `Header.astro`; etkin sayfa `aria-current="page"`; dil bağlantısı aynı sayfanın diğer dilini açar (`src/i18n/index.ts`); iletişim formu `Iletisim.astro` doğrular ve [Web3Forms](https://web3forms.com) ile e-posta olarak gönderir, servis adresi ve anahtarı `src/data/site.ts`; 404 `Yok.astro` |
 | **4. Responsive** | Stiller önce mobil yazıldı, 768 ve 1200 px'te genişler; mobil sekme çubuğu `SekmeCubugu.astro` |
 | **5. Etkileşim** | Slider ve menü durumları `Ana.astro`, `Header.astro`; kart eğimi `src/scripts/egim.ts`; `prefers-reduced-motion` kuralları `global.css` ve 3D sahnelerde |
 | **6. Erişilebilirlik** | İçeriğe geç bağlantısı, sıralı başlıklar, etiketli form alanları, görünür odak, Esc ile kapanan menüler; 3D nesnelerin metin karşılığı `src/data/branslar.ts` |
@@ -83,7 +82,7 @@ Takvimde "bugün" 21 Aralık 2026 olarak sabittir. Böylece "Yarın, 22 Aralık 
 ### Eksik kalanlar
 
 - Tanıtım videosu henüz yok.
-- İletişim formunun davranışı yayına göre değişir. GitHub Pages'te sunucu yoktur: form alanları doğrular, mesajın gönderilmediğini açıkça yazar. Vercel'de ve `npm run dev` sırasında form mesajı `api/iletisim.ts` dosyasına gönderir, sunucu alanları yeniden denetler. Öğrenci projesi olduğu için mesaj hiçbir yerde saklanmaz.
+- İletişim formu mesajı gerçekten gönderir. Site statik olduğu için e-postaya çevirme işini Web3Forms yapar. Koddaki anahtar gizli değildir, yalnızca bu forma mesaj bırakmaya yarar. Ücretsiz planın sınırı ayda 250 mesajdır.
 - Randevu formu gerçek kayıt oluşturmaz.
 
 ## 3D nesneler

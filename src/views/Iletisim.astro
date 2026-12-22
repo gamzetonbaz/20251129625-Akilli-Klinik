@@ -6,27 +6,29 @@ import Icon from '../components/Icon.astro';
 import BilgiListesi from '../components/BilgiListesi.astro';
 import KvkkOnay from '../components/KvkkOnay.astro';
 import { metin, type Dil } from '../i18n';
+import { FORM_ADRESI, FORM_ANAHTARI } from '../data/site';
 interface Props { dil: Dil }
 const { dil } = Astro.props;
 const m = metin(dil);
 const t = m.iletisim;
-// GitHub Pages yalnızca statik dosya sunar, api/ klasörü orada çalışmaz.
-const sunucuVar = !import.meta.env.PUBLIC_SUNUCUSUZ;
 ---
 <Sayfa dil={dil} aktif="iletisim" baslik={t.baslik} aciklama={t.aciklama}>
   <div class="sarmal">
     <SayfaUst baslik={t.h1} giris={t.giris} />
     <div class="izgara">
       <div>
-        <form novalidate method="post" action={sunucuVar ? '/api/iletisim' : undefined} data-iletisim data-hata={JSON.stringify(m.hata)} data-gonderiliyor={t.gonderiliyor}>
-          <div class="alan"><label for="ad">{t.ad}</label><input class="kutu" id="ad" name="ad" autocomplete="name" placeholder={t.adOrnek} data-kural="ad" aria-describedby="ad-hata" required /><p class="hata" id="ad-hata" aria-live="polite"></p></div>
-          <div class="alan"><label for="eposta">{t.eposta}</label><input class="kutu" id="eposta" name="eposta" type="email" autocomplete="email" placeholder={t.epostaOrnek} data-kural="eposta" aria-describedby="eposta-hata" required /><p class="hata" id="eposta-hata" aria-live="polite"></p></div>
+        <form method="post" action={FORM_ADRESI} data-iletisim data-hata={JSON.stringify(m.hata)} data-gonderiliyor={t.gonderiliyor}>
+          <input type="hidden" name="access_key" value={FORM_ANAHTARI} />
+          <input type="hidden" name="from_name" value={m.site} />
+          <input type="hidden" name="subject" value={t.epostaKonusu} />
+          <div class="alan"><label for="ad">{t.ad}</label><input class="kutu" id="ad" name="name" autocomplete="name" placeholder={t.adOrnek} data-kural="ad" aria-describedby="ad-hata" required /><p class="hata" id="ad-hata" aria-live="polite"></p></div>
+          <div class="alan"><label for="eposta">{t.eposta}</label><input class="kutu" id="eposta" name="email" type="email" autocomplete="email" placeholder={t.epostaOrnek} data-kural="eposta" aria-describedby="eposta-hata" required /><p class="hata" id="eposta-hata" aria-live="polite"></p></div>
           <div class="alan genis"><label for="konu">{t.konu}</label><select class="kutu" id="konu" name="konu" data-kural="konu" aria-describedby="konu-hata" required><option value="">{t.konuSec}</option>{t.konular.map((k) => <option>{k}</option>)}</select><p class="hata" id="konu-hata" aria-live="polite"></p></div>
-          <div class="alan genis"><label for="mesaj">{t.mesaj}</label><textarea class="kutu" id="mesaj" name="mesaj" rows="5" placeholder={t.mesajOrnek} data-kural="mesaj" aria-describedby="mesaj-hata" required></textarea><p class="hata" id="mesaj-hata" aria-live="polite"></p></div>
+          <div class="alan genis"><label for="mesaj">{t.mesaj}</label><textarea class="kutu" id="mesaj" name="message" rows="5" placeholder={t.mesajOrnek} data-kural="mesaj" aria-describedby="mesaj-hata" required></textarea><p class="hata" id="mesaj-hata" aria-live="polite"></p></div>
           <div class="genis"><KvkkOnay dil={dil} id="kvkk" /></div>
           <div class="genis gonder"><Buton type="submit">{t.gonder}</Buton><p class="hata" role="alert" data-gonder-hata hidden>{t.gonderHata}</p></div>
         </form>
-        <div class="tamam" data-tamam hidden><span><Icon ad="onay" boyut={32} /></span><h2 tabindex="-1">{sunucuVar ? t.tamam : t.tamamYerel}</h2><p>{sunucuVar ? t.tamamMetin : t.tamamYerelMetin}</p><Buton tur="ikincil" data-yeni>{t.yeni}</Buton></div>
+        <div class="tamam" data-tamam hidden><span><Icon ad="onay" boyut={32} /></span><h2 tabindex="-1">{t.tamam}</h2><p>{t.tamamMetin}</p><Buton tur="ikincil" data-yeni>{t.yeni}</Buton></div>
       </div>
       <aside>
         <section class="bilgi koyu" aria-labelledby="ulasim">
@@ -66,14 +68,18 @@ const sunucuVar = !import.meta.env.PUBLIC_SUNUCUSUZ;
   const form = document.querySelector<HTMLFormElement>('[data-iletisim]')!;
   const tamam = document.querySelector<HTMLElement>('[data-tamam]')!;
   const hatalar = JSON.parse(form.dataset.hata!);
+  // JavaScript kapalıysa tarayıcının kendi denetimi ve form action'ı çalışır
+  form.noValidate = true;
   canliDogrula(form, hatalar);
   const dugme = form.querySelector<HTMLButtonElement>('[type=submit]')!;
   const gonderHata = form.querySelector<HTMLElement>('[data-gonder-hata]')!;
   const dugmeYazisi = dugme.textContent!;
 
   async function gonder() {
-    if (import.meta.env.PUBLIC_SUNUCUSUZ) return true;
-    try { return (await fetch(form.action, { method: 'POST', body: new FormData(form) })).ok; } catch { return false; }
+    try {
+      const cevap = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+      return cevap.ok && (await cevap.json()).success === true;
+    } catch { return false; }
   }
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
