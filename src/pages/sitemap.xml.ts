@@ -1,9 +1,9 @@
 import type { APIRoute } from 'astro';
+import { mutlak } from '../data/site';
 import { yollar, doktorYolu } from '../i18n';
 import { doktorlar } from '../data/doktorlar';
 
-export const GET: APIRoute = ({ site }) => {
-  const mutlak = (y: string) => new URL(y, site).href;
+export const GET: APIRoute = () => {
   const ciftler = [...Object.values(yollar), ...doktorlar.map((d) => ({ tr: doktorYolu(d.id, 'tr'), en: doktorYolu(d.id, 'en') }))];
   const urller = ciftler.flatMap((c) => (['tr', 'en'] as const).map((dil) => `  <url>
     <loc>${mutlak(c[dil])}</loc>

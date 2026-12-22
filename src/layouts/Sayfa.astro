@@ -3,7 +3,8 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SekmeCubugu from '../components/SekmeCubugu.astro';
-import { kok, metin, yol, yollar, type Dil, type Sayfa } from '../i18n';
+import { kok, mutlak } from '../data/site';
+import { metin, yol, yollar, type Dil, type Sayfa } from '../i18n';
 
 interface Props {
   dil: Dil; baslik: string; aciklama: string;
@@ -17,7 +18,6 @@ interface Props {
 const { dil, baslik, aciklama, aktif, mobilBaslik, geri, sekme = true, dizin = true, sema = [] } = Astro.props;
 const adres = Astro.props.adres ?? yollar[aktif ?? 'ana'];
 const m = metin(dil);
-const mutlak = (y: string) => new URL(y, Astro.site).href;
 const diger = dil === 'tr' ? 'en' : 'tr';
 const klinik = {
   '@type': 'MedicalClinic', '@id': mutlak(kok('/#klinik')), name: m.site, url: mutlak(yol('ana', dil)), description: m.kurumsal.giris,

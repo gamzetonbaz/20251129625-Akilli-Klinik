@@ -1,7 +1,8 @@
 ---
 import Sayfa from '../layouts/Sayfa.astro';
 import Buton from '../components/Buton.astro';
-import { kok, metin, yol, type Dil } from '../i18n';
+import { kok } from '../data/site';
+import { metin, yol, type Dil } from '../i18n';
 interface Props { dil: Dil }
 const { dil } = Astro.props;
 const t = metin(dil).yok;

@@ -9,7 +9,8 @@ import Secici from '../components/Secici.astro';
 import Takvim from '../components/Takvim.astro';
 import Sorular from '../components/Sorular.astro';
 import DoktorKarti from '../components/DoktorKarti.astro';
-import { kok, metin, yol, doktorYolu, type Dil } from '../i18n';
+import { kok, mutlak } from '../data/site';
+import { metin, yol, doktorYolu, type Dil } from '../i18n';
 import { basHarf, doktorlar, type Doktor } from '../data/doktorlar';
 import { bransAdi } from '../data/branslar';
 import { YARIN, gunAdi, saatYaz } from '../data/takvim';
@@ -26,7 +27,6 @@ const bilgiler: [IkonAdi, string][] = [
 const onceIkon: IkonAdi[] = ['kod', 'sonuc', 'kisi'];
 const diger = doktorlar.find((x) => x.id !== d.id && x.foto && x.ilk.gun === YARIN && x.id !== 'kerem-aydin') ?? doktorlar[0];
 const adres = { tr: doktorYolu(d.id, 'tr'), en: doktorYolu(d.id, 'en') };
-const mutlak = (y: string) => new URL(y, Astro.site).href;
 const sema = [
   { '@type': 'Physician', name: d.ad, url: mutlak(adres[dil]), description: d.tanitim[dil], medicalSpecialty: bransAdi(d.brans, dil), parentOrganization: { '@id': mutlak(kok('/#klinik')) } },
   { '@type': 'BreadcrumbList', itemListElement: [[m.menu.doktorlar, yol('doktorlar', dil)], [d.ad, adres[dil]]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item: mutlak(item) })) },

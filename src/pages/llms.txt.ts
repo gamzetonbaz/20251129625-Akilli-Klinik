@@ -1,11 +1,12 @@
 import type { APIRoute } from 'astro';
+import { mutlak } from '../data/site';
 import { metin, yollar, doktorYolu, type Sayfa } from '../i18n';
 import { doktorlar } from '../data/doktorlar';
 
 /** Yapay zekâ arama motorları için sitenin kısa özeti (llmstxt.org biçimi) */
-export const GET: APIRoute = ({ site }) => {
+export const GET: APIRoute = () => {
   const m = metin('tr');
-  const bag = (ad: string, yol: string, not: string) => `- [${ad}](${new URL(yol, site).href}): ${not}`;
+  const bag = (ad: string, yol: string, not: string) => `- [${ad}](${mutlak(yol)}): ${not}`;
   const sayfalar: [Sayfa, string, string][] = [
     ['ana', 'Ana sayfa', m.ana.aciklama], ['randevu', m.randevu.h1, m.randevu.aciklama], ['doktorlar', m.doktorlar.h1, m.doktorlar.aciklama],
     ['branslar', m.branslar.h1, m.branslar.aciklama], ['gorusme', m.gorusme.h1, m.gorusme.aciklama], ['sonuclar', m.sonuclar.h1, m.sonuclar.aciklama],
