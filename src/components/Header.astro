@@ -45,7 +45,7 @@ const simdi = (s: Sayfa) => (aktif === s ? 'page' : undefined);
       </ul>
     </nav>
 
-    <a class="dil" href={digerYol} hreflang={diger} lang={diger} aria-label={m.digerDil} data-dil>{m.digerDilKisa}</a>
+    <a class="dil" href={digerYol} hreflang={diger} lang={diger} aria-label={`${m.digerDilKisa}, ${m.digerDil}`} data-dil>{m.digerDilKisa}</a>
     <a class:list={['bag', 'giris', { aktif: aktif === 'hesap' }]} href={yol('hesap', dil)} aria-current={simdi('hesap')}>{m.menu.giris}</a>
     <Buton class="ust-randevu" href={yol('randevu', dil)} aria-current={simdi('randevu')}>{m.menu.randevu}</Buton>
     <button type="button" class="kare-buton menu-ac" aria-haspopup="dialog" aria-label={m.menu.ac} data-menu-ac><Icon ad="menu" /></button>
@@ -55,7 +55,7 @@ const simdi = (s: Sayfa) => (aktif === s ? 'page' : undefined);
 <dialog class="mobil koyu" aria-label={m.menu.ad} data-menu>
   <div class="mobil-ust">
     <a href={yol('ana', dil)} aria-label={`${m.site}, ${m.sekme.ana}`}><Logo acik /></a>
-    <a class="dil acik" href={digerYol} hreflang={diger} lang={diger} aria-label={m.digerDil} data-dil>{m.digerDilKisa}</a>
+    <a class="dil acik" href={digerYol} hreflang={diger} lang={diger} aria-label={`${m.digerDilKisa}, ${m.digerDil}`} data-dil>{m.digerDilKisa}</a>
     <button type="button" class="kare-buton beyaz" aria-label={m.menu.kapat} data-menu-kapat><Icon ad="kapat" /></button>
   </div>
   <nav aria-label={m.menu.ad}>

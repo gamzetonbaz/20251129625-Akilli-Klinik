@@ -28,6 +28,10 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 104px;
 }
+/* Mobilde alt çubuk, klavyeyle odaklanan öğenin üstünü örtmesin */
+@media (max-width: 767px) {
+  html { scroll-padding-block: 84px 124px; }
+}
 body {
   display: flex;
   flex-direction: column;
@@ -53,6 +57,7 @@ legend {
 ul, ol {
   list-style: none;
 }
+p, dd, li { text-wrap: pretty; }
 h1, h2, h3 {
   font-family: var(--font-baslik);
   font-weight: 700;
