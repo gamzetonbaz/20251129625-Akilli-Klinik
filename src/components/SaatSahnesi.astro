@@ -1,0 +1,99 @@
+---
+/**
+ * Sayfa boyunca gezen 3D saatin tuvali ve köşedeki küçük dijital saat.
+ * three.js yalnızca gerektiğinde iner: masaüstünde sayfa yüklenip tarayıcı boşa çıkınca, telefonda ilk dokunma
+ * ya da kaydırmada. Hareket azaltma tercihi açıksa hiç inmez, hazır görseller kalır.
+ */
+import { getImage } from 'astro:assets';
+import type { Dil } from '../i18n';
+import { metin } from '../i18n';
+import hero1 from '../assets/img/hero-telefon.png';
+import hero2 from '../assets/img/hero-muayene.png';
+import yakin from '../assets/img/yakin.png';
+import doktor from '../assets/img/kerem-buyuk.png';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const [h1, h2, y, d] = await Promise.all([hero1, hero2, yakin, doktor].map(async (src) => (await getImage({ src, format: 'webp', quality: 82 })).src));
+const ayar = { ekran: metin(dil).ana.ekran, fotolar: { hero: [h1, h2], yakin: y, doktor: d } };
+---
+<canvas class="saat-tuval" aria-hidden="true" data-saat-sahnesi data-ayar={JSON.stringify(ayar)}></canvas>
+<p class="simdi" aria-hidden="true" data-simdi data-ayrac={dil === 'tr' ? '.' : ':'}>{metin(dil).ana.anlar[0][1]}</p>
+<style>
+  .saat-tuval { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100vh; opacity: 0; pointer-events: none; }
+  .saat-tuval[data-canli] { opacity: 1; }
+  .simdi { display: none; }
+  /* Yüzen menünün sağındaki boşlukta durur */
+  @media (min-width: 1440px) {
+    .simdi[data-canli] { position: fixed; z-index: 10; top: 28px; right: 20px; display: block; min-width: 92px; padding: 10px 16px; border-radius: var(--kose-tam); background: var(--beyaz); color: var(--erik); font: 700 20px / 28px var(--font-baslik); font-variant-numeric: tabular-nums; text-align: center; }
+  }
+</style>
+<script>
+  const tuval = document.querySelector<HTMLCanvasElement>('[data-saat-sahnesi]')!;
+  const simdi = document.querySelector<HTMLElement>('[data-simdi]')!;
+  const kutular = [...document.querySelectorAll<HTMLElement>('[data-durak]')];
+  const slider = document.querySelector<HTMLElement>('[data-slider]')!;
+  const sakin = matchMedia('(prefers-reduced-motion: reduce)');
+  const genis = matchMedia('(min-width: 1200px)');
+  let basladi = false;
+  let slayt = 0;
+  slider.addEventListener('slayt', (e) => (slayt = (e as CustomEvent<number>).detail));
+
+  async function baslat() {
+    if (basladi || sakin.matches) return;
+    basladi = true;
+    let sahne: Awaited<ReturnType<typeof import('../scripts/saat-sahnesi').saatSahnesi>>;
+    try {
+      const { saatSahnesi } = await import('../scripts/saat-sahnesi');
+      sahne = await saatSahnesi(tuval, { ...JSON.parse(tuval.dataset.ayar!), duraklar: kutular.map((kutu) => ({ kutu, saat: Number(kutu.dataset.saat) })) });
+    } catch { return; } // WebGL yoksa hazır görseller kalır
+    if (slayt) sahne.slaytaGec(slayt);
+
+    // Kendiliğinden hareket en çok 5 saniye sürer. Kaydırma, imleç, dokunma ya da slayt değişimi yeniden başlatır.
+    let sure = 0, onceki = 0, bitis = 0, calisiyor = false;
+    const kare = (an: number) => {
+      const adim = Math.min(an - onceki, 50) / 1000;
+      onceki = an;
+      sure += adim * Math.min(1, Math.max(0, (bitis - an) / 900));
+      const zaman = sahne.ciz(sure, adim);
+      const dakika = Math.round((zaman * 60) / 5) * 5;
+      simdi.textContent = `${String(Math.floor(dakika / 60)).padStart(2, '0')}${simdi.dataset.ayrac}${String(dakika % 60).padStart(2, '0')}`;
+      calisiyor = an < bitis && !document.hidden && !sakin.matches;
+      if (calisiyor) requestAnimationFrame(kare);
+    };
+    const uyandir = () => {
+      bitis = performance.now() + 5000;
+      if (calisiyor || sakin.matches) return;
+      calisiyor = true;
+      onceki = performance.now();
+      requestAnimationFrame(kare);
+    };
+    const boyutla = () => { sahne.boyutla(); sahne.ciz(sure, 0); };
+    boyutla();
+    addEventListener('resize', () => { boyutla(); uyandir(); });
+    addEventListener('scroll', uyandir, { passive: true });
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      sahne.imlec((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1);
+      uyandir();
+    });
+    document.addEventListener('visibilitychange', uyandir);
+    slider.addEventListener('slayt', (e) => { sahne.slaytaGec((e as CustomEvent<number>).detail); uyandir(); });
+    document.addEventListener('brans-onerildi', (e) => { sahne.bransGoster((e as CustomEvent<string>).detail); uyandir(); });
+
+    // Hazır görsel, yalnızca durağı ekrandayken gizlenir. Sahne o sırada aynı yeri çizer.
+    const gozcu = new IntersectionObserver((kayitlar) => kayitlar.forEach((k) => k.target.toggleAttribute('data-canli', k.isIntersecting)), { rootMargin: '60% 0px' });
+    kutular.forEach((k) => gozcu.observe(k));
+    tuval.dataset.canli = '';
+    simdi.dataset.canli = '';
+    uyandir();
+  }
+
+  // Alttaki durakların görselleri açılışı yavaşlatmadan, sayfa yüklendikten sonra iner.
+  addEventListener('load', () => setTimeout(() => kutular.forEach((k) => k.querySelectorAll('img').forEach((r) => (r.loading = 'eager'))), 1200));
+
+  if (genis.matches) {
+    const bosta = () => ('requestIdleCallback' in window ? requestIdleCallback(baslat, { timeout: 3000 }) : setTimeout(baslat, 800));
+    if (document.readyState === 'complete') bosta(); else addEventListener('load', bosta);
+  } else for (const olay of ['touchstart', 'pointerdown', 'scroll'] as const) addEventListener(olay, baslat, { once: true, passive: true });
+  sakin.addEventListener('change', () => sakin.matches && basladi && location.reload());
+</script>

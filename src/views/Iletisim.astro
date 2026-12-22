@@ -14,7 +14,7 @@ const t = m.iletisim;
 ---
 <Sayfa dil={dil} aktif="iletisim" baslik={t.baslik} aciklama={t.aciklama}>
   <div class="sarmal">
-    <SayfaUst baslik={t.h1} giris={t.giris} />
+    <SayfaUst baslik={t.h1} giris={t.giris} saat="0b" />
     <div class="izgara">
       <div>
         <form method="post" action={FORM_ADRESI} data-iletisim data-hata={JSON.stringify(m.hata)} data-gonderiliyor={t.gonderiliyor}>

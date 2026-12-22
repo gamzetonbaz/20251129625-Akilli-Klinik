@@ -13,7 +13,7 @@ const gun = gunAdi(d.ilk.gun, dil);
 // Tasarımdaki yazım: "Yarın, 22 Aralık Salı" ve "Çarşamba, 23 Aralık"
 const gunYazi = d.ilk.gun === YARIN ? `${m.yarin}, ${gun}` : dil === 'tr' ? gun.replace(/^(\d+ \S+) (\S+)$/, '$2, $1') : gun;
 ---
-<article data-egim="5" class:list={['kart', sinif]} data-doktor data-brans={d.brans} data-ad={d.ad} hidden={hidden}>
+<article data-egim="5" data-isik style={`view-transition-name: kart-${d.id}`} class:list={['kart', sinif]} data-doktor data-brans={d.brans} data-ad={d.ad} hidden={hidden}>
   <div class="ust">
     {d.foto ? <Image src={d.foto} alt={`${d.ad}, ${m.portre}`} width={72} height={72} densities={[1, 2, 3]} class="foto" /> : <span class="foto harf" aria-hidden="true">{basHarf(d.ad)}</span>}
     <div>
@@ -28,7 +28,7 @@ const gunYazi = d.ilk.gun === YARIN ? `${m.yarin}, ${gun}` : dil === 'tr' ? gun.
   ))}</ul>
 </article>
 <style>
-  .kart { position: relative; padding: 18.5px 18.5px 21px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-kart); background: var(--beyaz); }
+  .kart { position: relative; padding: 18.5px 18.5px 21px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-kart); background-color: var(--beyaz); }
   .kart:hover { border-color: var(--erik); }
   .ust { display: flex; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--cizgi); }
   .foto { flex: none; width: 72px; height: 72px; border-radius: 16px; object-fit: cover; }

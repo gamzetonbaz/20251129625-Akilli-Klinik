@@ -29,7 +29,7 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
 ---
 <Sayfa dil={dil} aktif="randevu" baslik={r.baslik} aciklama={r.aciklama}>
   <div class="sarmal randevu">
-    <SayfaUst baslik={r.h1} />
+    <SayfaUst baslik={r.h1} saat="1" renk="seftali" />
     <div class="izgara">
       <form novalidate data-randevu data-veri={JSON.stringify(veri)}>
         <ol class="adimlar">{r.adimlar.map((a, i) => <li aria-current={i === 0 ? 'step' : undefined} data-gosterge><span aria-hidden="true">{i + 1}</span><strong><span class="gizli-metin">{r.adim} {i + 1}: </span>{a}</strong></li>)}</ol>
@@ -192,9 +192,9 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
   }
   @media (min-width: 1200px) {
     /* 7 kolon form (635 px), 1 kolon boşluk, 4 kolon özet (350 px) */
-    .izgara { grid-template-columns: 635px 350px; justify-content: space-between; margin-block: -3px -5px; }
+    .izgara { grid-template-columns: 635px 350px; justify-content: space-between; margin-block: 0; }
     .tur { margin-bottom: 43px; }
-    aside { position: sticky; top: 108px; display: block; align-self: start; }
+    aside { position: sticky; top: 116px; display: block; align-self: start; }
     .telefonla { margin-top: 20px; }
     .ozet { --liste-ara: 32px; padding: 26px 30px 57px; }
     .telefonla a { margin-top: 2px; }

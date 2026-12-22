@@ -82,8 +82,9 @@ const simdi = (s: Sayfa) => (aktif === s ? 'page' : undefined);
 </dialog>
 
 <style>
-  .ust { position: sticky; z-index: 20; top: 0; background: var(--zemin); }
-  .satir { display: flex; align-items: center; gap: var(--b1); min-height: 72px; }
+  /* Yüzen menü: sayfanın rengi arkasında görünür */
+  .ust { position: sticky; z-index: 20; top: 0; padding-top: 8px; pointer-events: none; view-transition-name: ust; }
+  .satir { display: flex; align-items: center; gap: var(--b1); width: calc(100% - 16px); min-height: 64px; padding-inline: 12px 8px; border-radius: 22px; background: var(--beyaz); box-shadow: 0 6px 24px rgb(42 27 61 / 0.1); pointer-events: auto; }
   .logo-bag { display: flex; align-items: center; min-height: 44px; margin-right: auto; }
   .kare-buton { display: grid; place-items: center; flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: var(--kose); background: var(--acik-mor); color: var(--erik); transition: background var(--gecis); }
   .kare-buton:hover { background: var(--cizgi); }
@@ -102,8 +103,8 @@ const simdi = (s: Sayfa) => (aktif === s ? 'page' : undefined);
     .detay .mobil-baslik { display: block; flex: 1; padding-left: 52px; text-align: center; font: 700 18px / 26px var(--font-baslik); }
   }
   @media (min-width: 768px) {
-    .ust { background: var(--beyaz); border-bottom: 1px solid var(--cizgi); }
-    .satir { min-height: 87px; }
+    .ust { padding-top: 14px; }
+    .satir { width: min(100% - 32px, var(--icerik) + 48px); min-height: 76px; padding-inline: 24px; }
     .geri { display: none; }
     .ust :global(.ust-randevu) { display: inline-flex; }
   }
@@ -120,7 +121,7 @@ const simdi = (s: Sayfa) => (aktif === s ? 'page' : undefined);
 
   .acilir { position: relative; }
   .acilir button[aria-expanded='true'] :global(svg) { transform: rotate(180deg); }
-  .panel { position: absolute; top: 52px; left: -167px; width: 730px; padding: 22px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-kart); background: var(--beyaz); }
+  .panel { position: absolute; top: 66px; left: -167px; width: 730px; padding: 22px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-kart); background: var(--beyaz); }
   .panel ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px 17px; padding-bottom: 17px; border-bottom: 1px solid var(--cizgi); }
   .panel li a { display: block; padding: 10px 13px; border-radius: var(--kose-kucuk); font-weight: 600; font-size: 16.5px; line-height: 24px; }
   .panel li a:hover { background: var(--acik-mor); color: var(--erik); }

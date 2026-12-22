@@ -12,7 +12,7 @@ const t = metin(dil).branslar;
 ---
 <Sayfa dil={dil} aktif="branslar" baslik={t.baslik} aciklama={t.aciklama}>
   <div class="sarmal">
-    <SayfaUst baslik={t.h1} giris={t.giris} />
+    <SayfaUst baslik={t.h1} giris={t.giris} saat="2" />
     <ul>{branslar.map((b) => {
       const d = doktorlar.find((x) => x.brans === b.id)!;
       return (

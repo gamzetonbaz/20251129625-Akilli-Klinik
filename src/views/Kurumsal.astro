@@ -12,7 +12,7 @@ const sema = [{ '@type': 'FAQPage', mainEntity: t.sorular.map(([name, text]) => 
 ---
 <Sayfa dil={dil} aktif="kurumsal" baslik={t.baslik} aciklama={t.aciklama} sema={sema}>
   <div class="sarmal">
-    <SayfaUst baslik={t.h1} giris={t.giris} />
+    <SayfaUst baslik={t.h1} giris={t.giris} saat="0" renk="seftali" />
     <div class="izgara">
       <nav aria-label={t.h1}><ul>{icerik.map(([id, ad]) => <li><a href={`#${id}`}>{ad}</a></li>)}<li><a href={yol('iletisim', dil)}>{m.altbilgi.iletisim}</a></li></ul></nav>
       <div>

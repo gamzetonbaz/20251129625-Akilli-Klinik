@@ -13,7 +13,7 @@ const t = m.gorusme;
 ---
 <Sayfa dil={dil} aktif="gorusme" baslik={t.baslik} aciklama={t.aciklama}>
   <div class="sarmal">
-    <SayfaUst baslik={t.h1} giris={t.giris} />
+    <SayfaUst baslik={t.h1} giris={t.giris} saat={`3-${dil}`} renk="gun-mor" />
     <div class="ust">
       <Image src={foto} alt={m.ana.gorusAlt} widths={[350, 540]} sizes="(min-width: 768px) 540px, 100vw" loading="eager" fetchpriority="high" class="foto" />
       <div>
