@@ -68,7 +68,7 @@ public/                fontlar, favicon, paylaşım görseli
 
 Klinik adı tasarımın ilk hâlinde Akıllı Klinik'ti, 22 Aralık 2026'da Gamzeli Klinik oldu. Logo Photoshop dosyalarının yeni kopyalarında (`web-gamzeli.psd`, `mobil-gamzeli.psd`, `stil_rehberi-gamzeli.psd`) da değiştirildi, yerleşim aynı kaldı. Depo adı ve adres eski adı taşır.
 
-Site önce PSD'ye birebir uyularak yapıldı (`9c1759f` commit'i ve öncesi), sonra 22 Aralık 2026'da daha modern bir yoruma geçti. Bugünkü sürümde tasarımdan ayrılan yerler:
+Site önce PSD'ye birebir uyularak yapıldı (`9c1759f` commit'i ve öncesi), sonra 22 Aralık 2026'dan başlayarak daha modern bir yoruma geçti. Bugünkü sürümde tasarımdan ayrılan yerler:
 
 | Yer | Tasarımda | Sitede |
 | --- | --- | --- |
@@ -76,7 +76,8 @@ Site önce PSD'ye birebir uyularak yapıldı (`9c1759f` commit'i ve öncesi), so
 | Ana sayfa bölümleri | Krem zemin üzerinde panel ve kartlar | Aynı bölümler aynı sırayla, her biri tam genişlikte kendi renginde |
 | Görüntülü görüşme bölümü | Fotoğraf | Ekranı kaydırdıkça değişen 3D telefon. Fotoğraf Görüntülü görüşme sayfasında |
 | Üst menü | Sayfaya yapışık beyaz bant | Yüzen, yuvarlak köşeli menü. Öğeler ve sıraları aynı |
-| Randevu al başlığı | 46 px başlık | Renkli açılış bandı ve büyük başlık. Form tasarımdaki gibi |
+| Randevu al başlığı | 46 px başlık | Renkli açılış bandı ve büyük başlık. Formun ilk adımı tasarımdaki gibi |
+| Randevu al, 2. adım ve onay | Çizilmedi, yalnızca adım adları var | Takvimin yanında seçilen saati gösteren kapsül saat; onayda saat 3D kurulur, kalp seçilen saatte durur |
 
 Renkler, fontlar, metinler, bölüm sırası, doktor detayı ve formlar tasarımdaki gibidir. Tasarımda olmayıp eklenenler: iletişim, 404, doktorlar, branşlar, görüntülü görüşme, sonuçlarım, hesabım ve kurumsal sayfaları, dil bağlantısı ve 3D nesneler.
 
@@ -90,7 +91,7 @@ Takvimde "bugün" 21 Aralık 2026 olarak sabittir. Böylece "Yarın, 22 Aralık 
 | **2. Stil rehberi** | Değişkenler `tokens.css`; buton durumları `src/components/Buton.astro`; form durumları `global.css`; ortak parçalar `src/components/` |
 | **3. Sayfalar, menü, dil** | Menü ve hamburger `Header.astro`; etkin sayfa `aria-current="page"`; dil bağlantısı aynı sayfanın diğer dilini açar (`src/i18n/index.ts`); iletişim formu `Iletisim.astro` doğrular ve [Web3Forms](https://web3forms.com) ile e-posta olarak gönderir, servis adresi ve anahtarı `src/data/site.ts`; 404 `Yok.astro` |
 | **4. Responsive** | Stiller önce mobil yazıldı, 768 ve 1200 px'te genişler; mobil sekme çubuğu `SekmeCubugu.astro` |
-| **5. Etkileşim** | Kaydırmayla ilerleyen 3D saat `src/scripts/saat-sahnesi.ts`; slider ve menü durumları `Ana.astro`, `Header.astro`; kart eğimi ve ışığı `src/scripts/egim.ts`; süzme ve sayfa geçişleri `src/scripts/gecis.ts`, `global.css`; `prefers-reduced-motion` kuralları `global.css` ve 3D sahnelerde |
+| **5. Etkileşim** | Kaydırmayla ilerleyen 3D saat `src/scripts/saat-sahnesi.ts`; seçilen saate giden kalp ve onay sahnesi `RandevuSaati.astro`, `src/scripts/randevu-sahnesi.ts`; slider ve menü durumları `Ana.astro`, `Header.astro`; kart eğimi ve ışığı `src/scripts/egim.ts`; süzme ve sayfa geçişleri `src/scripts/gecis.ts`, `global.css`; `prefers-reduced-motion` kuralları `global.css` ve 3D sahnelerde |
 | **6. Erişilebilirlik** | İçeriğe geç bağlantısı, sıralı başlıklar, etiketli form alanları, görünür odak, Esc ile kapanan menüler; 3D nesnelerin metin karşılığı `src/data/branslar.ts` |
 | **7. Performans, SEO, GEO** | Sayfaya özel başlık ve açıklama, OG ve JSON-LD `Sayfa.astro`; `src/pages/` içinde `sitemap.xml`, `robots.txt`, `llms.txt`; WebP görseller `astro:assets` ile |
 | **8. Yayın** | GitHub Pages'te yayında, `main` dalına gelen her commit siteyi günceller (`.github/workflows/pages.yml`). Kaynak kod ve commit geçmişi bu depoda |
@@ -110,8 +111,9 @@ Site statik olduğu için mesajı e-postaya Web3Forms çevirir. Koddaki anahtar 
 - HTML'deki her bölümde bir durak kutusu vardır (`Durak.astro`). `saat-sahnesi.ts` kaydırma sırasında saati bir kutunun yerinden ötekine taşır, bu yüzden telefon ve masaüstü için ayrı koordinat yazılmadı.
 - Telefonun ekranı `telefon-ekrani.ts` içinde 2D canvas ile çizilir, sayfanın dilini kullanır.
 - "Hangi branş" bölümünde önerilen branşın nesnesi saatin ortasına gelir.
-- Sayfa önce modellerin durağan WebP görüntüsüyle açılır. three.js sonradan yüklenir: masaüstünde sayfa boşa çıkınca, mobilde ilk dokunuş veya kaydırmada.
-- Etkileşim olmazsa hareket 5 saniye sonra durur. Hareket azaltma açıksa yalnızca durağan görüntü kalır.
+- Randevu al sayfasında saat, seçilen randevuyu gösterir (`RandevuSaati.astro`). Kalbin yeri tek bir CSS değişkeninden, `--aci` değerinden gelir. Onaylayınca `randevu-sahnesi.ts` 3 saniyelik sahneyi bir kez oynatır; three.js bu sayfada son adıma kadar inmez.
+- Ana sayfa önce modellerin durağan WebP görüntüsüyle açılır. three.js sonradan yüklenir: masaüstünde sayfa boşa çıkınca, mobilde ilk dokunuş veya kaydırmada.
+- Ana sayfada etkileşim olmazsa hareket 5 saniye sonra durur. Hareket azaltma açıksa yalnızca durağan görüntü kalır.
 
 ## Test
 
