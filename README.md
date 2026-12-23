@@ -117,13 +117,13 @@ Site statik olduğu için mesajı e-postaya Web3Forms çevirir. Koddaki anahtar 
 
 ## Test
 
-22 Aralık 2026'da canlı adreste, Lighthouse'un varsayılan mobil ayarıyla 13 sayfa ölçüldü: ana sayfa, doktorlar, doktor detayı, branşlar, randevu al, görüntülü görüşme, sonuçlarım, hesabım, kurumsal, iletişim ve üç İngilizce sayfa. Randevu al sayfasının performansı 99, kalan bütün puanlar 100 çıktı. Performans ölçümden ölçüme bir puan oynayabiliyor. Zorunlu sayfalar:
+22 Aralık 2026'da canlı adreste, Lighthouse'un varsayılan mobil ayarıyla 13 sayfa ölçüldü: ana sayfa, doktorlar, doktor detayı, branşlar, randevu al, görüntülü görüşme, sonuçlarım, hesabım, kurumsal, iletişim ve üç İngilizce sayfa. 23 Aralık'ta değişen sayfalar (ana sayfa, randevu al, hesabım) yeniden ölçüldü. Son ölçümlerde Hesabım sayfasının performansı 99, kalan bütün puanlar 100. Performans ölçümden ölçüme bir puan oynayabiliyor. Zorunlu sayfalar:
 
 | Sayfa | Performans | Erişilebilirlik | En iyi uygulamalar | SEO |
 | --- | --- | --- | --- | --- |
 | [Ana sayfa](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/) | 100 | 100 | 100 | 100 |
 | [Doktor detayı](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/doktorlar/kerem-aydin/) | 100 | 100 | 100 | 100 |
-| [Randevu al](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/randevu-al/) | 99 | 100 | 100 | 100 |
+| [Randevu al](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/randevu-al/) | 100 | 100 | 100 | 100 |
 | [İletişim](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/iletisim/) | 100 | 100 | 100 | 100 |
 | [Home (İngilizce)](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/en/) | 100 | 100 | 100 | 100 |
 
