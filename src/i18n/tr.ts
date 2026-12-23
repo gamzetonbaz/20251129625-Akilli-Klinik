@@ -146,7 +146,6 @@ export default {
     sms: 'Bir saat önce SMS ile hatırlat', kvkk: 'aydınlatma metnini okudum', geri: 'Geri dön', devam: 'Devam et', onayla: 'Randevuyu onayla',
     doktorSec: 'Doktorunu ve saatini seç',
     kontrol: 'Bilgilerini kontrol et', kontrolMetin: 'Her şey doğruysa randevunu onayla. İki saat öncesine kadar ücretsiz iptal edersin.',
-    takvimAlt: 'Seçili günü olan üç boyutlu takvim',
     tamam: 'Randevun hazır', tamamMetin: 'Bu bir öğrenci projesi olduğu için gerçek bir randevu oluşturulmadı.', anaSayfa: 'Ana sayfaya dön',
     ozet: 'Randevu özetin', ozetKim: 'Kimin için', ozetBrans: 'Branş', ozetDoktor: 'Doktor ve saat', sonraki: 'Sonraki adımda seçeceksin',
     telefonla: 'Telefonla almak istersen',

@@ -147,7 +147,6 @@ const en: Metin = {
     sms: 'Text me one hour before', kvkk: 'I have read the', geri: 'Go back', devam: 'Continue', onayla: 'Confirm appointment',
     doktorSec: 'Choose your doctor and time',
     kontrol: 'Check your details', kontrolMetin: 'If everything is right, confirm your appointment. You can cancel for free up to two hours before.',
-    takvimAlt: 'Three-dimensional calendar with a selected day',
     tamam: 'Your appointment is ready', tamamMetin: 'As this is a student project, no real appointment was made.', anaSayfa: 'Back to home',
     ozet: 'Your appointment', ozetKim: 'Who it is for', ozetBrans: 'Department', ozetDoktor: 'Doctor and time', sonraki: 'You will choose this next',
     telefonla: 'Prefer to book by phone?',

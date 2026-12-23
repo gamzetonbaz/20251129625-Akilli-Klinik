@@ -157,6 +157,21 @@ function elma() {
   return g;
 }
 
+/** Saatin rakamları: 12, 3, 6 ve 9 büyük, ötekiler küçük kapsül */
+export function kapsulHalka(yaricap: number) {
+  const halka = new Group();
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    const ana = i % 3 === 0;
+    const k = ana ? kapsul('erik', 'beyaz') : kapsul('acikMor', 'beyaz');
+    k.position.set(Math.sin(a) * yaricap, Math.cos(a) * yaricap, 0);
+    k.rotation.z = -a;
+    k.scale.setScalar(ana ? 0.25 : 0.18);
+    halka.add(k);
+  }
+  return halka;
+}
+
 /** Saatin kadranı: iki yüzü ayrı resim taşıyan kalın bir para. Dönünce arkadaki resim görünür. */
 export function kadran(on: Texture, arka: Texture) {
   const govde = parca(new CylinderGeometry(1, 1, 0.12, 96), 'beyaz');

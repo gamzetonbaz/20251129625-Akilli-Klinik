@@ -1,0 +1,30 @@
+---
+/**
+ * Randevunun saatini gösteren küçük kapsül saat: ortasında doktor, çevresinde akrep yerine kalp.
+ * Halka ve kalp, 3D modellerin hazır görselleridir. Kalbin yeri tek bir CSS değişkeninden (--aci) gelir.
+ */
+import { Image } from 'astro:assets';
+import halka from '../assets/3d/saat-halkasi.png';
+import kalp from '../assets/3d/saat-kalbi.png';
+import { saatAcisi } from '../scripts/randevu-saati';
+interface Props { foto: string | null; harf: string; /** Verilirse fotoğraf ekran okuyucuya bu adla okunur */ ad?: string; /** Boşsa kalp görünmez */ saat?: string }
+const { foto, harf, ad, saat } = Astro.props;
+---
+<div class="rs" data-rs data-adli={ad !== undefined ? '' : undefined} data-bos={saat ? undefined : ''} style={saat && `--aci:${saatAcisi(saat)}deg`}>
+  <Image src={halka} alt="" widths={[200, 400, 720]} sizes="(min-width: 768px) 360px, 280px" />
+  <img class="yuz" src={foto ?? undefined} alt={ad ?? ''} width="240" height="240" data-foto hidden={!foto} />
+  <span class="yuz harf" aria-hidden="true" data-harf hidden={!!foto}>{harf}</span>
+  <Image class="kalp" src={kalp} alt="" width={117} densities={[1, 2]} />
+</div>
+<style>
+  @property --aci { syntax: '<angle>'; inherits: true; initial-value: 240deg; }
+  .rs { position: relative; container-type: inline-size; width: 100%; aspect-ratio: 1; transition: --aci 900ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .rs :global(img:first-child) { width: 100%; height: 100%; }
+  .yuz { position: absolute; inset: 21%; width: 58%; height: 58%; border-radius: 50%; object-fit: cover; }
+  .harf { display: grid; place-items: center; background: var(--acik-seftali); color: var(--erik); font: 700 20cqw / 1 var(--font-baslik); }
+  .yuz[hidden] { display: none; }
+  /* 37.75cqw: halkanın yarıçapı. Önce dön, dışarı çık, sonra geri dön ki kalp dik dursun. */
+  .rs :global(.kalp) { position: absolute; inset: 37%; width: 26%; height: 26%; transform: rotate(var(--aci)) translateY(-37.75cqw) rotate(calc(-1 * var(--aci))); transition: scale 300ms ease-out, opacity 200ms; }
+  .rs[data-bos] :global(.kalp) { scale: 0.3; opacity: 0; }
+  @media (prefers-reduced-motion: reduce) { .rs, .rs :global(.kalp) { transition: none; } }
+</style>

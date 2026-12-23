@@ -5,8 +5,9 @@
  * HTML'deki her bölümde bir "durak" kutusu vardır. Saat, kaydırma sırasında bir durağın yerinden
  * ötekine uçar. Böylece yer ve boyut CSS'ten gelir, telefon ve masaüstü için ayrı ayar gerekmez.
  */
-import { CanvasTexture, Group, MathUtils, SRGBColorSpace, Texture, type Object3D } from 'three';
-import { bransModelleri, kadran, kalp, kapsul, takvimYapragi, telefon, tup } from './modeller';
+import { Group, MathUtils, Texture, type Object3D } from 'three';
+import { duzYuz, resimAl, yuzYap } from './doku';
+import { bransModelleri, kadran, kalp, kapsulHalka, takvimYapragi, telefon, tup } from './modeller';
 import { sahneKur } from './sahne';
 import { telefonEkrani, type EkranMetni } from './telefon-ekrani';
 
@@ -17,36 +18,6 @@ export interface Ayar { duraklar: Durak[]; ekran: EkranMetni; fotolar: { hero: s
 const KUTU = 5.35;
 const YARICAP = 2.02;
 const { clamp, lerp, smoothstep } = MathUtils;
-
-const resimAl = (adres: string) => new Promise<HTMLImageElement>((tamam, hata) => {
-  const r = new Image();
-  r.onload = () => tamam(r);
-  r.onerror = hata;
-  r.src = adres;
-});
-
-/** Resmi kareye kırpar, kadranın yüzü yapar */
-function yuzYap(r: HTMLImageElement, yatay = 0.5, dikey = 0.5) {
-  const t = document.createElement('canvas');
-  t.width = t.height = 768;
-  const b = Math.min(r.width, r.height);
-  t.getContext('2d')!.drawImage(r, (r.width - b) * yatay, (r.height - b) * dikey, b, b, 0, 0, 768, 768);
-  return doku(t);
-}
-function duzYuz(renk: string) {
-  const t = document.createElement('canvas');
-  t.width = t.height = 4;
-  const k = t.getContext('2d')!;
-  k.fillStyle = renk;
-  k.fillRect(0, 0, 4, 4);
-  return doku(t);
-}
-function doku(t: HTMLCanvasElement) {
-  const d = new CanvasTexture(t);
-  d.colorSpace = SRGBColorSpace;
-  d.anisotropy = 4;
-  return d;
-}
 
 export async function saatSahnesi(tuval: HTMLCanvasElement, { duraklar, ekran, fotolar }: Ayar) {
   const [hero1, hero2, yakin, doktor] = await Promise.all([...fotolar.hero, fotolar.yakin, fotolar.doktor].map(resimAl));
@@ -61,17 +32,7 @@ export async function saatSahnesi(tuval: HTMLCanvasElement, { duraklar, ekran, f
   para.scale.setScalar(1.6);
   const yuzMalzemesi = [2, 3].map((i) => (para.children[i] as unknown as { material: { map: Texture; needsUpdate: boolean } }).material);
 
-  const halka = new Group();
-  for (let i = 0; i < 12; i++) {
-    const a = (i / 12) * Math.PI * 2;
-    const ana = i % 3 === 0;
-    const k = ana ? kapsul('erik', 'beyaz') : kapsul('acikMor', 'beyaz');
-    k.position.set(Math.sin(a) * YARICAP, Math.cos(a) * YARICAP, 0);
-    k.rotation.z = -a;
-    k.scale.setScalar(ana ? 0.25 : 0.18);
-    halka.add(k);
-  }
-
+  const halka = kapsulHalka(YARICAP);
   const kalpNesne = kalp();
   const akrep = new Group().add(kalpNesne);
 
