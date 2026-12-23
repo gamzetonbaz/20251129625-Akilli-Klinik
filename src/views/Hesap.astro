@@ -1,6 +1,9 @@
 ---
 import Sayfa from '../layouts/Sayfa.astro';
 import SayfaUst from '../components/SayfaUst.astro';
+import RandevuSaati from '../components/RandevuSaati.astro';
+import { doktorBul } from '../data/doktorlar';
+import { getImage } from 'astro:assets';
 import Buton from '../components/Buton.astro';
 import { metin, yol, doktorYolu, type Dil } from '../i18n';
 import { gunAdi, saatYaz } from '../data/takvim';
@@ -8,16 +11,18 @@ interface Props { dil: Dil }
 const { dil } = Astro.props;
 const m = metin(dil);
 const t = m.hesap;
+const foto = (await getImage({ src: doktorBul('kerem-aydin')!.foto!, width: 240, height: 240, format: 'webp' })).src;
 ---
 <Sayfa dil={dil} aktif="hesap" baslik={t.baslik} aciklama={t.aciklama}>
   <div class="sarmal">
     <SayfaUst baslik={t.h1} giris={t.giris} saat="5" renk="gun-mor" />
     <div class="izgara">
       <section class="yaklasan koyu" aria-labelledby="yaklasan">
+        <div class="yaklasan-saat"><RandevuSaati foto={foto} harf="K" saat="14.30" /></div>
         <h2 id="yaklasan">{m.ana.yaklasan}</h2>
-        <p class="gun">{gunAdi('2026-12-24', dil)}, {saatYaz('14.30', dil)}</p>
+        <p class="gun">{gunAdi('2026-12-24', dil)}<span class="gizli-metin">, </span><strong>{saatYaz('14.30', dil)}</strong></p>
         <p>{m.ana.yaklasanDoktor}</p>
-        <div><Buton tur="vurgu" href={yol('gorusme', dil)}>{m.ana.katil}</Buton><a href={doktorYolu('kerem-aydin', dil)}>{t.degistir}</a></div>
+        <div class="yaklasan-islem"><Buton tur="vurgu" href={yol('gorusme', dil)}>{m.ana.katil}</Buton><a href={doktorYolu('kerem-aydin', dil)}>{t.degistir}</a></div>
       </section>
       <section class="kart" aria-labelledby="yakinlar"><h2 id="yakinlar">{t.yakinlar}</h2><ul>{t.yakinListe.map(([ad, not]) => <li><span class="harf" aria-hidden="true">{ad[0]}</span><p><strong>{ad}</strong><small>{not}</small></p></li>)}</ul></section>
       <section class="kart" aria-labelledby="tercihler"><h2 id="tercihler">{t.tercihler}</h2><label class="onay"><input type="checkbox" role="switch" checked />{t.sms}</label><label class="onay"><input type="checkbox" role="switch" checked />{t.eposta}</label></section>
@@ -32,12 +37,14 @@ const t = m.hesap;
   .yaklasan { background: var(--erik); color: var(--beyaz); }
   .yaklasan h2 { font: 400 16px / 24px var(--font-metin); color: var(--beyaz); }
   .gun { font: 700 24px / 34px var(--font-baslik); }
-  .yaklasan div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 20px; }
-  .yaklasan div > a:last-child { display: flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .gun strong { display: block; font-size: clamp(64px, 11vw, 128px); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .yaklasan-saat { width: min(260px, 100%); margin: 0 auto 16px; }
+  .yaklasan-islem { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 20px; }
+  .yaklasan-islem > a:last-child { display: flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
   li { display: flex; align-items: center; gap: 14px; padding-block: 8px; }
   .harf { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--acik-seftali); font: 700 21px / 30px var(--font-baslik); color: var(--erik); }
   li strong, li small { display: block; line-height: 23px; }
   li strong { font-weight: 600; }
   li small { font-size: 15px; color: var(--gri); }
-  @media (min-width: 768px) { .izgara { grid-template-columns: 1fr 1fr; gap: var(--ara); } .yaklasan { grid-column: 1 / -1; padding: 32px; } .kart { padding: 28px 32px; } }
+  @media (min-width: 768px) { .izgara { grid-template-columns: 1fr 1fr; gap: var(--ara); } .yaklasan { display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 34vw, 380px); align-content: center; column-gap: var(--ara); grid-column: 1 / -1; padding: 32px 40px; border-radius: 40px; } .yaklasan > * { grid-column: 1; } .yaklasan .yaklasan-saat { grid-area: 1 / 2 / span 6 / 3; width: 100%; margin: 0; } .kart { padding: 28px 32px; } }
 </style>
