@@ -5,17 +5,23 @@ import SayfaUst from '../components/SayfaUst.astro';
 import Buton from '../components/Buton.astro';
 import Icon from '../components/Icon.astro';
 import { metin, yol, type Dil } from '../i18n';
-import foto from '../assets/img/goruntulu-gorusme.png';
+import foto from '../assets/img/goruntulu-gorusme.jpg';
+import { doktorlar } from '../data/doktorlar';
 interface Props { dil: Dil }
 const { dil } = Astro.props;
 const m = metin(dil);
 const t = m.gorusme;
+const kerem = doktorlar[0];
 ---
 <Sayfa dil={dil} aktif="gorusme" baslik={t.baslik} aciklama={t.aciklama}>
   <div class="sarmal">
     <SayfaUst baslik={t.h1} giris={t.giris} saat={`3-${dil}`} renk="gun-mor" />
     <div class="ust">
-      <Image src={foto} alt={m.ana.gorusAlt} widths={[350, 540]} sizes="(min-width: 768px) 540px, 100vw" loading="eager" fetchpriority="high" class="foto" />
+      <div class="ekran">
+        <Image src={foto} alt={m.ana.gorusAlt} widths={[420, 840, 1280, 1800]} sizes="(min-width: 1200px) 1110px, 100vw" quality={80} loading="eager" fetchpriority="high" class="foto" />
+        <div class="kucuk-ekran"><Image src={kerem.portre} alt={m.ana.gorusDoktor} widths={[180, 360, 540]} sizes="(min-width: 768px) 210px, 104px" loading="eager" /></div>
+        <p class="kimlik" aria-hidden="true"><b>{kerem.ad}</b><span>{m.ana.ekran.sure}</span></p>
+      </div>
       <div>
         <ol>{m.ana.adimlar.map(([b, a], i) => <li><span aria-hidden="true">{i + 1}</span><div><h2>{b}</h2><p>{a}</p></div></li>)}</ol>
         <Buton ikon="gorusme" href={`${yol('randevu', dil)}?tur=goruntulu`}>{t.al}</Buton>
@@ -29,7 +35,12 @@ const t = m.gorusme;
 </Sayfa>
 <style>
   .ust, .alt { display: grid; gap: var(--b3); }
-  .foto { width: 100%; border-radius: var(--kose-panel); }
+  /* Görüşme ekranı: hasta büyük, doktor köşedeki pencerede */
+  .ekran { position: relative; overflow: clip; border-radius: var(--kose-panel); }
+  .ekran .foto { width: 100%; aspect-ratio: 4 / 3.6; object-fit: cover; object-position: 62% 50%; }
+  .kucuk-ekran { position: absolute; right: 14px; bottom: 14px; width: 104px; overflow: clip; border: 3px solid var(--beyaz); border-radius: 18px; background: var(--seftali); }
+  .kimlik { position: absolute; left: 14px; bottom: 14px; display: grid; padding: 10px 16px; border-radius: 16px; background: rgb(42 27 61 / 0.86); color: var(--beyaz); font-size: 15px; line-height: 21px; }
+  .kimlik span::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: var(--seftali); }
   ol { display: grid; gap: 28px; margin-bottom: 32px; }
   ol li { display: flex; gap: 16px; }
   ol span { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--acik-mor); font: 700 20px / 29px var(--font-baslik); color: var(--erik); }
@@ -43,6 +54,13 @@ const t = m.gorusme;
   .gerek :global(svg) { flex: none; color: var(--yesil); }
   .acil { background: var(--acik-seftali); }
   .acil h2 { color: var(--metin); }
-  @media (min-width: 768px) { .ust { grid-template-columns: 1fr 1fr; align-items: center; gap: var(--ara); } .alt { grid-template-columns: 1fr 1fr; gap: var(--ara); } }
-  @media (min-width: 1200px) { .ust { grid-template-columns: 540px 1fr; gap: 60px; } .alt { grid-template-columns: 635px 445px; margin-top: 72px; } }
+  @media (min-width: 768px) {
+    .ekran .foto { aspect-ratio: 16 / 9; object-position: 50% 50%; }
+    .kucuk-ekran { right: 28px; bottom: 28px; width: 210px; border-width: 5px; border-radius: 28px; }
+    .kimlik { left: 28px; bottom: 28px; padding: 14px 22px; font-size: 18px; line-height: 26px; }
+    ol { grid-template-columns: repeat(3, 1fr); gap: var(--ara); }
+    .ust { gap: 40px; }
+    .alt { grid-template-columns: 1fr 1fr; gap: var(--ara); }
+  }
+  @media (min-width: 1200px) { .alt { grid-template-columns: 635px 445px; margin-top: 72px; } }
 </style>

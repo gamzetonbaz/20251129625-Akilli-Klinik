@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import foto from '../assets/img/kurumsal.jpg';
 import Sayfa from '../layouts/Sayfa.astro';
 import SayfaUst from '../components/SayfaUst.astro';
 import Sorular from '../components/Sorular.astro';
@@ -12,7 +14,8 @@ const sema = [{ '@type': 'FAQPage', mainEntity: t.sorular.map(([name, text]) => 
 ---
 <Sayfa dil={dil} aktif="kurumsal" baslik={t.baslik} aciklama={t.aciklama} sema={sema}>
   <div class="sarmal">
-    <SayfaUst baslik={t.h1} giris={t.giris} saat="0" renk="seftali" />
+    <SayfaUst baslik={t.h1} giris={t.giris} saat="5" renk="seftali" />
+    <Image class="foto" src={foto} alt={t.foto} widths={[640, 1280, 2200]} sizes="(min-width: 1200px) 1320px, 100vw" quality={78} loading="eager" fetchpriority="high" />
     <div class="izgara">
       <nav aria-label={t.h1}><ul>{icerik.map(([id, ad]) => <li><a href={`#${id}`}>{ad}</a></li>)}<li><a href={yol('iletisim', dil)}>{m.altbilgi.iletisim}</a></li></ul></nav>
       <div>
@@ -26,6 +29,8 @@ const sema = [{ '@type': 'FAQPage', mainEntity: t.sorular.map(([name, text]) => 
   </div>
 </Sayfa>
 <style>
+  .foto { width: min(1320px, 100vw - 2 * var(--kenar)); max-width: none; aspect-ratio: 4 / 3; margin: 0 0 40px 50%; translate: -50%; border-radius: var(--kose-panel); object-fit: cover; object-position: 72% 50%; }
+  @media (min-width: 768px) { .foto { aspect-ratio: 21 / 9; margin-bottom: 72px; object-position: 50% 32%; border-radius: 48px; } }
   .izgara { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
   nav ul { padding: 10px; border-radius: var(--kose-kart); background: var(--acik-mor); }
   nav a { display: flex; align-items: center; min-height: 48px; padding-inline: 16px; border-radius: var(--kose); font-weight: 600; color: var(--erik); transition: background var(--gecis); }
