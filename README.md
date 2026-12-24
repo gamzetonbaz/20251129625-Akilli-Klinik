@@ -88,15 +88,22 @@ Site önce PSD'ye birebir uyularak yapıldı (`9c1759f` commit'i ve öncesi), so
 | Ana sayfa açılışı | Krem zemin, sağda dikdörtgen fotoğraf, 72 px başlık | Şeftali zemin, 3D saatin önünde duran doktor, tam genişlikte başlık |
 | Ana sayfa bölümleri | Krem zemin üzerinde panel ve kartlar | Aynı bölümler aynı sırayla, her biri tam genişlikte kendi renginde |
 | Görüntülü görüşme bölümü | Fotoğraf | Ekranı kaydırdıkça değişen 3D telefon. Fotoğraf Görüntülü görüşme sayfasında |
+| Açılıştaki doktor | Fotoğraf yazının sağında, telefonda "Merhaba Elif" kartı en üstte | Telefonda önce başlık ve düğmeler, altında doktor, sonra "Merhaba" kartı |
 | Muayene odası bölümü | Yok | En yakın boş saatlerden sonra, kaydırdıkça ekranı kaplayan fotoğraf |
 | Doktor kartları | 72 px kare fotoğraf, yanında ad | Üstte büyük portre, altında ad, branş ve boş saatler |
 | Doktor detayı | Krem zemin, 255 x 312 px fotoğraf, 42 px ad | Üstte doktorun renginde bant, 290 px genişlikte portre, 54 px ad. Bölümler ve yerleri aynı |
 | Üst menü | Sayfaya yapışık beyaz bant | Yüzen, yuvarlak köşeli menü. Öğeler ve sıraları aynı |
 | Randevu al başlığı | 46 px başlık | Renkli açılış bandı ve büyük başlık. Formun ilk adımı tasarımdaki gibi |
 | Menü ve telefondaki "Merhaba Elif" kartı | Elif'in hesabı açık çizilmiş | Giriş yapmayana giriş bağlantısı, üyeye kendi adı ve randevusu. Örnek hasta hesabıyla tasarımdaki hâli görünür |
+| Randevu kimin için? | "Kendim, Elif, 32" ve seçili "Çocuğum, Deniz, 6" | Üye olmayana adsız "Kendim" seçili gelir ve branş Dahiliye olur. Elif ve Deniz yalnızca örnek hasta hesabında görünür |
+| Şikâyetten branş önerisi | Yalnızca branş adı | Göğüs ağrısı gibi acil belirtilerde 112 uyarısı da çıkar |
+| İç sayfa açılışları | Çizilmedi (yalnızca doktor detayı ve randevu al var) | Branşlar, Randevu al ve Giriş'te saatten taşan bir doktor, İletişim'de 3D klinik binası, Kurumsal'da banda binen fotoğraf |
+| Sonuçlarım | Ana sayfadaki üç değerlik kart | Değerin beklenen aralıktaki yeri, son dört ölçümün çizgisi ve doktorun notu |
+| Alt bilgi | Logo ve bağlantılar | Aynı içerik, en altta büyük marka adı |
+| Yazı ölçüleri ve köşeler | Ara değerler (örneğin 15, 16, 18,5 px yazı; 20, 24, 28 px köşe) | Küçük yazılar yedi, köşeler beş basamağa toplandı, fark çoğu yerde 1 px |
 | Randevu al, 2. adım ve onay | Çizilmedi, yalnızca adım adları var | Takvimin yanında seçilen saati gösteren kapsül saat; onayda saat 3D kurulur, kalp seçilen saatte durur |
 
-Renkler, fontlar, tasarımdaki bölümlerin metinleri ve sırası, doktor detayının iskeleti ve formlar tasarımdaki gibidir. Tasarımda olmayıp eklenenler: iletişim, 404, doktorlar, branşlar, görüntülü görüşme, sonuçlarım, giriş, hesabım, yönetim ve kurumsal sayfaları, dil bağlantısı ve 3D nesneler.
+Renkler, fontlar, tasarımdaki bölümlerin metinleri ve sırası, 1110 px'lik içerik genişliği, doktor detayının iskeleti ve formlar tasarımdaki gibidir. Tasarımda olmayıp eklenenler: iletişim, 404, doktorlar, branşlar, görüntülü görüşme, sonuçlarım, giriş, hesabım, yönetim ve kurumsal sayfaları, dil bağlantısı ve 3D nesneler.
 
 Takvim gerçek günle çalışır: boş günler bugünden sonra başlar, pazar günleri ve tarihi değişmeyen resmî tatiller kapalıdır (`src/data/takvim.ts`). Tasarımdaki gün 21 Aralık 2026'dır. PSD ile yan yana bakarken adresin sonuna `?tarih=2026-12-21` yazılınca kartlar ve takvim o günü gösterir.
 
@@ -105,7 +112,7 @@ Takvim gerçek günle çalışır: boş günler bugünden sonra başlar, pazar g
 | Ölçüt | Nerede |
 | --- | --- |
 | **1. Tasarıma sadakat** | Renk, font, metin, bölüm sırası ve doktor detayının iskeleti tasarımdan gelir, ayrılan yerler yukarıdaki tabloda; HEX, punto, boşluk ve 12 kolonluk grid değerleri `src/styles/tokens.css` |
-| **2. Stil rehberi** | Değişkenler `tokens.css`; buton durumları `src/components/Buton.astro`; form durumları `global.css`; ortak parçalar `src/components/` |
+| **2. Stil rehberi** | Renk, yazı ölçüsü, köşe ve boşluk değişkenleri `tokens.css`; buton durumları `src/components/Buton.astro`; form durumları `global.css`; ortak parçalar `src/components/` |
 | **3. Sayfalar, menü, dil** | Menü ve hamburger `Header.astro`; etkin sayfa `aria-current="page"`; dil bağlantısı aynı sayfanın diğer dilini açar (`src/i18n/index.ts`); iletişim formu `Iletisim.astro` doğrular ve [Web3Forms](https://web3forms.com) ile e-posta olarak gönderir, servis adresi ve anahtarı `src/data/site.ts`; 404 `Yok.astro`; kayıt ve giriş `Giris.astro`, `Hesap.astro`, `Yonetim.astro` |
 | **4. Responsive** | Stiller önce mobil yazıldı, 768 ve 1200 px'te genişler; mobil sekme çubuğu `SekmeCubugu.astro` |
 | **5. Etkileşim** | Kaydırmayla ilerleyen 3D saat `src/scripts/saat-sahnesi.ts`; seçilen saate giden kalp ve onay sahnesi `RandevuSaati.astro`, `src/scripts/randevu-sahnesi.ts`; kaydırdıkça ekranı kaplayan fotoğraf (CSS `animation-timeline: view()`), slider ve menü durumları `Ana.astro`, `Header.astro`; kart eğimi ve ışığı `src/scripts/egim.ts`; süzme ve sayfa geçişleri `src/scripts/gecis.ts`, `global.css`; `prefers-reduced-motion` kuralları `global.css` ve 3D sahnelerde |
@@ -158,14 +165,14 @@ Diğer denetimler, Google Chrome ile:
 
 Fotoğraflar [Unsplash](https://unsplash.com/license) lisansıyla kullanıldı:
 
-- Vitaly Gariev: [Dr. Nihat Ergun](https://unsplash.com/photos/6yR14fO4Oqc), [Dr. Aslı Koran](https://unsplash.com/photos/_zbqco3m7dA), [Dr. Ozan Pekel](https://unsplash.com/photos/XqMo4OlBnh0), [Uzm. Psk. Ece Varol](https://unsplash.com/photos/rG5elqddGzo), [muayene odası](https://unsplash.com/photos/C5zb9PE9Ccc), [kurumsal](https://unsplash.com/photos/NDOYHZ_98Rw), [yakının için randevu](https://unsplash.com/photos/cHbyGVOQspk), [görüntülü görüşme](https://unsplash.com/photos/wAPhLocO-ms)
+- Vitaly Gariev: [Dr. Nihat Ergun](https://unsplash.com/photos/6yR14fO4Oqc), [Dr. Aslı Koran](https://unsplash.com/photos/_zbqco3m7dA), [Dr. Ozan Pekel](https://unsplash.com/photos/XqMo4OlBnh0), [Uzm. Psk. Ece Varol](https://unsplash.com/photos/rG5elqddGzo), [muayene odası](https://unsplash.com/photos/ibZ2QiKkEsg), kurumsal (Ece Varol ile aynı fotoğrafın tamamı), [yakının için randevu](https://unsplash.com/photos/cHbyGVOQspk), [görüntülü görüşme](https://unsplash.com/photos/wAPhLocO-ms)
 - [Bruno Rodrigues](https://unsplash.com/photos/BCUUAsPECK4): Dr. Kerem Aydın
 - [Jonathan Borba](https://unsplash.com/photos/uBb_ZDIrquc): Dr. Sevgi Tuna
 - [Humberto Chávez](https://unsplash.com/photos/FVh_yqLR9eA): Dr. Melis Arda
 - [mohamad azaam](https://unsplash.com/photos/1O8CJy1A7Wo): Dr. Tarık Soylu
 - [Rodrigo Rodrigues](https://unsplash.com/photos/Y45_5KrgKkw): Dyt. Selin Akça
 
-Fotoğraflardaki kişiler sitedeki doktorlar değildir, adlar ve özgeçmişler kurgudur. Portrelerin arka planı [BiRefNet](https://huggingface.co/onnx-community/BiRefNet-portrait-ONNX) ile ayrıldı, yerine CSS ile stüdyo zemini çizildi. Kıyafetlerdeki isim ve logo işlemeleri silindi, iki portrede ten rengine vuran yeşil ve kırmızı ton azaltıldı. Yüzlere ve bedenlere dokunulmadı. Doktorlar sayfasındaki toplu görüntü beş ayrı portrenin yan yana dizilmesidir.
+Fotoğraflardaki kişiler sitedeki doktorlar değildir, adlar ve özgeçmişler kurgudur. Portrelerin arka planı [BiRefNet](https://huggingface.co/onnx-community/BiRefNet-portrait-ONNX) ile ayrıldı, yerine CSS ile stüdyo zemini çizildi. Kıyafetlerdeki isim ve logo işlemeleri silindi, iki portrede ten rengine vuran yeşil ve kırmızı ton azaltıldı, ikisinin ışığı ve rengi diğerlerine yaklaştırıldı. Yüzlere ve bedenlere dokunulmadı. Doktorlar sayfasındaki toplu görüntü beş ayrı portrenin yan yana dizilmesidir.
 
 Fontlar: Bricolage Grotesque (Mathieu Triay) ve Figtree (Erik Kennedy), SIL Open Font License. Lisans metinleri `public/fonts/` içinde.
 
