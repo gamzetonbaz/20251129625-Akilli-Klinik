@@ -1,6 +1,5 @@
 ---
 import Sayfa from '../layouts/Sayfa.astro';
-import { getImage } from 'astro:assets';
 import Buton from '../components/Buton.astro';
 import Icon from '../components/Icon.astro';
 import BilgiListesi from '../components/BilgiListesi.astro';
@@ -10,20 +9,20 @@ import KvkkOnay from '../components/KvkkOnay.astro';
 import RandevuSaati from '../components/RandevuSaati.astro';
 import SayfaUst from '../components/SayfaUst.astro';
 import { metin, yol, type Dil } from '../i18n';
-import { basHarf, doktorBul, doktorlar } from '../data/doktorlar';
+import { basHarf, doktorBul } from '../data/doktorlar';
+import { doktorVerisi } from '../data/doktor-veri';
 import { branslar } from '../data/branslar';
 interface Props { dil: Dil }
 const { dil } = Astro.props;
 const m = metin(dil);
 const r = m.randevu;
 const ilk = doktorBul('nihat-ergun')!;
-// Tarayıcıda değişen saat fotoğrafı da WebP olsun
-const fotolar = await Promise.all(doktorlar.map(async (d) => (d.foto ? (await getImage({ src: d.foto, width: 240, height: 240, format: 'webp' })).src : null)));
+const doktorListe = await doktorVerisi(dil);
 const veri = {
   dil, anaSayfa: yol('ana', dil), hata: m.hata, oneri: r.oneri, oneriGec: r.oneriGec, sonraki: r.sonraki, devam: r.devam, onayla: r.onayla,
   turler: { klinikte: m.ortak.klinikte, goruntulu: m.ortak.goruntulu }, yakin: r.kisiler[2][1],
   branslar: Object.fromEntries(branslar.map((b) => [b.id, b[dil]])),
-  doktorlar: doktorlar.map((d, i) => ({ id: d.id, ad: d.ad, brans: d.brans, saatler: d.saatler, dolu: d.dolu, secili: d.secili, unvan: d.unvan[dil], foto: fotolar[i], harf: basHarf(d.ad) })),
+  doktorlar: doktorListe, kendi: { cocukAd: r.cocukAd, yakinAd: r.yakinAd, cocukEkle: r.cocukEkle },
 };
 const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru], ['brans', 'brans', r.ozetBrans], ['doktor', 'randevu', r.ozetDoktor]] as const;
 ---
@@ -35,13 +34,14 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
         <ol class="adimlar">{r.adimlar.map((a, i) => <li aria-current={i === 0 ? 'step' : undefined} data-gosterge><span aria-hidden="true">{i + 1}</span><strong><span class="gizli-metin">{r.adim} {i + 1}: </span>{a}</strong></li>)}</ol>
 
         <div data-adim="1">
+          <p class="uye-mi" data-goster="misafir">{r.uyeMi} <a href={yol('giris', dil)}>{r.uyeGiris}</a>{r.uyeSon}</p>
           <fieldset>
             <legend><h2 tabindex="-1">{r.kimin}</h2></legend>
             <div class="kisiler">{r.kisiler.map(([deger, ad, not]) => (
-              <label class="kisi"><input type="radio" name="kim" value={deger} checked={deger === 'cocuk'} data-yazi={deger === 'yakin' ? '' : not} /><span><strong>{ad}</strong><small>{not}</small></span></label>
+              <label class="kisi"><input type="radio" name="kim" value={deger} checked={deger === 'cocuk'} data-yazi={deger === 'yakin' ? '' : not} /><span><strong>{ad}</strong><small data-ben={deger === 'kendim' ? '{ad}' : undefined}>{not}</small></span></label>
             ))}</div>
           </fieldset>
-          <div class="alan yakin-ad" data-yakin hidden><label for="yakin">{r.yakinAd}</label><input class="kutu" id="yakin" name="yakin" autocomplete="off" data-kural="yakin" aria-describedby="yakin-hata" /><p class="hata" id="yakin-hata" aria-live="polite"></p></div>
+          <div class="alan yakin-ad" data-yakin hidden><label for="yakin" data-yakin-etiket>{r.yakinAd}</label><input class="kutu" id="yakin" name="yakin" autocomplete="off" data-kural="yakin" aria-describedby="yakin-hata" /><p class="hata" id="yakin-hata" aria-live="polite"></p></div>
 
           <h2>{r.nasil}</h2>
           <div class="tur"><Secici dil={dil} /></div>
@@ -67,7 +67,7 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
         <div data-adim="2" hidden>
           <h2 tabindex="-1">{r.doktorSec}</h2>
           <div class="doktor">
-            <RandevuSaati foto={fotolar[doktorlar.indexOf(ilk)]} harf={basHarf(ilk.ad)} ad={ilk.ad} />
+            <RandevuSaati foto={doktorListe.find((d) => d.id === ilk.id)!.foto} harf={basHarf(ilk.ad)} ad={ilk.ad} />
             <p><strong data-doktor-ad>{ilk.ad}</strong><span data-doktor-unvan>{ilk.unvan[dil]}</span><b class="secilen"><span data-secilen-gun></span><span class="secilen-saat" data-secilen-saat></span></b></p>
           </div>
           <div class="takvim-kart"><Takvim doktor={ilk} dil={dil} /></div>
@@ -91,8 +91,13 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
           <div class="tamam-yazi">
             <h2 tabindex="-1">{r.tamam}</h2>
             <p class="tamam-ne" data-ozet="doktor"></p>
-            <p class="gri">{r.tamamMetin}</p>
-            <Buton href={yol('ana', dil)}>{r.anaSayfa}</Buton>
+            <p class="gri" data-goster="misafir yonetici">{r.tamamMetin} <span data-goster="misafir">{r.tamamMisafir}</span></p>
+            <p class="gri" data-goster="kendi ornek">{r.tamamUye}</p>
+            <div class="tamam-islem">
+              <Buton href={`${yol('giris', dil)}?kayit`} data-goster="misafir">{m.menu.kayit}</Buton>
+              <Buton href={yol('hesap', dil)} data-goster="kendi ornek">{r.hesabimda}</Buton>
+              <a href={yol('ana', dil)}>{r.anaSayfa}</a>
+            </div>
           </div>
         </div>
       </form>
@@ -161,6 +166,10 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
   .tamam h2 { margin: 0 !important; font-size: clamp(34px, 9vw, 52px); line-height: 1.02; letter-spacing: -0.03em; }
   .tamam .gri { color: var(--metin); }
   .tamam-yazi { display: grid; justify-items: start; gap: 14px; width: 100%; }
+  .tamam-islem { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+  .tamam-islem > a:last-child { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .uye-mi { margin-bottom: 24px; font-size: 16px; }
+  .uye-mi a { display: inline-block; padding-block: 10px; margin-block: -10px; font-weight: 600; color: var(--erik); text-decoration: underline; text-underline-offset: 3px; }
   .tamam-ne { font-weight: 600; font-size: 19px; line-height: 28px; }
   .tamam-saat { position: relative; z-index: -1; width: min(280px, 100%); }
   /* Tuval saatten 1,5 kat geniştir: kapsüller dışarıdan uçarak gelir (randevu-sahnesi.ts) */
@@ -234,6 +243,7 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
   import { bransOner } from '../data/sikayet';
   import { gunAdi, saatYaz, type TakvimDoktoru } from '../data/takvim';
   import { canliDogrula, dogrula } from '../scripts/dogrula';
+  import { aktifHasta, beklet, randevuEkle, type Randevu } from '../scripts/hesap';
   import { saatAcisi, saatiAyarla } from '../scripts/randevu-saati';
   import { takvimKur, type Secim } from '../scripts/takvim';
 
@@ -248,6 +258,11 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
   const deger = (ad: string) => new FormData(form).get(ad)?.toString() ?? '';
   const yaz = (ad: string, yazi: string) => document.querySelectorAll(`[data-ozet="${ad}"]`).forEach((o) => (o.textContent = yazi));
   let adim = 1;
+  const uye = aktifHasta();
+  const adres = new URLSearchParams(location.search);
+  const eski = uye?.randevular.find((r) => r.id === adres.get('degistir')); // Hesabım'dan "Randevuyu değiştir" ile gelindi
+  /** Kendi hesabı olan üyenin çocuğunun adını bilmiyoruz, sorarız. */
+  const adSorulur = () => deger('kim') === 'yakin' || (deger('kim') === 'cocuk' && !!uye && !uye.ornek);
   let secim: Secim | null = null;
   let saatSecildi = false;
   let gosterilen: D;
@@ -255,7 +270,7 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
 
   function ozetle() {
     const kisi = bul<HTMLInputElement>('input[name=kim]:checked');
-    yaz('kim', kisi.dataset.yazi || yakin.value.trim() || veri.yakin);
+    yaz('kim', adSorulur() ? yakin.value.trim() || kisi.closest('label')!.querySelector('strong')!.textContent! : uye && kisi.value === 'kendim' ? uye.ad : kisi.dataset.yazi!);
     yaz('tur', veri.turler[deger('tur')]);
     yaz('brans', veri.branslar[brans.value]);
     yaz('doktor', saatSecildi && secim?.saat ? `${secim.doktor.ad}, ${gunAdi(secim.gun, veri.dil)}, ${saatYaz(secim.saat, veri.dil)}` : veri.sonraki);
@@ -311,6 +326,20 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
     } catch { delete kutu.dataset.canli; } // WebGL yoksa hazır görsel kalır
   }
 
+  /** Üyenin hesabına yazar. Misafirin randevusu kayıt olana kadar bu sekmede bekler. */
+  function randevuyuSakla() {
+    const kim = deger('kim') as Randevu['kim'];
+    const kimAd = adSorulur() ? yakin.value.trim() : kim === 'kendim' ? uye?.ad ?? 'Elif' : 'Deniz';
+    const randevu: Randevu = {
+      id: eski?.id ?? crypto.randomUUID(), doktor: secim!.doktor.id, doktorAd: secim!.doktor.ad, gun: secim!.gun, saat: secim!.saat,
+      tur: deger('tur') as Randevu['tur'], kim, kimAd, durum: 'yeni',
+    };
+    try {
+      if (uye) randevuEkle(uye.id, randevu);
+      else beklet({ randevu, telefon: deger('telefon'), eposta: deger('eposta') });
+    } catch { /* tarayıcı kayda izin vermiyorsa onay ekranı yine görünür */ }
+  }
+
   function git(yeni: number, odakla = true) {
     form.dataset.yon = yeni < adim ? 'geri' : 'ileri';
     if (yeni === 3 && !sakin.matches) sahneIndir().catch(() => {});
@@ -328,7 +357,11 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
     }
   }
 
-  const kisiDegisti = () => { bul('[data-yakin]').hidden = deger('kim') !== 'yakin'; oner(); };
+  const kisiDegisti = () => {
+    bul('[data-yakin]').hidden = !adSorulur();
+    bul('[data-yakin-etiket]').textContent = deger('kim') === 'cocuk' ? veri.kendi.cocukAd : veri.kendi.yakinAd;
+    oner();
+  };
   form.addEventListener('change', (e) => {
     const ad = (e.target as HTMLInputElement).name;
     if (ad === 'kim') kisiDegisti();
@@ -351,6 +384,7 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
       if (secim?.saat) git(3);
       else bul('[data-saat-hata]').textContent = veri.hata.saat;
     } else if (adim === 3) {
+      randevuyuSakla();
       form.querySelectorAll<HTMLElement>('[data-adim], [data-islem], .adimlar').forEach((b) => (b.hidden = true));
       form.closest<HTMLElement>('.izgara')!.dataset.bitti = '';
       bul('[data-tamam]').hidden = false;
@@ -362,16 +396,22 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
   canliDogrula(form, veri.hata);
 
   // Doktor sayfasından, branş önerisinden ya da branşlardan gelen seçimler
-  const adres = new URLSearchParams(location.search);
-  for (const ad of ['kim', 'tur']) {
-    const kutu = [...form.querySelectorAll<HTMLInputElement>(`input[name=${ad}]`)].find((k) => k.value === adres.get(ad));
+  if (uye) {
+    bul<HTMLInputElement>('#telefon').value = uye.telefon;
+    bul<HTMLInputElement>('#eposta').value = uye.eposta;
+    if (!uye.ornek) bul('input[value=cocuk]').closest('label')!.querySelector('small')!.textContent = veri.kendi.cocukEkle;
+    if (eski && eski.kim !== 'kendim') yakin.value = eski.kimAd;
+  }
+  const gelenSecim = { kim: eski?.kim ?? adres.get('kim') ?? (uye ? 'kendim' : null), tur: eski?.tur ?? adres.get('tur') };
+  for (const ad of ['kim', 'tur'] as const) {
+    const kutu = [...form.querySelectorAll<HTMLInputElement>(`input[name=${ad}]`)].find((k) => k.value === gelenSecim[ad]);
     if (kutu) kutu.checked = true;
   }
   if (adres.get('sikayet')) sikayet.value = adres.get('sikayet')!.slice(0, 80);
-  const gelen = doktorlar.find((d) => d.id === adres.get('doktor'));
+  const gelen = doktorlar.find((d) => d.id === (eski?.doktor ?? adres.get('doktor')));
   const istenen = gelen?.brans ?? adres.get('brans');
   if (istenen && veri.branslar[istenen]) brans.value = istenen;
-  doktorGoster(gelen ?? bransDoktoru(), adres.get('gun'), gelen ? adres.get('saat') : null);
+  doktorGoster(gelen ?? bransDoktoru(), eski?.gun ?? adres.get('gun'), gelen ? adres.get('saat') : null);
   kisiDegisti();
   git(1, false);
 </script>

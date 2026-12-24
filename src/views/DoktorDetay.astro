@@ -66,7 +66,7 @@ const sema = [
           <div class="kimin">
             <IkonKare ad="kisi" acik boyut={44} />
             <label for="kimin">{t.kimin}</label>
-            <select id="kimin">{t.kisiler.map(([deger, ad]) => <option value={deger}>{ad}</option>)}</select>
+            <select id="kimin">{t.kisiler.map(([deger, ad]) => <option value={deger} data-ben={deger === 'kendim' ? t.kendimAdli : undefined}>{ad}</option>)}</select>
             <Icon ad="asagi" />
           </div>
           <p class="kisa-not">{t.hatirlatKisa}</p>

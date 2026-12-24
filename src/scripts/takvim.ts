@@ -1,14 +1,22 @@
 import type { Dil } from '../i18n';
 import { SON_GUN, acikMi, ayAdi, doluSaatler, gunAdi, type TakvimDoktoru } from '../data/takvim';
+import { alinanSaatler } from './hesap';
 import { ayHtml, saatHtml, seritHtml } from './takvim-html';
 
 export interface Secim { doktor: TakvimDoktoru; gun: string; saat: string }
+
+/** Bu tarayıcıda alınmış randevuların saatleri de dolu görünür. */
+function alinanlarla(d: TakvimDoktoru): TakvimDoktoru {
+  const dolu = { ...d.dolu };
+  for (const r of alinanSaatler(d.id)) dolu[r.gun] = [...(dolu[r.gun] ?? doluSaatler(d, r.gun)), r.saat];
+  return { ...d, dolu };
+}
 
 /** Takvim bileşenini çalıştırır. Seçim her değiştiğinde degisti() çağrılır. */
 export function takvimKur(kok: HTMLElement, degisti: (s: Secim) => void) {
   const dil = kok.dataset.dil as Dil;
   const bul = (s: string) => kok.querySelector<HTMLElement>(s)!;
-  let doktor: TakvimDoktoru = JSON.parse(kok.dataset.doktorVeri!);
+  let doktor: TakvimDoktoru = alinanlarla(JSON.parse(kok.dataset.doktorVeri!));
   let { gun, saat } = doktor.secili;
   let ay = gun.slice(0, 7);
 
@@ -32,7 +40,7 @@ export function takvimKur(kok: HTMLElement, degisti: (s: Secim) => void) {
   };
 
   const ayarla = (d: TakvimDoktoru, yeniGun?: string | null, yeniSaat?: string | null) => {
-    doktor = d;
+    doktor = alinanlarla(d);
     gun = yeniGun && acikMi(yeniGun) ? yeniGun : d.secili.gun;
     saat = yeniSaat ?? '';
     if (!d.saatler.includes(saat) || doluSaatler(d, gun).includes(saat)) saat = '';
