@@ -1,0 +1,181 @@
+---
+import Sayfa from '../layouts/Sayfa.astro';
+import SayfaUst from '../components/SayfaUst.astro';
+import RandevuSaati from '../components/RandevuSaati.astro';
+import Buton from '../components/Buton.astro';
+import KvkkOnay from '../components/KvkkOnay.astro';
+import { metin, yol, type Dil } from '../i18n';
+import { ORNEK_HESAPLAR } from '../data/ornek-hesaplar';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const m = metin(dil);
+const t = m.girisSayfa;
+const veri = { dil, hata: m.hata, t, hesap: yol('hesap', dil), yonetim: yol('yonetim', dil) };
+---
+<Sayfa dil={dil} aktif="giris" baslik={t.baslik} aciklama={t.aciklama}>
+  <div class="sarmal" data-giris data-veri={JSON.stringify(veri)}>
+    {/* Kayıt formu doldukça kalp saatin çevresinde ilerler, ortada kişinin baş harfleri görünür */}
+    <SayfaUst baslik={t.giris} renk="gun-mor" saat="1"><RandevuSaati foto={null} harf="+" saat="8.00" /></SayfaUst>
+    <div class="izgara">
+      <div class="kart">
+        <div class="secim" role="group" aria-label={t.secim}>
+          <button type="button" aria-pressed="true" data-kip="giris">{t.giris}</button>
+          <button type="button" aria-pressed="false" data-kip="kayit">{t.kayit}</button>
+        </div>
+        <p class="bekleyen" data-bekleyen hidden></p>
+        <noscript><p class="hata">{t.js}</p></noscript>
+
+        <form novalidate method="dialog" data-form="giris">
+          <div class="alan"><label for="g-eposta">{t.eposta}</label><input class="kutu" id="g-eposta" type="email" autocomplete="username" placeholder={t.epostaOrnek} data-kural="eposta" aria-describedby="g-eposta-hata" required /><p class="hata" id="g-eposta-hata" aria-live="polite"></p></div>
+          <div class="alan"><label for="g-sifre">{t.sifre}</label><input class="kutu" id="g-sifre" type="password" autocomplete="current-password" data-kural="sifre-gir" aria-describedby="g-sifre-hata" required /><p class="hata" id="g-sifre-hata" aria-live="polite"></p></div>
+          <label class="onay"><input type="checkbox" data-goster-sifre="g-sifre" />{t.goster}</label>
+          <p class="hata" role="alert" data-form-hata></p>
+          <Buton type="submit">{t.girisYap}</Buton>
+        </form>
+
+        <form novalidate method="dialog" data-form="kayit" hidden>
+          <div class="alan"><label for="k-ad">{t.ad}</label><input class="kutu" id="k-ad" autocomplete="name" maxlength="60" placeholder={t.adOrnek} data-kural="ad" aria-describedby="k-ad-hata" required /><p class="hata" id="k-ad-hata" aria-live="polite"></p></div>
+          <div class="alan"><label for="k-eposta">{t.eposta}</label><input class="kutu" id="k-eposta" type="email" autocomplete="username" placeholder={t.epostaOrnek} data-kural="eposta" aria-describedby="k-eposta-hata" required /><p class="hata" id="k-eposta-hata" aria-live="polite"></p></div>
+          <div class="alan"><label for="k-telefon">{t.telefon}</label><input class="kutu" id="k-telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="05XX XXX XX XX" data-kural="telefon" aria-describedby="k-telefon-hata" required /><p class="hata" id="k-telefon-hata" aria-live="polite"></p></div>
+          <div class="alan"><label for="k-sifre">{t.sifre}</label><input class="kutu" id="k-sifre" type="password" autocomplete="new-password" data-kural="sifre" aria-describedby="k-sifre-not k-sifre-hata" required /><p class="not" id="k-sifre-not">{t.sifreNot}</p><p class="hata" id="k-sifre-hata" aria-live="polite"></p></div>
+          <label class="onay"><input type="checkbox" data-goster-sifre="k-sifre" />{t.goster}</label>
+          <KvkkOnay dil={dil} id="k-kvkk" />
+          <p class="hata" role="alert" data-form-hata></p>
+          <Buton type="submit">{t.kayitOl}</Buton>
+        </form>
+      </div>
+
+      <aside>
+        <section class="ornek koyu" aria-labelledby="ornek">
+          <h2 id="ornek">{t.ornek}</h2>
+          <p>{t.ornekMetin}</p>
+          <ul>{ORNEK_HESAPLAR.map((o) => (
+            <li>
+              <h3 id={`ornek-${o.rol}`}>{o.rol === 'hasta' ? t.ornekHasta : t.ornekYonetici}</h3>
+              <p>{o.eposta}<br />{t.ornekSifre}: {o.sifre}</p>
+              <Buton tur="vurgu" id={`gir-${o.rol}`} aria-labelledby={`gir-${o.rol} ornek-${o.rol}`} data-eposta={o.eposta} data-sifre={o.sifre}>{t.ornekGir}</Buton>
+            </li>
+          ))}</ul>
+        </section>
+        <section class="nerede" aria-labelledby="nerede"><h2 id="nerede">{t.nerede}</h2><p>{t.neredeMetin}</p></section>
+      </aside>
+    </div>
+  </div>
+</Sayfa>
+<style>
+  .izgara { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .kart { padding: 20px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-panel); background: var(--beyaz); }
+  .secim { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 24px; padding: 5px; border-radius: 18px; background: var(--acik-mor); }
+  .secim button { min-height: 48px; padding: 0 12px; border: 0; border-radius: var(--kose); background: none; font-weight: 600; color: var(--erik); transition: background var(--gecis); }
+  .secim button:hover { background: var(--cizgi); }
+  .secim button[aria-pressed='true'] { background: var(--erik); color: var(--beyaz); }
+  .bekleyen { margin-bottom: 20px; padding: 14px 18px; border-radius: 18px; background: var(--yesil-zemin); font-weight: 600; }
+  form { display: grid; gap: 16px; }
+  .not { font-size: 14px; line-height: 20px; color: var(--gri); }
+  .ornek { padding: 26px 24px; border-radius: var(--kose-panel); background: var(--erik); color: var(--beyaz); }
+  .ornek h2, .nerede h2 { font-size: 24px; line-height: 30px; }
+  .ornek h2, .ornek h3 { color: var(--beyaz); }
+  .ornek h2 + p { margin-top: 6px; }
+  .ornek ul { display: grid; gap: 12px; margin-top: 18px; }
+  .ornek li { display: grid; gap: 4px; padding: 18px; border-radius: 22px; background: var(--erik-acik); }
+  .ornek h3 { font-size: 19px; line-height: 27px; }
+  .ornek li p { font-size: 15.5px; line-height: 23px; overflow-wrap: anywhere; }
+  .ornek li :global(.buton) { margin-top: 10px; padding-inline: 16px; }
+  .nerede { margin-top: 20px; padding: 24px 24px 26px; border-radius: 28px; background: var(--acik-seftali); font-size: 16px; line-height: 25px; }
+  .nerede h2 { margin-bottom: 8px; color: var(--metin); }
+  @media (prefers-reduced-motion: no-preference) {
+    form { animation: form-gel 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes form-gel { from { transform: translateY(18px); opacity: 0.2; } }
+  }
+  @media (min-width: 768px) {
+    .kart { padding: 32px 36px 36px; }
+    .ornek ul { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 1200px) {
+    .izgara { grid-template-columns: 635px 415px; justify-content: space-between; align-items: start; }
+    .ornek ul { grid-template-columns: 1fr; }
+  }
+</style>
+<script>
+  import { gunAdi, saatYaz } from '../data/takvim';
+  import { canliDogrula, dogrula } from '../scripts/dogrula';
+  import { aktifHesap, bekleyen, girisYap, kayitOl } from '../scripts/hesap';
+  import { saatiAyarla } from '../scripts/randevu-saati';
+
+  const kok = document.querySelector<HTMLElement>('[data-giris]')!;
+  const veri = JSON.parse(kok.dataset.veri!);
+  const bul = <T extends HTMLElement = HTMLInputElement>(s: string) => kok.querySelector<T>(s)!;
+  const formlar = [...kok.querySelectorAll<HTMLFormElement>('[data-form]')];
+  const saat = bul<HTMLElement>('[data-rs]');
+  const iceri = () => location.replace(aktifHesap()!.rol === 'yonetici' ? veri.yonetim : veri.hesap);
+  if (aktifHesap()) iceri();
+
+  /** Adres ?kayit ile açılırsa kayıt formu gelir; seçim adrese yazılır ki dil değişince korunsun. */
+  function kipSec(kip: string) {
+    formlar.forEach((f) => (f.hidden = f.dataset.form !== kip));
+    kok.querySelectorAll<HTMLElement>('[data-kip]').forEach((d) => d.setAttribute('aria-pressed', String(d.dataset.kip === kip)));
+    bul('[data-baslik]').textContent = veri.t[kip];
+    history.replaceState(null, '', kip === 'kayit' ? '?kayit' : location.pathname);
+    saatle();
+  }
+  kok.querySelectorAll<HTMLElement>('[data-kip]').forEach((d) => d.addEventListener('click', () => kipSec(d.dataset.kip!)));
+
+  /** Dolan her alan kalbi iki saat ilerletir: 08.00'de başlar, form bitince akşam olur. */
+  function saatle() {
+    const form = formlar.find((f) => !f.hidden)!;
+    const alanlar = [...form.querySelectorAll<HTMLInputElement>('[data-kural]')];
+    const dolu = alanlar.filter((a) => (a.type === 'checkbox' ? a.checked : a.value.trim() && !a.hasAttribute('aria-invalid'))).length;
+    const ad = bul('#k-ad').value.trim().split(/\s+/).filter(Boolean);
+    const harf = form.dataset.form === 'kayit' ? [ad[0], ad.length > 1 ? ad.at(-1) : ''].map((a) => (a?.[0] ?? '').toLocaleUpperCase(veri.dil)).join('') : '';
+    saatiAyarla(saat, { ad: '', foto: null, harf: harf || '+' }, `${8 + dolu * 2}.00`);
+  }
+
+  formlar.forEach((form) => {
+    const hata = form.querySelector<HTMLElement>('[data-form-hata]')!;
+    const dugme = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+    const yazi = dugme.textContent!;
+    canliDogrula(form, veri.hata);
+    form.addEventListener('input', () => { hata.textContent = ''; saatle(); });
+    form.addEventListener('focusout', saatle);
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (dugme.disabled || !dogrula(form, veri.hata)) return;
+      const kayit = form.dataset.form === 'kayit';
+      dugme.disabled = true;
+      dugme.textContent = veri.t.bekle;
+      try {
+        const oldu = kayit
+          ? await kayitOl({ ad: bul('#k-ad').value, eposta: bul('#k-eposta').value, telefon: bul('#k-telefon').value, sifre: bul('#k-sifre').value })
+          : await girisYap(bul('#g-eposta').value, bul('#g-sifre').value);
+        if (oldu) return iceri();
+        hata.textContent = kayit ? veri.t.kullaniliyor : veri.t.yanlis;
+      } catch { hata.textContent = veri.t.depoYok; }
+      dugme.disabled = false;
+      dugme.textContent = yazi;
+      bul(kayit ? '#k-eposta' : '#g-sifre').focus();
+    });
+  });
+
+  kok.querySelectorAll<HTMLInputElement>('[data-goster-sifre]').forEach((k) => k.addEventListener('change', () => {
+    (document.getElementById(k.dataset.gosterSifre!) as HTMLInputElement).type = k.checked ? 'text' : 'password';
+  }));
+
+  // Örnek hesap: bilgileri giriş formuna yazar ve formu gönderir, yani gerçek girişle aynı yoldan geçer
+  kok.querySelectorAll<HTMLElement>('[data-eposta]').forEach((d) => d.addEventListener('click', () => {
+    kipSec('giris');
+    bul('#g-eposta').value = d.dataset.eposta!;
+    bul('#g-sifre').value = d.dataset.sifre!;
+    saatle();
+    formlar[0].requestSubmit();
+  }));
+
+  const b = bekleyen();
+  if (b) {
+    const kutu = bul<HTMLElement>('[data-bekleyen]');
+    kutu.hidden = false;
+    kutu.textContent = veri.t.bekleyen.replace('{doktor}', b.randevu.doktorAd).replace('{gun}', gunAdi(b.randevu.gun, veri.dil)).replace('{saat}', saatYaz(b.randevu.saat, veri.dil));
+    bul('#k-telefon').value = b.telefon;
+    bul('#k-eposta').value = bul('#g-eposta').value = b.eposta;
+  }
+  kipSec(new URLSearchParams(location.search).has('kayit') ? 'kayit' : 'giris');
+</script>

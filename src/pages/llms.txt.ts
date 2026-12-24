@@ -10,7 +10,7 @@ export const GET: APIRoute = () => {
   const sayfalar: [Sayfa, string, string][] = [
     ['ana', 'Ana sayfa', m.ana.aciklama], ['randevu', m.randevu.h1, m.randevu.aciklama], ['doktorlar', m.doktorlar.h1, m.doktorlar.aciklama],
     ['branslar', m.branslar.h1, m.branslar.aciklama], ['gorusme', m.gorusme.h1, m.gorusme.aciklama], ['sonuclar', m.sonuclar.h1, m.sonuclar.aciklama],
-    ['kurumsal', m.kurumsal.h1, m.kurumsal.aciklama], ['iletisim', m.iletisim.h1, m.iletisim.aciklama],
+    ['giris', m.girisSayfa.giris, m.girisSayfa.aciklama], ['kurumsal', m.kurumsal.h1, m.kurumsal.aciklama], ['iletisim', m.iletisim.h1, m.iletisim.aciklama],
   ];
   return new Response(`# ${m.site}
 

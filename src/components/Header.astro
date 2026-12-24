@@ -46,7 +46,9 @@ const simdi = (s: Sayfa) => (aktif === s ? 'page' : undefined);
     </nav>
 
     <a class="dil" href={digerYol} hreflang={diger} lang={diger} aria-label={`${m.digerDilKisa}, ${m.digerDil}`} data-dil>{m.digerDilKisa}</a>
-    <a class:list={['bag', 'giris', { aktif: aktif === 'hesap' }]} href={yol('hesap', dil)} aria-current={simdi('hesap')}>{m.menu.giris}</a>
+    <a class:list={['bag', 'giris', { aktif: aktif === 'giris' }]} href={yol('giris', dil)} aria-current={simdi('giris')} data-goster="misafir">{m.menu.giris}</a>
+    <a class:list={['bag', 'giris', { aktif: aktif === 'hesap' }]} href={yol('hesap', dil)} aria-current={simdi('hesap')} data-goster="kendi ornek"><span class="gizli-metin">{m.hesap.h1}: </span><span class="uye-ad" data-uye-ad></span></a>
+    <a class:list={['bag', 'giris', { aktif: aktif === 'yonetim' }]} href={yol('yonetim', dil)} aria-current={simdi('yonetim')} data-goster="yonetici">{m.menu.yonetim}</a>
     <Buton class="ust-randevu" href={yol('randevu', dil)} aria-current={simdi('randevu')}>{m.menu.randevu}</Buton>
     <button type="button" class="kare-buton menu-ac" aria-haspopup="dialog" aria-label={m.menu.ac} data-menu-ac><Icon ad="menu" /></button>
   </div>
@@ -69,10 +71,16 @@ const simdi = (s: Sayfa) => (aktif === s ? 'page' : undefined);
     <span><span class="ara-not">{m.altbilgi.arayin}</span><strong>0850 000 00 00</strong></span>
     <span class="ara-ikon"><Icon ad="telefon" /></span>
   </a>
-  <div class="hesap">
-    <span class="harf" aria-hidden="true">E</span>
-    <a class="hesap-ad" href={yol('hesap', dil)}><strong>Elif</strong><span>{m.menu.profil}</span></a>
-    <a class="cikis" href={yol('ana', dil)}>{m.menu.cikis}</a>
+  <div class="hesap" data-goster="misafir">
+    <span class="harf"><Icon ad="kisi" /></span>
+    <a class="hesap-ad" href={yol('giris', dil)}><strong>{m.menu.giris}</strong><span>{m.menu.girisNot}</span></a>
+    <a class="cikis" href={`${yol('giris', dil)}?kayit`}>{m.menu.kayit}</a>
+  </div>
+  <div class="hesap" data-goster="kendi ornek yonetici">
+    <span class="harf" aria-hidden="true" data-uye-harf></span>
+    <a class="hesap-ad" href={yol('hesap', dil)} data-goster="kendi ornek"><strong data-uye-ad></strong><span>{m.menu.profil}</span></a>
+    <a class="hesap-ad" href={yol('yonetim', dil)} data-goster="yonetici"><strong>{m.menu.yonetim}</strong><span>{m.menu.yonetimNot}</span></a>
+    <a class="cikis" href={yol('ana', dil)} data-cikis>{m.menu.cikis}</a>
   </div>
   <ul class="yasal">
     <li><a href={`${yol('kurumsal', dil)}#kvkk`}>{m.altbilgi.kvkk}</a></li>
@@ -94,6 +102,7 @@ const simdi = (s: Sayfa) => (aktif === s ? 'page' : undefined);
   .mobil-baslik { display: none; }
   .bag { position: relative; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0; border: 0; background: none; font: 600 16.5px / 24px var(--font-metin); color: var(--metin); white-space: nowrap; }
   .bag:hover { color: var(--erik); }
+  .uye-ad { max-width: 84px; overflow: hidden; text-overflow: ellipsis; }
   .bag::after { content: ''; position: absolute; inset: auto 0 3px; height: 3px; border-radius: 2px; background: var(--seftali); transform: scaleX(0); transition: transform var(--gecis); }
   .bag:hover::after, .bag.aktif::after { transform: none; }
   .bag.aktif { color: var(--erik); }

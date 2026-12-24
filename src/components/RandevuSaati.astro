@@ -9,10 +9,11 @@ import kalp from '../assets/3d/saat-kalbi.png';
 import { saatAcisi } from '../scripts/randevu-saati';
 interface Props { foto: string | null; harf: string; /** Verilirse fotoğraf ekran okuyucuya bu adla okunur */ ad?: string; /** Boşsa kalp görünmez */ saat?: string }
 const { foto, harf, ad, saat } = Astro.props;
+const BOS = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"; // fotoğraf yokken harf görünür
 ---
 <div class="rs" data-rs data-adli={ad !== undefined ? '' : undefined} data-bos={saat ? undefined : ''} style={saat && `--aci:${saatAcisi(saat)}deg`}>
   <Image src={halka} alt="" widths={[200, 400, 720]} sizes="(min-width: 768px) 360px, 280px" />
-  <img class="yuz" src={foto ?? undefined} alt={ad ?? ''} width="240" height="240" data-foto hidden={!foto} />
+  <img class="yuz" src={foto ?? BOS} alt={ad ?? ''} width="240" height="240" data-foto hidden={!foto} />
   <span class="yuz harf" aria-hidden="true" data-harf hidden={!!foto}>{harf}</span>
   <Image class="kalp" src={kalp} alt="" width={117} densities={[1, 2]} />
 </div>

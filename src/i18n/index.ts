@@ -20,6 +20,8 @@ export const yollar = {
   iletisim: adres('/iletisim/', '/en/contact/'),
   randevu: adres('/randevu-al/', '/en/book/'),
   hesap: adres('/hesabim/', '/en/account/'),
+  giris: adres('/giris/', '/en/sign-in/'),
+  yonetim: adres('/yonetim/', '/en/admin/'),
 };
 export type Sayfa = keyof typeof yollar;
 export const yol = (sayfa: Sayfa, dil: Dil) => yollar[sayfa][dil];

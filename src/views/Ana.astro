@@ -14,7 +14,7 @@ import SaatSahnesi from '../components/SaatSahnesi.astro';
 import { metin, yol, doktorYolu, type Dil } from '../i18n';
 import { doktorlar } from '../data/doktorlar';
 import { bransAdi } from '../data/branslar';
-import { gunAdi, saatYaz } from '../data/takvim';
+import { saatYaz } from '../data/takvim';
 import type { ImageMetadata } from 'astro';
 
 interface Props { dil: Dil }
@@ -71,11 +71,17 @@ const durak = (no: number) => ({ no, saat: a.anlar[no][0], gorsel: gorsel(no ===
 
       <!-- Telefonda: yaklaşan randevu (mobil.psd, ekran 1) -->
       <div class="yaklasan ic koyu">
-        <h2>{a.merhaba}</h2>
-        <p class="yaklasan-not">{a.yaklasan}</p>
-        <p class="yaklasan-gun">{gunAdi('2026-12-24', dil)}, {saatYaz('14.30', dil)}</p>
-        <p class="yaklasan-not">{a.yaklasanDoktor}</p>
-        <div><Buton tur="vurgu" href={yol('gorusme', dil)}>{a.katil}</Buton><IkonKare ad="gorusme" boyut={48} /></div>
+        <h2>{a.merhaba} <span data-uye-ad></span></h2>
+        <div data-goster="misafir yonetici">
+          <p class="yaklasan-not">{a.yaklasanGiris}</p>
+          <div class="yaklasan-islem"><Buton tur="vurgu" href={yol('giris', dil)}>{m.menu.giris}</Buton><IkonKare ad="kisi" boyut={48} /></div>
+        </div>
+        <div data-goster="kendi ornek" data-yaklasan={JSON.stringify({ dil, turler: { klinikte: m.ortak.klinikte, goruntulu: m.ortak.goruntulu }, yok: a.yaklasanYok })}>
+          <p class="yaklasan-not" data-ust>{a.yaklasan}</p>
+          <p class="yaklasan-gun" data-gun></p>
+          <p class="yaklasan-not" data-kiminle></p>
+          <div class="yaklasan-islem"><Buton tur="vurgu" href={yol('gorusme', dil)} data-katil>{a.katil}</Buton><Buton tur="vurgu" href={yol('hesap', dil)} data-gor hidden>{a.randevumuGor}</Buton><Buton tur="vurgu" href={yol('randevu', dil)} data-al hidden>{m.menu.randevu}</Buton><IkonKare ad="gorusme" boyut={48} /></div>
+        </div>
       </div>
 
       <nav class="kisayollar ic koyu" aria-label={a.kisayollar}>
@@ -208,7 +214,7 @@ const durak = (no: number) => ({ no, saat: a.anlar[no][0], gorsel: gorsel(no ===
   .yaklasan h2 { margin-bottom: 10px; font-size: 26px; line-height: 32px; letter-spacing: -0.01em; }
   .yaklasan-not { font-size: 15.5px; line-height: 23px; }
   .yaklasan-gun { font: 700 20px / 29px var(--font-baslik); }
-  .yaklasan > div { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; padding-right: 8px; }
+  .yaklasan-islem { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; padding-right: 8px; }
   .yaklasan :global(.buton) { min-height: 48px; padding: 9px 26px; }
 
   .kisayollar { margin-top: 14px; }
@@ -309,7 +315,26 @@ const durak = (no: number) => ({ no, saat: a.anlar[no][0], gorsel: gorsel(no ===
   }
 </style>
 <script>
+  import { gunAdi, saatYaz } from '../data/takvim';
   import { gecisle } from '../scripts/gecis';
+  import { aktifHasta, tariheGore } from '../scripts/hesap';
+
+  // Telefondaki "Merhaba" kartı: üyenin sıradaki randevusu
+  const uye = aktifHasta();
+  if (uye) {
+    const kart = document.querySelector<HTMLElement>('[data-yaklasan]')!;
+    const v = JSON.parse(kart.dataset.yaklasan!);
+    const bul = (s: string) => kart.querySelector<HTMLElement>(`[data-${s}]`)!;
+    const r = uye.randevular.filter((x) => x.durum !== 'iptal').sort(tariheGore)[0];
+    if (r) {
+      bul('gun').textContent = `${gunAdi(r.gun, v.dil)}, ${saatYaz(r.saat, v.dil)}`;
+      bul('kiminle').textContent = `${r.doktorAd}, ${v.turler[r.tur].toLocaleLowerCase(v.dil)}`;
+    } else bul('ust').textContent = v.yok;
+    bul('katil').hidden = r?.tur !== 'goruntulu';
+    bul('gor').hidden = r?.tur !== 'klinikte';
+    bul('al').hidden = !!r;
+  }
+
   // Slider: noktalar, sağ/sol ok tuşları ve kaydırma. Kendiliğinden dönmez, okuyanı bölmez.
   const slider = document.querySelector<HTMLElement>('[data-slider]')!;
   const slaytlar = [...slider.querySelectorAll<HTMLElement>('[data-slayt]')];

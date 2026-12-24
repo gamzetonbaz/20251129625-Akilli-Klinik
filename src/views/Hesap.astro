@@ -2,49 +2,190 @@
 import Sayfa from '../layouts/Sayfa.astro';
 import SayfaUst from '../components/SayfaUst.astro';
 import RandevuSaati from '../components/RandevuSaati.astro';
-import { doktorBul } from '../data/doktorlar';
-import { getImage } from 'astro:assets';
+import OnayKutusu from '../components/OnayKutusu.astro';
 import Buton from '../components/Buton.astro';
-import { metin, yol, doktorYolu, type Dil } from '../i18n';
-import { gunAdi, saatYaz } from '../data/takvim';
+import { doktorVerisi } from '../data/doktor-veri';
+import { metin, yol, type Dil } from '../i18n';
 interface Props { dil: Dil }
 const { dil } = Astro.props;
 const m = metin(dil);
 const t = m.hesap;
-const foto = (await getImage({ src: doktorBul('kerem-aydin')!.foto!, width: 240, height: 240, format: 'webp' })).src;
+const veri = {
+  dil, t, turler: { klinikte: m.ortak.klinikte, goruntulu: m.ortak.goruntulu }, randevu: yol('randevu', dil), giris: yol('giris', dil), yonetim: yol('yonetim', dil),
+  doktorlar: (await doktorVerisi(dil)).map(({ id, foto, harf }) => ({ id, foto, harf })),
+};
 ---
 <Sayfa dil={dil} aktif="hesap" baslik={t.baslik} aciklama={t.aciklama}>
-  <div class="sarmal">
-    <SayfaUst baslik={t.h1} giris={t.giris} saat="5" renk="gun-mor" />
-    <div class="izgara">
-      <section class="yaklasan koyu" aria-labelledby="yaklasan">
-        <div class="yaklasan-saat"><RandevuSaati foto={foto} harf="K" saat="14.30" /></div>
-        <h2 id="yaklasan">{m.ana.yaklasan}</h2>
-        <p class="gun">{gunAdi('2026-12-24', dil)}<span class="gizli-metin">, </span><strong>{saatYaz('14.30', dil)}</strong></p>
-        <p>{m.ana.yaklasanDoktor}</p>
-        <div class="yaklasan-islem"><Buton tur="vurgu" href={yol('gorusme', dil)}>{m.ana.katil}</Buton><a href={doktorYolu('kerem-aydin', dil)}>{t.degistir}</a></div>
+  <div class="sarmal" data-hesap data-veri={JSON.stringify(veri)}>
+    <SayfaUst baslik={t.h1} giris={t.giris} saat="1" renk="gun-mor" />
+
+    <section class="misafir koyu" aria-labelledby="misafir" data-goster="misafir">
+      <h2 id="misafir">{t.misafir}</h2>
+      <p>{t.misafirMetin}</p>
+      <div class="islem"><Buton tur="vurgu" href={yol('giris', dil)}>{m.menu.giris}</Buton><Buton tur="ikincil" href={`${yol('giris', dil)}?kayit`}>{m.menu.kayit}</Buton></div>
+    </section>
+
+    <div class="izgara" data-goster="kendi ornek">
+      <h2 class="merhaba" tabindex="-1" data-merhaba></h2>
+      <section class="yaklasan koyu" aria-labelledby="yaklasan" data-yaklasan>
+        <div class="yaklasan-saat"><RandevuSaati foto={null} harf="" /></div>
+        <h3 id="yaklasan">{m.ana.yaklasan}</h3>
+        <p class="gun"><span data-gun></span><span class="gizli-metin">, </span><strong data-saat></strong></p>
+        <p data-kiminle></p>
+        <p><span class="durum" data-durum></span></p>
+        <div class="islem"><Buton tur="vurgu" href={yol('gorusme', dil)} data-katil>{m.ana.katil}</Buton><a class="metin-dugme" data-degistir>{t.degistir}</a><button type="button" class="metin-dugme" data-iptal>{t.iptal}</button></div>
       </section>
-      <section class="kart" aria-labelledby="yakinlar"><h2 id="yakinlar">{t.yakinlar}</h2><ul>{t.yakinListe.map(([ad, not]) => <li><span class="harf" aria-hidden="true">{ad[0]}</span><p><strong>{ad}</strong><small>{not}</small></p></li>)}</ul></section>
-      <section class="kart" aria-labelledby="tercihler"><h2 id="tercihler">{t.tercihler}</h2><label class="onay"><input type="checkbox" role="switch" checked />{t.sms}</label><label class="onay"><input type="checkbox" role="switch" checked />{t.eposta}</label></section>
+      <section class="bos" aria-labelledby="bos" data-bos-kart hidden>
+        <h3 id="bos">{t.bos}</h3><p>{t.bosMetin}</p><Buton href={yol('randevu', dil)}>{m.menu.randevu}</Buton>
+      </section>
+
+      <section class="kart tam" aria-labelledby="diger" data-diger hidden><h3 id="diger">{t.diger}</h3><ul data-diger-liste></ul></section>
+      <section class="kart" aria-labelledby="yakinlar"><h3 id="yakinlar">{t.yakinlar}</h3><ul data-yakin-liste></ul></section>
+      <section class="kart" aria-labelledby="tercihler"><h3 id="tercihler">{t.tercihler}</h3><label class="onay"><input type="checkbox" role="switch" data-tercih="sms" />{t.sms}</label><label class="onay"><input type="checkbox" role="switch" data-tercih="sonucEposta" />{t.eposta}</label></section>
+      <section class="kart tam" aria-labelledby="bilgiler">
+        <h3 id="bilgiler">{t.bilgiler}</h3>
+        <dl><div><dt>{m.girisSayfa.ad}</dt><dd data-bilgi="ad"></dd></div><div><dt>{m.girisSayfa.eposta}</dt><dd data-bilgi="eposta"></dd></div><div><dt>{m.girisSayfa.telefon}</dt><dd data-bilgi="telefon"></dd></div></dl>
+        <p class="gri kucuk">{t.not}</p>
+        <div class="islem"><Buton tur="ikincil" href={yol('ana', dil)} data-cikis>{m.menu.cikis}</Buton><button type="button" class="metin-dugme" data-hesap-sil>{t.sil}</button></div>
+      </section>
     </div>
   </div>
+  <OnayKutusu vazgec={t.vazgec} />
+
+  <template data-kalip="randevu">
+    <li class="satir"><p class="ne"><strong data-ne></strong><small data-kim></small></p><span class="durum" data-durum></span><span class="islem"><a class="metin-dugme" data-degistir>{t.degistir}</a><button type="button" class="metin-dugme" data-iptal>{t.iptal}</button></span></li>
+  </template>
+  <template data-kalip="yakin"><li class="satir"><span class="harf" aria-hidden="true" data-harf></span><p class="ne"><strong data-ne></strong><small data-kim></small></p></li></template>
 </Sayfa>
 <style>
-  .izgara { display: grid; gap: 16px; }
-  .kart, .yaklasan { padding: 24px; border-radius: 28px; }
+  .izgara { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .merhaba { font-size: clamp(30px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.025em; outline: none; overflow-wrap: anywhere; }
+  h3 { font-size: 24px; line-height: 32px; }
+  .islem { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+  .metin-dugme { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .misafir, .yaklasan, .bos, .kart { padding: 24px; border-radius: 28px; }
+  .misafir { display: grid; gap: 14px; padding-block: 32px; background: var(--erik); color: var(--beyaz); }
+  .misafir h2 { max-width: 14em; font-size: clamp(30px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.025em; color: var(--beyaz); }
+  .misafir p { max-width: 34em; }
+  .misafir .islem { gap: 12px; margin-top: 8px; }
   .kart { border: 1.5px solid var(--cizgi); background: var(--beyaz); }
-  .kart h2 { margin-bottom: 12px; font-size: 24px; line-height: 32px; }
+  .kart h3 { margin-bottom: 12px; }
+  .bos { display: grid; justify-items: start; gap: 12px; background: var(--seftali); }
+  .bos h3 { font-size: clamp(28px, 4vw, 44px); line-height: 1.1; }
   .yaklasan { background: var(--erik); color: var(--beyaz); }
-  .yaklasan h2 { font: 400 16px / 24px var(--font-metin); color: var(--beyaz); }
+  .yaklasan h3 { font: 400 16px / 24px var(--font-metin); color: var(--beyaz); }
   .gun { font: 700 24px / 34px var(--font-baslik); }
   .gun strong { display: block; font-size: clamp(64px, 11vw, 128px); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .yaklasan .durum { margin-top: 12px; }
+  .yaklasan .islem { margin-top: 20px; }
   .yaklasan-saat { width: min(260px, 100%); margin: 0 auto 16px; }
-  .yaklasan-islem { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 20px; }
-  .yaklasan-islem > a:last-child { display: flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-  li { display: flex; align-items: center; gap: 14px; padding-block: 8px; }
-  .harf { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--acik-seftali); font: 700 21px / 30px var(--font-baslik); color: var(--erik); }
-  li strong, li small { display: block; line-height: 23px; }
-  li strong { font-weight: 600; }
-  li small { font-size: 15px; color: var(--gri); }
-  @media (min-width: 768px) { .izgara { grid-template-columns: 1fr 1fr; gap: var(--ara); } .yaklasan { display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 34vw, 380px); align-content: center; column-gap: var(--ara); grid-column: 1 / -1; padding: 32px 40px; border-radius: 40px; } .yaklasan > * { grid-column: 1; } .yaklasan .yaklasan-saat { grid-area: 1 / 2 / span 6 / 3; width: 100%; margin: 0; } .kart { padding: 28px 32px; } }
+  .kart :global(.satir) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding-block: 12px; }
+  .kart :global(.satir + .satir) { border-top: 1px solid var(--cizgi); }
+  .ne { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+  .harf { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--acik-seftali); font: 700 21px / 30px var(--font-baslik); color: var(--erik); }
+  .harf + .ne { flex-basis: 120px; }
+  .ne strong, .ne small { display: block; line-height: 23px; }
+  .ne strong { font-weight: 600; }
+  .ne small { font-size: 15px; color: var(--gri); }
+  dl { display: grid; gap: 12px; margin-bottom: 16px; }
+  dt { font-size: 15px; line-height: 22px; color: var(--gri); }
+  dd { font-weight: 600; overflow-wrap: anywhere; }
+  .kart > .islem { margin-top: 18px; }
+  @media (min-width: 768px) {
+    .izgara { grid-template-columns: 1fr 1fr; gap: var(--ara); }
+    .merhaba, .bos, .tam { grid-column: 1 / -1; }
+    .misafir, .bos { padding: 48px clamp(36px, 6vw, 72px); border-radius: 48px; }
+    .yaklasan { display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 34vw, 380px); align-content: center; column-gap: var(--ara); grid-column: 1 / -1; padding: 32px 40px; border-radius: 40px; }
+    .yaklasan > * { grid-column: 1; }
+    .yaklasan .yaklasan-saat { grid-area: 1 / 2 / span 6 / 3; width: 100%; margin: 0; }
+    .kart { padding: 28px 32px; }
+    dl { grid-template-columns: repeat(3, 1fr); }
+  }
 </style>
+<script>
+  import { gunAdi, saatYaz } from '../data/takvim';
+  import { aktifHesap, aktifHasta, cikisYap, durumDegistir, guncelle, hesapSil, tariheGore, type Randevu } from '../scripts/hesap';
+  import { saatiAyarla } from '../scripts/randevu-saati';
+  import { sor } from '../scripts/sor';
+
+  const kok = document.querySelector<HTMLElement>('[data-hesap]')!;
+  const veri = JSON.parse(kok.dataset.veri!);
+  const { t, dil } = veri;
+  const bul = <T extends HTMLElement>(s: string, nerede: ParentNode = kok) => nerede.querySelector<T>(s)!;
+  const kalip = (ad: string) => (document.querySelector<HTMLTemplateElement>(`[data-kalip="${ad}"]`)!.content.cloneNode(true) as DocumentFragment).firstElementChild as HTMLElement;
+  const zaman = (r: Randevu) => `${gunAdi(r.gun, dil)}, ${saatYaz(r.saat, dil)}`;
+  const kiminle = (r: Randevu) => [r.doktorAd, veri.turler[r.tur], r.kim === 'kendim' ? '' : r.kimAd].filter(Boolean).join(', ');
+
+  function durumYaz(nerede: HTMLElement, r: Randevu) {
+    const o = bul('[data-durum]', nerede);
+    o.dataset.durum = r.durum;
+    o.textContent = t.durum[r.durum];
+  }
+  function dugmeler(nerede: HTMLElement, r: Randevu) {
+    const degistir = bul<HTMLAnchorElement>('[data-degistir]', nerede);
+    const iptal = bul<HTMLButtonElement>('[data-iptal]', nerede);
+    degistir.href = `${veri.randevu}?degistir=${r.id}`;
+    degistir.hidden = iptal.hidden = r.durum === 'iptal';
+    iptal.onclick = async () => {
+      if (!(await sor(t.iptalSor, `${zaman(r)}, ${r.doktorAd}`, t.iptalEvet))) return;
+      durumDegistir(aktifHasta()!.id, r.id, 'iptal');
+      ciz();
+      bul('[data-merhaba]').focus();
+    };
+  }
+
+  function ciz() {
+    const h = aktifHasta();
+    if (!h) return;
+    bul('[data-merhaba]').textContent = t.merhaba.replace('{ad}', () => h.ad.split(' ')[0]);
+
+    const sirali = [...h.randevular].sort(tariheGore);
+    const ilk = sirali.find((r) => r.durum !== 'iptal');
+    const kart = bul('[data-yaklasan]');
+    kart.hidden = !ilk;
+    bul('[data-bos-kart]').hidden = !!ilk;
+    if (ilk) {
+      const d = veri.doktorlar.find((x: { id: string }) => x.id === ilk.doktor);
+      saatiAyarla(bul('[data-rs]'), { ad: '', foto: d.foto, harf: d.harf }, ilk.saat);
+      bul('[data-gun]').textContent = gunAdi(ilk.gun, dil);
+      bul('[data-saat]').textContent = saatYaz(ilk.saat, dil);
+      bul('[data-kiminle]').textContent = kiminle(ilk);
+      bul('[data-katil]').hidden = ilk.tur !== 'goruntulu';
+      durumYaz(kart, ilk);
+      dugmeler(kart, ilk);
+    }
+
+    const digerleri = sirali.filter((r) => r !== ilk);
+    bul('[data-diger]').hidden = !digerleri.length;
+    bul('[data-diger-liste]').replaceChildren(...digerleri.map((r) => {
+      const li = kalip('randevu');
+      bul('[data-ne]', li).textContent = zaman(r);
+      bul('[data-kim]', li).textContent = kiminle(r);
+      durumYaz(li, r);
+      dugmeler(li, r);
+      return li;
+    }));
+
+    const yakinlar = new Map([[h.ad, t.sahip], ...sirali.filter((r) => r.kim !== 'kendim').map((r) => [r.kimAd, t[r.kim]] as [string, string])]);
+    bul('[data-yakin-liste]').replaceChildren(...[...yakinlar].map(([ad, not]) => {
+      const li = kalip('yakin');
+      bul('[data-harf]', li).textContent = ad[0].toLocaleUpperCase(dil);
+      bul('[data-ne]', li).textContent = ad;
+      bul('[data-kim]', li).textContent = not;
+      return li;
+    }));
+    kok.querySelectorAll<HTMLElement>('[data-bilgi]').forEach((o) => (o.textContent = h[o.dataset.bilgi as 'ad']));
+    kok.querySelectorAll<HTMLInputElement>('[data-tercih]').forEach((k) => (k.checked = h[k.dataset.tercih as 'sms']));
+  }
+
+  if (aktifHesap()?.rol === 'yonetici') location.replace(veri.yonetim);
+  ciz();
+  addEventListener('storage', ciz); // başka sekmede yönetici onaylarsa burada da değişir
+  kok.querySelectorAll<HTMLInputElement>('[data-tercih]').forEach((k) => k.addEventListener('change', () => guncelle(aktifHasta()!.id, { [k.dataset.tercih!]: k.checked })));
+  bul('[data-hesap-sil]').addEventListener('click', async () => {
+    if (!(await sor(t.silSor, t.silMetin, t.sil))) return;
+    hesapSil(aktifHasta()!.id);
+    cikisYap();
+    location.href = veri.giris;
+  });
+</script>

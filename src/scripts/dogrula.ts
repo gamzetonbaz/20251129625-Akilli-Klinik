@@ -1,4 +1,4 @@
-/** İletişim ve randevu formlarının ortak doğrulaması. Hata, alanın altındaki #<id>-hata öğesine yazılır. */
+/** İletişim, randevu ve üyelik formlarının ortak doğrulaması. Hata, alanın altındaki #<id>-hata öğesine yazılır. */
 type Alan = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 export type Hatalar = Record<string, string>;
 
@@ -8,6 +8,8 @@ function hataBul(alan: Alan, h: Hatalar): string {
     case 'ad': return deger.length < 3 ? h.ad : '';
     case 'yakin': return deger.length < 2 ? h.yakin : '';
     case 'eposta': return !deger ? h.eposta : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(deger) ? '' : h.epostaEksik;
+    case 'sifre': return alan.value.length < 8 ? h.sifre : '';
+    case 'sifre-gir': return alan.value ? '' : h.sifreGir;
     case 'telefon': return /^0?5\d{9}$/.test(deger.replace(/[\s()-]/g, '')) ? '' : h.telefon;
     case 'konu': return deger ? '' : h.konu;
     case 'mesaj': return deger.length < 10 ? h.mesaj : '';

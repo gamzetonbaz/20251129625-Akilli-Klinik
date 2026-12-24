@@ -1,7 +1,8 @@
 ---
 import Sayfa from '../layouts/Sayfa.astro';
 import SayfaUst from '../components/SayfaUst.astro';
-import { metin, type Dil } from '../i18n';
+import Buton from '../components/Buton.astro';
+import { metin, yol, type Dil } from '../i18n';
 interface Props { dil: Dil }
 const { dil } = Astro.props;
 const m = metin(dil);
@@ -10,6 +11,9 @@ const t = m.sonuclar;
 <Sayfa dil={dil} aktif="sonuclar" baslik={t.baslik} aciklama={t.aciklama}>
   <div class="sarmal">
     <SayfaUst baslik={t.h1} giris={t.giris} saat="4" renk="erik" />
+    <section class="bos" aria-labelledby="bos" data-goster="kendi"><h2 id="bos">{t.bos}</h2><p>{t.bosMetin}</p><Buton href={yol('randevu', dil)}>{m.menu.randevu}</Buton></section>
+    <div data-goster="misafir ornek yonetici">
+    <p class="ornek-not">{t.ornekNot}</p>
     <section class="kart" aria-labelledby="tahliller">
       <div class="ust"><div><h2 id="tahliller">{m.ana.tahlil}</h2><p class="gri">{m.ana.tahlilTarih}</p></div><p class="rozet">{m.ana.normal}</p></div>
       <table>
@@ -23,9 +27,13 @@ const t = m.sonuclar;
         <section class="kart"><h2>{baslik}</h2><ul>{(liste as string[][]).map(([tarih, ad, not]) => <li><strong>{ad}</strong><span>{not}</span><small>{tarih}</small></li>)}</ul></section>
       ))}
     </div>
+    </div>
   </div>
 </Sayfa>
 <style>
+  .bos { display: grid; justify-items: start; gap: 12px; padding: 28px 24px; border-radius: 28px; background: var(--seftali); }
+  .bos h2 { font-size: clamp(28px, 4vw, 44px); line-height: 1.1; }
+  .ornek-not { margin-bottom: 16px; color: var(--gri); }
   .kart { padding: 22px 20px; border: 1.5px solid var(--cizgi); border-radius: 28px; background: var(--beyaz); }
   h2 { font-size: 24px; line-height: 32px; }
   .ust { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
@@ -39,5 +47,5 @@ const t = m.sonuclar;
   li + li { border-top: 1px solid var(--cizgi); }
   li strong { font-weight: 600; }
   li span, li small { font-size: 15px; line-height: 22px; color: var(--gri); }
-  @media (min-width: 768px) { .kart { padding: 28px 32px; } .iki { grid-template-columns: 1fr 1fr; gap: var(--ara); margin-top: var(--ara); } }
+  @media (min-width: 768px) { .bos { padding: 48px clamp(36px, 6vw, 72px); border-radius: 48px; } .kart { padding: 28px 32px; } .iki { grid-template-columns: 1fr 1fr; gap: var(--ara); margin-top: var(--ara); } }
 </style>

@@ -4,7 +4,7 @@ import { yollar, doktorYolu } from '../i18n';
 import { doktorlar } from '../data/doktorlar';
 
 export const GET: APIRoute = () => {
-  const ciftler = [...Object.values(yollar), ...doktorlar.map((d) => ({ tr: doktorYolu(d.id, 'tr'), en: doktorYolu(d.id, 'en') }))];
+  const ciftler = [...Object.entries(yollar).filter(([ad]) => ad !== 'yonetim').map(([, y]) => y), ...doktorlar.map((d) => ({ tr: doktorYolu(d.id, 'tr'), en: doktorYolu(d.id, 'en') }))];
   const urller = ciftler.flatMap((c) => (['tr', 'en'] as const).map((dil) => `  <url>
     <loc>${mutlak(c[dil])}</loc>
     <xhtml:link rel="alternate" hreflang="tr" href="${mutlak(c.tr)}"/>

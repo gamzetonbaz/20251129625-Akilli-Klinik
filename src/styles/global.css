@@ -78,6 +78,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
 
+/* Kime görünecek: misafir, kendi (kayıtlı üye), ornek (örnek hasta), yonetici. JavaScript yoksa misafir görünümü kalır. */
+html:not([data-oturum]) [data-goster]:not([data-goster~='misafir']),
+[data-oturum='kendi'] [data-goster]:not([data-goster~='kendi']),
+[data-oturum='ornek'] [data-goster]:not([data-goster~='ornek']),
+[data-oturum='yonetici'] [data-goster]:not([data-goster~='yonetici']) { display: none !important; }
+
 :focus-visible {
   outline: 3px solid var(--erik);
   outline-offset: 3px;
@@ -215,3 +221,9 @@ select.kutu {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Randevu durumu */
+.durum { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: var(--kose-tam); background: var(--acik-seftali); font-weight: 600; font-size: 14px; line-height: 20px; color: var(--metin); white-space: nowrap; }
+.durum::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.durum[data-durum='onayli'] { background: var(--yesil-zemin); color: #17654b; }
+.durum[data-durum='iptal'] { background: var(--pasif-zemin); color: var(--metin); }

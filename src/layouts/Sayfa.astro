@@ -56,7 +56,9 @@ const graf = { '@context': 'https://schema.org', '@graph': [klinik, { '@type': '
     <link rel="preload" href={kok('/fonts/BricolageGrotesque-Bold.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={kok('/fonts/Figtree-Regular.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={kok('/fonts/Figtree-SemiBold.woff2')} as="font" type="font/woff2" crossorigin />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>document.documentElement.classList.add('js');
+      // Oturum türü (kendi, ornek, yonetici) ilk karede bilinsin ki menü yanıp sönmesin
+      try { const o = JSON.parse(localStorage.getItem('gamzeli-oturum')); if (o) document.documentElement.dataset.oturum = o.tur; } catch {}</script>
     <slot name="head" />
     {dizin && <script is:inline type="application/ld+json" set:html={JSON.stringify(graf)} />}
   </head>
@@ -68,6 +70,7 @@ const graf = { '@context': 'https://schema.org', '@graph': [klinik, { '@type': '
     {sekme && <SekmeCubugu dil={dil} aktif={aktif} />}
     <script>
       import '../scripts/egim';
+      import '../scripts/uye';
       // Bölümler ekrana girince bir kez belirir.
       const gozcu = new IntersectionObserver((kayitlar) => {
         for (const k of kayitlar) if (k.isIntersecting) {

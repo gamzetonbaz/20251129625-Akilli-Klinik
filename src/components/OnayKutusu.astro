@@ -1,0 +1,23 @@
+---
+import Buton from './Buton.astro';
+interface Props { vazgec: string }
+---
+<dialog class="kutu-sor" aria-labelledby="sor-baslik" aria-describedby="sor-metin" data-sor>
+  <form method="dialog">
+    <h2 id="sor-baslik" data-sor-baslik></h2>
+    <p id="sor-metin" data-sor-metin></p>
+    <div><Buton type="submit" tur="ikincil" value="">{Astro.props.vazgec}</Buton><Buton type="submit" value="evet" data-sor-evet /></div>
+  </form>
+</dialog>
+<style>
+  .kutu-sor { width: min(440px, 100% - 32px); padding: 28px; border: 0; border-radius: 32px; background: var(--beyaz); color: var(--metin); }
+  .kutu-sor::backdrop { background: rgb(42 27 61 / 0.55); }
+  h2 { font-size: 26px; line-height: 31px; }
+  p { margin-top: 10px; }
+  div { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+  div :global(.buton) { padding-inline: 12px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .kutu-sor[open] { animation: sor-gel 320ms cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes sor-gel { from { transform: translateY(28px) scale(0.96); opacity: 0; } }
+  }
+</style>
