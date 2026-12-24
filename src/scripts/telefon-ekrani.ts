@@ -27,6 +27,7 @@ export function telefonEkrani(m: EkranMetni, doktorFoto: CanvasImageSource & { w
   const foto = (x: number, y: number, w: number, h: number, r: number, yatay = 0.5) => {
     const o = Math.max(w / doktorFoto.width, h / doktorFoto.height);
     k.save(); k.beginPath(); k.roundRect(x, y, w, h, r); k.clip();
+    k.fillStyle = '#ffb38a'; k.fillRect(x, y, w, h); // portrenin arka planı saydam
     k.drawImage(doktorFoto, x + (w - doktorFoto.width * o) * yatay, y + (h - doktorFoto.height * o) / 2, doktorFoto.width * o, doktorFoto.height * o);
     k.restore();
   };
@@ -48,7 +49,7 @@ export function telefonEkrani(m: EkranMetni, doktorFoto: CanvasImageSource & { w
     yaz(m.onayla, EN / 2, 1073, metin(33, true), '#ffffff', 'center');
   };
   const gorusme = () => {
-    foto(0, 0, EN, BOY, 0, 0.22);
+    foto(0, 0, EN, BOY, 0, 0.42);
     const g = k.createLinearGradient(0, 640, 0, BOY);
     g.addColorStop(0, 'rgb(42 27 61 / 0)'); g.addColorStop(0.7, 'rgb(42 27 61 / 0.92)');
     k.fillStyle = g; k.fillRect(0, 640, EN, BOY - 640);

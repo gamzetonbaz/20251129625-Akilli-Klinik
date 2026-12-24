@@ -5,16 +5,15 @@
  * ya da kaydırmada. Hareket azaltma tercihi açıksa hiç inmez, hazır görseller kalır.
  */
 import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import type { Dil } from '../i18n';
 import { metin } from '../i18n';
-import hero1 from '../assets/img/hero-telefon.png';
-import hero2 from '../assets/img/hero-muayene.png';
-import yakin from '../assets/img/yakin.png';
-import doktor from '../assets/img/kerem-buyuk.png';
+import yakin from '../assets/img/yakin.jpg';
+import { doktorlar } from '../data/doktorlar';
 interface Props { dil: Dil }
 const { dil } = Astro.props;
-const [h1, h2, y, d] = await Promise.all([hero1, hero2, yakin, doktor].map(async (src) => (await getImage({ src, format: 'webp', quality: 82 })).src));
-const ayar = { ekran: metin(dil).ana.ekran, fotolar: { hero: [h1, h2], yakin: y, doktor: d } };
+const [y, d] = await Promise.all([[yakin, 1100], [doktorlar[0].portre, 720]].map(async ([src, width]) => (await getImage({ src: src as ImageMetadata, width: width as number, format: 'webp', quality: 82 })).src));
+const ayar = { ekran: metin(dil).ana.ekran, fotolar: { yakin: y, doktor: d } };
 ---
 <canvas class="saat-tuval" aria-hidden="true" data-saat-sahnesi data-ayar={JSON.stringify(ayar)}></canvas>
 <p class="simdi" aria-hidden="true" data-simdi data-ayrac={dil === 'tr' ? '.' : ':'}>{metin(dil).ana.anlar[0][1]}</p>
@@ -35,8 +34,6 @@ const ayar = { ekran: metin(dil).ana.ekran, fotolar: { hero: [h1, h2], yakin: y,
   const sakin = matchMedia('(prefers-reduced-motion: reduce)');
   const genis = matchMedia('(min-width: 1200px)');
   let basladi = false;
-  let slayt = 0;
-  slider.addEventListener('slayt', (e) => (slayt = (e as CustomEvent<number>).detail));
 
   async function baslat() {
     if (basladi || sakin.matches) return;
@@ -46,7 +43,6 @@ const ayar = { ekran: metin(dil).ana.ekran, fotolar: { hero: [h1, h2], yakin: y,
       const { saatSahnesi } = await import('../scripts/saat-sahnesi');
       sahne = await saatSahnesi(tuval, { ...JSON.parse(tuval.dataset.ayar!), duraklar: kutular.map((kutu) => ({ kutu, saat: Number(kutu.dataset.saat) })) });
     } catch { return; } // WebGL yoksa hazır görseller kalır
-    if (slayt) sahne.slaytaGec(slayt);
 
     // Kendiliğinden hareket en çok 5 saniye sürer. Kaydırma, imleç, dokunma ya da slayt değişimi yeniden başlatır.
     let sure = 0, onceki = 0, bitis = 0, calisiyor = false;
@@ -77,7 +73,7 @@ const ayar = { ekran: metin(dil).ana.ekran, fotolar: { hero: [h1, h2], yakin: y,
       uyandir();
     });
     document.addEventListener('visibilitychange', uyandir);
-    slider.addEventListener('slayt', (e) => { sahne.slaytaGec((e as CustomEvent<number>).detail); uyandir(); });
+    slider.addEventListener('slayt', () => { sahne.slaytDegisti(); uyandir(); });
     document.addEventListener('brans-onerildi', (e) => { sahne.bransGoster((e as CustomEvent<string>).detail); uyandir(); });
 
     // Hazır görsel, yalnızca durağı ekrandayken gizlenir. Sahne o sırada aynı yeri çizer.

@@ -1,8 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
+import Portre from './Portre.astro';
 import { metin, doktorYolu, type Dil } from '../i18n';
-import { basHarf, type Doktor } from '../data/doktorlar';
+import type { Doktor } from '../data/doktorlar';
 import { bransAdi } from '../data/branslar';
 import { YARIN, gunAdi, saatYaz } from '../data/takvim';
 interface Props { doktor: Doktor; dil: Dil; baslik?: 'h2' | 'h3'; hidden?: boolean; class?: string }
@@ -14,13 +14,11 @@ const gun = gunAdi(d.ilk.gun, dil);
 const gunYazi = d.ilk.gun === YARIN ? `${m.yarin}, ${gun}` : dil === 'tr' ? gun.replace(/^(\d+ \S+) (\S+)$/, '$2, $1') : gun;
 ---
 <article data-egim="5" data-isik style={`view-transition-name: kart-${d.id}`} class:list={['kart', sinif]} data-doktor data-brans={d.brans} data-ad={d.ad} hidden={hidden}>
+  <Portre doktor={d} dil={dil} sizes="(min-width: 768px) 420px, 76vw" />
   <div class="ust">
-    {d.foto ? <Image src={d.foto} alt={`${d.ad}, ${m.portre}`} width={72} height={72} densities={[1, 2, 3]} class="foto" /> : <span class="foto harf" aria-hidden="true">{basHarf(d.ad)}</span>}
-    <div>
-      <Baslik class="ad"><a href={href}>{d.ad}</a></Baslik>
-      <p class="brans">{bransAdi(d.brans, dil)}</p>
-      <p class="tur"><Icon ad="gorusme" boyut={18} />{m.klinikVeyaGoruntulu}</p>
-    </div>
+    <Baslik class="ad"><a href={href}>{d.ad}</a></Baslik>
+    <p class="brans">{bransAdi(d.brans, dil)}</p>
+    <p class="tur"><Icon ad="gorusme" boyut={18} />{m.klinikVeyaGoruntulu}</p>
   </div>
   <p class="gun">{gunYazi}</p>
   <ul>{d.ilk.saatler.map((s) => (
@@ -28,17 +26,27 @@ const gunYazi = d.ilk.gun === YARIN ? `${m.yarin}, ${gun}` : dil === 'tr' ? gun.
   ))}</ul>
 </article>
 <style>
-  .kart { position: relative; padding: 18.5px 18.5px 21px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-kart); background-color: var(--beyaz); }
+  .kart { position: relative; container-type: inline-size; padding: 10px 10px 14px; border: 1.5px solid var(--cizgi); border-radius: 30px; background-color: var(--beyaz); }
   .kart:hover { border-color: var(--erik); }
-  .ust { display: flex; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--cizgi); }
-  .foto { flex: none; width: 72px; height: 72px; border-radius: 16px; object-fit: cover; }
-  .harf { display: grid; place-items: center; background: var(--acik-seftali); color: var(--erik); font: 700 24px / 1 var(--font-baslik); }
-  .ad { margin-top: 5px; font-size: 19px; line-height: 27px; color: var(--metin); }
-  /* Görünüm 27 px satır, dokunma alanı 45 px */
-  .ad a { display: block; margin-block: -9px; padding-block: 9px; }
-  .ad a:hover { color: var(--erik); text-decoration: underline; text-underline-offset: 3px; }
-  .brans { font-size: 15px; line-height: 21px; color: var(--gri); }
-  .tur { display: flex; align-items: center; gap: 4px; font-weight: 600; font-size: 14px; line-height: 20px; color: var(--yesil); }
-  .gun { margin-top: 14px; font-weight: 600; font-size: 15px; line-height: 22px; }
-  ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-top: 11px; }
+  .kart:hover :global(.portre img), .kart:focus-within :global(.portre img) { transform: scale(1.05); }
+  .ust, .gun, ul { margin-inline: 8px; }
+  .ust { margin-top: 14px; }
+  .ad { font-size: 25px; line-height: 30px; letter-spacing: -0.02em; color: var(--erik); }
+  /* Bağlantının dokunma alanı portreyi de kaplar */
+  .ad a { display: block; margin-block: -12px; padding-block: 12px; }
+  .ad a::before { content: ''; position: absolute; inset: 0 0 auto; aspect-ratio: 4 / 5; border-radius: 30px; }
+  .ad a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .brans { font-size: 17px; line-height: 25px; color: var(--metin); }
+  .tur { display: flex; align-items: center; gap: 5px; margin-top: 2px; font-weight: 600; font-size: 14px; line-height: 20px; color: var(--yesil); }
+  .gun { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--cizgi); font-weight: 600; font-size: 15px; line-height: 22px; }
+  ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  /* Dar kart (telefonda ikili dizilim): yalnızca ilk boş saat */
+  @container (max-width: 240px) {
+    .ust, .gun, ul { margin-inline: 4px; }
+    .ad { font-size: 18px; line-height: 23px; }
+    .brans { font-size: 14.5px; line-height: 21px; }
+    .tur, li:nth-child(n + 2) { display: none; }
+    .gun { margin-top: 8px; padding-top: 8px; font-size: 14px; line-height: 19px; }
+    ul { grid-template-columns: 1fr; }
+  }
 </style>

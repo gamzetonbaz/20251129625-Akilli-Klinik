@@ -8,7 +8,7 @@ const gorseller = import.meta.glob<{ default: ImageMetadata }>('../assets/saat/*
 ---
 <div class:list={['sayfa-ust', { koyu: renk === 'erik' }]} style={`--gok:var(--${renk})`}>
   <div><h1 data-baslik>{baslik}</h1>{giris && <p>{giris}</p>}</div>
-  {/* Sayfa kendi görselini verebilir (giriş ve yönetim sayfalarındaki canlı saat) */}
+  {/* Sayfa kendi görselini verebilir (doktorlar sayfasındaki ekip, giriş ve yönetim sayfalarındaki canlı saat) */}
   <slot><Image src={gorseller[`../assets/saat/durak-${saat}.png`].default} alt="" widths={[240, 380, 760]} sizes="(min-width: 768px) 380px, 120px" loading="eager" /></slot>
 </div>
 <style>

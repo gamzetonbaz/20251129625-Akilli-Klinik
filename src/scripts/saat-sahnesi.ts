@@ -12,7 +12,7 @@ import { sahneKur } from './sahne';
 import { telefonEkrani, type EkranMetni } from './telefon-ekrani';
 
 export interface Durak { kutu: HTMLElement; saat: number }
-export interface Ayar { duraklar: Durak[]; ekran: EkranMetni; fotolar: { hero: string[]; yakin: string; doktor: string } }
+export interface Ayar { duraklar: Durak[]; ekran: EkranMetni; fotolar: { yakin: string; doktor: string } }
 
 /** Durak kutusunun bir kenarı sahnede kaç birimdir */
 const KUTU = 5.35;
@@ -20,14 +20,14 @@ const YARICAP = 2.02;
 const { clamp, lerp, smoothstep } = MathUtils;
 
 export async function saatSahnesi(tuval: HTMLCanvasElement, { duraklar, ekran, fotolar }: Ayar) {
-  const [hero1, hero2, yakin, doktor] = await Promise.all([...fotolar.hero, fotolar.yakin, fotolar.doktor].map(resimAl));
+  const [yakin, doktor] = await Promise.all([fotolar.yakin, fotolar.doktor].map(resimAl));
   await document.fonts.ready;
   const { cizici, sahne, kamera } = sahneKur(tuval);
   kamera.position.z = 14;
 
   // Kadranın yüzleri: her durakta para bir tur daha döner, sıradaki yüz görünür.
-  const heroYuzleri = [yuzYap(hero1, 0.42, 0.2), yuzYap(hero2, 0, 0.2)];
-  const yuzler: Texture[] = [heroYuzleri[0], duzYuz('#ffb38a'), duzYuz('#ffffff'), duzYuz('#4a2c6d'), duzYuz('#ffe3d2'), yuzYap(yakin, 0.5, 0.2)];
+  // İlk durakta yüz düzdür, saatin önünde doktor durur.
+  const yuzler: Texture[] = [duzYuz('#fbf8f4'), duzYuz('#ffb38a'), duzYuz('#ffffff'), duzYuz('#4a2c6d'), duzYuz('#ffe3d2'), yuzYap(yakin, 0.8, 0.2)];
   const para = kadran(yuzler[0], yuzler[1]);
   para.scale.setScalar(1.6);
   const yuzMalzemesi = [2, 3].map((i) => (para.children[i] as unknown as { material: { map: Texture; needsUpdate: boolean } }).material);
@@ -36,7 +36,7 @@ export async function saatSahnesi(tuval: HTMLCanvasElement, { duraklar, ekran, f
   const kalpNesne = kalp();
   const akrep = new Group().add(kalpNesne);
 
-  // Her durağın ortasındaki nesne. İlk ve son durakta fotoğraf kadranın kendisindedir.
+  // Her durağın ortasındaki nesne. Son durakta fotoğraf kadranın kendisindedir.
   const telefonEkran = telefonEkrani(ekran, doktor);
   const brans = new Group().add(bransModelleri.dahiliye());
   const orta: ({ nesne: Object3D; olcek: number } | null)[] = [
@@ -47,7 +47,7 @@ export async function saatSahnesi(tuval: HTMLCanvasElement, { duraklar, ekran, f
   sahne.add(saat);
 
   const imlec = { x: 0, y: 0 };
-  let gen = 1, yuk = 1, slayt = 0, tur = 0, hedefTur = 0, bransTur = 0;
+  let gen = 1, yuk = 1, tur = 0, hedefTur = 0, bransTur = 0;
 
   /** Kutuların ekrandaki yerinden: hangi iki durak arasındayız ve saat nerede durmalı */
   const konum = () => {
@@ -72,8 +72,8 @@ export async function saatSahnesi(tuval: HTMLCanvasElement, { duraklar, ekran, f
       kamera.updateProjectionMatrix();
     },
     imlec(x: number, y: number) { imlec.x = x; imlec.y = y; },
-    /** Slayt değişince para bir tam tur atar, fotoğraf arkadayken değişir */
-    slaytaGec(yeni: number) { slayt = yeni; hedefTur += Math.PI * 2; },
+    /** Slayt değişince para bir tam tur atar */
+    slaytDegisti() { hedefTur += Math.PI * 2; },
     bransGoster(ad: string) {
       brans.clear();
       brans.add(bransModelleri[ad]());
@@ -91,7 +91,6 @@ export async function saatSahnesi(tuval: HTMLCanvasElement, { duraklar, ekran, f
       saat.rotation.x = lerp(saat.rotation.x, imlec.y * 0.16, yumusak);
 
       tur = lerp(tur, hedefTur, yumusak * 0.6);
-      if (hedefTur - tur < Math.PI) yuzler[0] = heroYuzleri[slayt];
       para.rotation.y = s * Math.PI + tur;
       const on = Math.round(s / 2) * 2, arka = Math.floor(s / 2) * 2 + 1;
       [on, arka].forEach((n, i) => { const d = yuzler[Math.min(n, yuzler.length - 1)]; if (yuzMalzemesi[i].map !== d) yuzMalzemesi[i].map = d; });

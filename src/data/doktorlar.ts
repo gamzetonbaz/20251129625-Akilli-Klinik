@@ -1,10 +1,5 @@
 import type { ImageMetadata } from 'astro';
 import type { BransId } from './branslar';
-import kerem from '../assets/img/kart_kerem.png';
-import keremBuyuk from '../assets/img/kerem-buyuk.png';
-import nihat from '../assets/img/kart_nihat.png';
-import nihatBuyuk from '../assets/img/nihat-buyuk.png';
-import sevgi from '../assets/img/kart_sevgi.png';
 import { YARIN } from './takvim';
 
 type IkiDil<T = string> = { tr: T; en: T };
@@ -18,8 +13,11 @@ export interface Doktor {
   tanitim: IkiDil;
   alanlar: IkiDil<string[]>;
   gecmis: { yil: IkiDil; yer: IkiDil }[];
-  foto?: ImageMetadata;
-  fotoBuyuk?: ImageMetadata;
+  /** Yüze yakın kare fotoğraf: küçük kartlar ve saatin ortası */
+  foto: ImageMetadata;
+  /** Arka planı saydam portre. Hepsinde kafa boyu ve yeri aynıdır, arkasına `renk` gelir. */
+  portre: ImageMetadata;
+  renk: 'seftali' | 'acik-seftali' | 'gun-mor';
   /** Kartta görünen ilk boş gün ve üç saat */
   ilk: { gun: string; saatler: [string, string, string] };
   saatler: string[];
@@ -28,6 +26,10 @@ export interface Doktor {
   /** Doktor sayfası açıldığında seçili gelen gün ve saat */
   secili: { gun: string; saat: string };
 }
+
+const dosyalar = import.meta.glob<{ default: ImageMetadata }>('../assets/img/doktor/*.webp', { eager: true });
+const resim = (ad: string) => dosyalar[`../assets/img/doktor/${ad}.webp`].default;
+const fotograf = (ad: string, renk: Doktor['renk']) => ({ foto: resim(`${ad}-kare`), portre: resim(ad), renk });
 
 const SAATLER = ['09.30', '11.00', '13.00', '14.30', '16.00', '17.30'];
 const klinik = (yil: string, tr: string, en: string) => ({
@@ -59,8 +61,7 @@ export const doktorlar: Doktor[] = [
       en: ['High blood pressure', 'Arrhythmia', 'Cardiovascular health', 'Stress test', 'Echocardiography', 'Sports check-up'],
     },
     gecmis: [klinik('2019', 'kardiyoloji uzmanı', 'consultant cardiologist'), hastane('2013 - 2019'), okul('2007 - 2013')],
-    foto: kerem,
-    fotoBuyuk: keremBuyuk,
+    ...fotograf('kerem', 'seftali'),
     ilk: { gun: YARIN, saatler: ['13.00', '14.30', '16.00'] },
     saatler: SAATLER,
     dolu: { '2026-12-22': ['09.30', '11.00', '17.30'], '2026-12-24': ['09.30'], '2026-12-26': ['14.30', '16.00', '17.30'] },
@@ -81,8 +82,7 @@ export const doktorlar: Doktor[] = [
       en: ['Growth tracking', 'Vaccination schedule', 'Cough and fever', 'Allergies', 'Nutrition', 'Pre-school check-up'],
     },
     gecmis: [klinik('2012', 'çocuk sağlığı uzmanı', 'consultant paediatrician'), hastane('1990 - 2012'), okul('1984 - 1990')],
-    foto: nihat,
-    fotoBuyuk: nihatBuyuk,
+    ...fotograf('nihat', 'gun-mor'),
     ilk: { gun: YARIN, saatler: ['09.30', '11.00', '17.30'] },
     saatler: SAATLER,
     dolu: { '2026-12-22': ['13.00'], '2026-12-23': ['09.30', '11.00'], '2026-12-25': ['16.00'] },
@@ -103,8 +103,7 @@ export const doktorlar: Doktor[] = [
       en: ['Eczema', 'Acne', 'Mole check', 'Hair loss', 'Fungal infection', 'Hives'],
     },
     gecmis: [klinik('2021', 'dermatoloji uzmanı', 'consultant dermatologist'), hastane('2016 - 2021'), okul('2010 - 2016')],
-    foto: sevgi,
-    fotoBuyuk: sevgi,
+    ...fotograf('sevgi', 'acik-seftali'),
     ilk: { gun: '2026-12-23', saatler: ['10.00', '12.30', '15.00'] },
     saatler: ['10.00', '11.30', '12.30', '15.00', '16.30', '17.30'],
     dolu: { '2026-12-22': ['10.00', '11.30', '12.30', '15.00', '16.30', '17.30'], '2026-12-23': ['11.30', '16.30', '17.30'] },
@@ -125,6 +124,7 @@ export const doktorlar: Doktor[] = [
       en: ['General check-up', 'Diabetes', 'Thyroid', 'Anaemia', 'Stomach complaints', 'Upper airway infections'],
     },
     gecmis: [klinik('2018', 'dahiliye uzmanı', 'internal medicine'), hastane('2013 - 2018'), okul('2007 - 2013')],
+    ...fotograf('asli', 'gun-mor'),
     ilk: { gun: YARIN, saatler: ['11.00', '14.30', '16.00'] },
     saatler: SAATLER,
     dolu: { '2026-12-22': ['09.30', '13.00', '17.30'] },
@@ -145,6 +145,7 @@ export const doktorlar: Doktor[] = [
       en: ['Eye exam', 'Dry eye', 'Eye pressure', 'Contact lenses', 'Cataract follow-up', 'Children’s eye care'],
     },
     gecmis: [klinik('2020', 'göz hastalıkları uzmanı', 'consultant ophthalmologist'), hastane('2015 - 2020'), okul('2009 - 2015')],
+    ...fotograf('ozan', 'seftali'),
     ilk: { gun: '2026-12-23', saatler: ['09.30', '13.00', '14.30'] },
     saatler: SAATLER,
     dolu: { '2026-12-22': SAATLER, '2026-12-23': ['11.00', '16.00', '17.30'] },
@@ -165,6 +166,7 @@ export const doktorlar: Doktor[] = [
       en: ['Pregnancy follow-up', 'Routine check', 'Smear test', 'Irregular periods', 'Menopause', 'Ultrasound'],
     },
     gecmis: [klinik('2017', 'kadın doğum uzmanı', 'obstetrics and gynaecology'), hastane('2012 - 2017'), okul('2006 - 2012')],
+    ...fotograf('melis', 'acik-seftali'),
     ilk: { gun: '2026-12-23', saatler: ['11.00', '13.00', '16.00'] },
     saatler: SAATLER,
     dolu: { '2026-12-22': SAATLER, '2026-12-23': ['09.30', '14.30', '17.30'] },
@@ -185,6 +187,7 @@ export const doktorlar: Doktor[] = [
       en: ['Knee pain', 'Shoulder pain', 'Back pain', 'Sports injury', 'Fracture follow-up', 'Posture problems'],
     },
     gecmis: [klinik('2016', 'ortopedi uzmanı', 'orthopaedics'), hastane('2010 - 2016'), okul('2004 - 2010')],
+    ...fotograf('tarik', 'gun-mor'),
     ilk: { gun: YARIN, saatler: ['09.30', '13.00', '17.30'] },
     saatler: SAATLER,
     dolu: { '2026-12-22': ['11.00', '14.30', '16.00'] },
@@ -205,6 +208,7 @@ export const doktorlar: Doktor[] = [
       en: ['Anxiety', 'Sleep problems', 'Stress management', 'Grief', 'Relationship issues', 'Exam anxiety'],
     },
     gecmis: [klinik('2020', 'klinik psikolog', 'clinical psychologist'), okul('2017 - 2019', 'Klinik psikoloji yüksek lisansı', 'MSc in clinical psychology'), okul('2012 - 2016', 'Psikoloji bölümü', 'BSc in psychology')],
+    ...fotograf('ece', 'acik-seftali'),
     ilk: { gun: YARIN, saatler: ['13.00', '16.00', '17.30'] },
     saatler: SAATLER,
     dolu: { '2026-12-22': ['09.30', '11.00', '14.30'] },
@@ -225,6 +229,7 @@ export const doktorlar: Doktor[] = [
       en: ['Weight management', 'Diet in diabetes', 'Child nutrition', 'Sports nutrition', 'Diet in pregnancy', 'Iron deficiency'],
     },
     gecmis: [klinik('2022', 'diyetisyen', 'dietitian'), okul('2017 - 2021', 'Beslenme ve diyetetik bölümü', 'BSc in nutrition and dietetics')],
+    ...fotograf('selin', 'seftali'),
     ilk: { gun: '2026-12-23', saatler: ['09.30', '11.00', '14.30'] },
     saatler: SAATLER,
     dolu: { '2026-12-22': SAATLER, '2026-12-23': ['13.00', '16.00', '17.30'] },

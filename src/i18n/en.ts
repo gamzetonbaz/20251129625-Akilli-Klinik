@@ -40,11 +40,14 @@ const en: Metin = {
     },
     anlar: [[8, '08:00', 'The clinic opens'], [9.5, '09:30', 'You look for a free time'], [11, '11:00', 'The cough won’t go away'], [14.5, '14:30', 'Your doctor is on screen'], [18, '18:00', 'Your results are in'], [20, '20:00', 'Now it’s Mum’s turn']],
     duraklar: [
-      'A clock made of medicine capsules with a smiling woman in glasses looking at her phone in the middle and a three-dimensional heart at eight o’clock', 'Three-dimensional calendar page in the middle of the capsule clock',
+      'A clock made of medicine capsules with a 3D heart at eight', 'Three-dimensional calendar page in the middle of the capsule clock',
       'Three-dimensional stethoscope in the middle of the capsule clock', 'Three-dimensional phone in front of the capsule clock, on a video visit with Dr. Kerem Aydın',
       'Three-dimensional blood test tube in the middle of the capsule clock', 'An older woman smiling at her phone in the middle of the capsule clock, with a three-dimensional heart at eight o’clock',
     ],
-    durakIkinci: 'A doctor listening to a patient in the exam room, in the middle of the capsule clock',
+    hekimler: ['Dr. Kerem Aydın laughing, in blue scrubs with a stethoscope around the neck', 'Dr. Nihat Ergun smiling, in a white coat and glasses'],
+    // Exam room: the photo that opens to full screen
+    muayeneBaslik: ['Quick to book,', 'unhurried in the room'], muayeneMetin: 'Your doctor listens first, orders tests only when they are needed and explains the results in person.', muayeneBag: 'Meet Dr. Aslı Koran',
+    muayeneAlt: 'Dr. Aslı Koran listening to a boy who came to the exam room with his grandfather',
     ekran: { saatSec: 'Choose a time', gun: 'Thursday 24 December', saatler: ['13:00', '14:30', '16:00'], onayla: 'Confirm booking', doktor: 'Dr. Kerem Aydın', brans: 'Cardiology', sure: '04:12', hazir: 'Prescription ready', satirlar: [['Your doctor', 'Dr. Kerem Aydın'], ['How to take it', 'Morning and evening'], ['Check-up', 'In one week']], ac: 'Open in my results' },
     merhaba: 'Hello', yaklasan: 'Your next appointment', yaklasanGiris: 'Sign in to see your appointments.', yaklasanYok: 'You have no upcoming appointment.', randevumuGor: 'See my appointment', katil: 'Join the visit',
     saatler: 'Next free times', saatlerNot: 'Tap a time and your appointment is ready.', tumDoktorlar: 'See all doctors',
@@ -55,7 +58,7 @@ const en: Metin = {
     onerSonuc: '{brans} looks suitable. This is not a diagnosis.', onerRandevu: 'Book in this department',
     onerYok: 'We could not match this symptom. Try other words or call 0850 000 00 00.', onerBos: 'Describe your symptom first.',
     gorusBaslik: ['See your doctor', 'without coming in'],
-    gorusAlt: 'Young man on a video visit at his laptop',
+    gorusAlt: 'Young man on a video visit at his laptop', gorusDoktor: 'The doctor on the call: Dr. Kerem Aydın',
     adimlar: [
       ['Choose a time', 'See the free times of doctors who offer video visits.'],
       ['Tap the link', 'A reminder arrives on your phone one hour before.'],
@@ -82,6 +85,7 @@ const en: Metin = {
     diger: 'Doctor available tomorrow',
   },
   doktorlar: {
+    ekip: 'Five of our doctors side by side: Ozan Pekel, Nihat Ergun, Aslı Koran, Melis Arda and a laughing Kerem Aydın',
     baslik: 'Doctors | Gamzeli Klinik', aciklama: 'Find doctors in nine departments by name or specialty and book the next free time.',
     h1: 'Doctors', giris: 'Find by name or department, then tap a free time.', ara: 'Doctor name', araOrnek: 'For example: Kerem', bulunan: '{n} doctors found', yok: 'No doctor matches this search. Try another name or department.',
   },
@@ -141,6 +145,7 @@ const en: Metin = {
   },
 
   kurumsal: {
+    foto: 'Dr. Nihat Ergun measuring a patient’s blood pressure',
     baslik: 'About | Gamzeli Klinik', aciklama: 'About Gamzeli Klinik, common questions, and notes on privacy, cookies and accessibility.',
     h1: 'About', giris: 'Gamzeli Klinik is a fictional smart clinic that brings appointments, visits and results into one account.',
     hakkinda: 'About us', hakkindaMetin: [

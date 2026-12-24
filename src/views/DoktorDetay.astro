@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets';
 import Sayfa from '../layouts/Sayfa.astro';
 import Buton from '../components/Buton.astro';
 import BransNesnesi from '../components/BransNesnesi.astro';
@@ -9,9 +8,10 @@ import Secici from '../components/Secici.astro';
 import Takvim from '../components/Takvim.astro';
 import Sorular from '../components/Sorular.astro';
 import DoktorKarti from '../components/DoktorKarti.astro';
+import Portre from '../components/Portre.astro';
 import { kok, mutlak } from '../data/site';
 import { metin, yol, doktorYolu, type Dil } from '../i18n';
-import { basHarf, doktorlar, type Doktor } from '../data/doktorlar';
+import { doktorlar, type Doktor } from '../data/doktorlar';
 import { bransAdi } from '../data/branslar';
 import { YARIN, gunAdi, saatYaz } from '../data/takvim';
 
@@ -25,7 +25,7 @@ const bilgiler: [IkonAdi, string][] = [
   ['konum', t.turler], ['saat', `${t.ilkBos} ${ilkGun} ${saatYaz(d.ilk.saatler[0], dil)}`], ['bilgi', d.diller[dil]],
 ];
 const onceIkon: IkonAdi[] = ['kod', 'sonuc', 'kisi'];
-const diger = doktorlar.find((x) => x.id !== d.id && x.foto && x.ilk.gun === YARIN && x.id !== 'kerem-aydin') ?? doktorlar[0];
+const diger = doktorlar.find((x) => x.id !== d.id && x.ilk.gun === YARIN && x.id !== 'kerem-aydin') ?? doktorlar[0];
 const adres = { tr: doktorYolu(d.id, 'tr'), en: doktorYolu(d.id, 'en') };
 const sema = [
   { '@type': 'Physician', name: d.ad, url: mutlak(adres[dil]), description: d.tanitim[dil], medicalSpecialty: bransAdi(d.brans, dil), parentOrganization: { '@id': mutlak(kok('/#klinik')) } },
@@ -34,7 +34,7 @@ const sema = [
 ];
 ---
 <Sayfa dil={dil} aktif="doktorlar" adres={adres} baslik={doldur(t.baslik)} aciklama={doldur(t.aciklama)} mobilBaslik={t.mobil} geri={yol('ana', dil)} sekme={false} sema={sema}>
-  <div class="sarmal">
+  <div class="sarmal doktor" style={`--renk:var(--${d.renk})`}>
     <nav class="yol" aria-label={t.yol}>
       <ol>
         <li><a href={yol('doktorlar', dil)}>{m.menu.doktorlar}</a></li>
@@ -45,9 +45,7 @@ const sema = [
     <div class="izgara">
       <section class="tanitim" aria-labelledby="ad">
         <div class="foto-kutu" data-nesne-alani>
-        {d.fotoBuyuk
-          ? <Image src={d.fotoBuyuk} alt={`${d.ad}, ${m.ortak.portre}`} widths={[224, 350].filter((g) => g <= d.fotoBuyuk!.width)} sizes="(min-width: 768px) 255px, 112px" loading="eager" fetchpriority="high" class="foto" />
-          : <span class="foto harf" aria-hidden="true">{basHarf(d.ad)}</span>}
+          <Portre doktor={d} dil={dil} sizes="(min-width: 768px) 290px, 150px" oncelikli />
           <div class="brans-nesne"><BransNesnesi brans={d.brans} dil={dil} boyut={96} /></div>
         </div>
         <div class="kim">
@@ -92,10 +90,12 @@ const sema = [
   .izgara { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .tanitim { display: flex; gap: 18px; margin-top: 18px; }
   .kim { padding-top: 5px; margin-bottom: -5px; }
-  .foto { flex: none; width: 112px; height: 112px; border-radius: 16px; object-fit: cover; }
-  .foto-kutu { position: relative; flex: none; align-self: flex-start; }
+  /* Doktorun rengindeki bant fotoğrafın ve randevu kartının arkasından geçer */
+  .doktor { position: relative; isolation: isolate; }
+  .doktor::before { content: ''; position: absolute; z-index: -1; top: calc(-1 * var(--ust-yuk)); left: calc(50% - 50vw); width: 100vw; height: calc(var(--ust-yuk) + 176px); border-radius: 0 0 36px 36px; background: var(--renk); }
+  .foto-kutu { position: relative; flex: none; align-self: flex-start; width: 150px; }
+  .foto-kutu :global(.portre) { border: 4px solid var(--beyaz); }
   .brans-nesne { display: none; }
-  .harf { display: grid; place-items: center; background: var(--acik-seftali); color: var(--erik); font: 700 36px / 1 var(--font-baslik); }
   h1 { font-size: 23px; line-height: 31px; }
   .unvan { font-size: 16px; line-height: 23px; }
   .kim ul { margin-top: 5px; }
@@ -142,7 +142,7 @@ const sema = [
 
   @media (min-width: 768px) {
     :global(body) { padding-bottom: 0; }
-    .yol { display: block; margin-top: 18px; font-size: 15.5px; line-height: 22px; color: var(--gri); }
+    .yol { display: block; margin-top: 18px; font-size: 15.5px; line-height: 22px; color: var(--metin); }
     .yol ol { display: flex; flex-wrap: wrap; align-items: center; }
     .yol li { display: flex; align-items: center; }
     .yol li + li::before { content: '/'; margin-inline: 7.5px; }
@@ -152,11 +152,12 @@ const sema = [
     .izgara { gap: 40px; margin-top: 14px; }
     .tanitim { gap: 30px; margin: 0; }
     .kim { padding: 0; margin: 0; }
-    .foto { width: 255px; height: 312px; border-radius: var(--kose-kart); }
-    .harf { font-size: 80px; }
+    .doktor::before { height: calc(var(--ust-yuk) + 330px); border-radius: 0 0 64px 64px; }
+    .foto-kutu { width: 290px; }
+    .foto-kutu :global(.portre) { border-width: 6px; border-radius: var(--kose-panel); }
     /* Branşın 3D nesnesi fotoğrafın alt köşesinden taşar */
     .brans-nesne { position: absolute; right: -14px; bottom: -34px; display: block; }
-    h1 { margin-top: 6px; font-size: 42px; line-height: 50px; }
+    h1 { margin-top: 10px; font-size: 54px; line-height: 54px; letter-spacing: -0.035em; }
     .unvan { margin-top: 7px; font-weight: 600; font-size: 19px; line-height: 28px; }
     .kim ul { margin-top: 6px; }
     .kim li, .kim .b1 { display: flex; gap: 12px; font-size: 17px; line-height: 36px; }
@@ -164,7 +165,7 @@ const sema = [
     .kim .b0 { order: 0; }
     .kim .uzun { display: inline; }
     .kim .kisa { display: none; }
-    .kim .metin { display: block; max-width: 325px; margin-top: 16px; font-size: 17px; line-height: 26px; color: var(--gri); }
+    .kim .metin { display: block; max-width: 325px; margin-top: 16px; font-size: 17px; line-height: 26px; color: var(--metin); }
     .randevu { max-width: 445px; padding: 22px 46px 26px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-panel); background: var(--beyaz); }
     .randevu > h2 { display: block; margin-bottom: 17px; font-size: 28px; line-height: 33px; }
     .randevu :global(.takvim) { margin-top: 24px; }

@@ -39,11 +39,14 @@ export default {
     // Günün saatleri: her bölüm, akıllı kliniğin bir gününden bir an
     anlar: [[8, '08.00', 'Klinik açılıyor'], [9.5, '09.30', 'Boş saat arıyorsun'], [11, '11.00', 'Öksürük geçmiyor'], [14.5, '14.30', 'Doktorun ekranda'], [18, '18.00', 'Sonuçların geldi'], [20, '20.00', 'Sıra annende']] as [number, string, string][],
     duraklar: [
-      'İlaç kapsüllerinden bir saat, ortasında telefonuna bakıp gülümseyen gözlüklü kadın, sekizde üç boyutlu bir kalp', 'Kapsül saatin ortasında üç boyutlu takvim yaprağı',
+      'İlaç kapsüllerinden bir saat, sekizde üç boyutlu bir kalp', 'Kapsül saatin ortasında üç boyutlu takvim yaprağı',
       'Kapsül saatin ortasında üç boyutlu stetoskop', 'Kapsül saatin önünde, ekranında Dr. Kerem Aydın ile görüntülü görüşme açık üç boyutlu telefon',
       'Kapsül saatin ortasında üç boyutlu kan tahlili tüpü', 'Kapsül saatin ortasında telefonuna bakıp gülümseyen yaşlı kadın, sekizde üç boyutlu bir kalp',
     ],
-    durakIkinci: 'Kapsül saatin ortasında, muayene odasında hastasını dinleyen doktor',
+    hekimler: ['Lacivert formalı, boynunda stetoskopla gülen Dr. Kerem Aydın', 'Beyaz önlüklü, gözlüklü Dr. Nihat Ergun gülümsüyor'],
+    // Muayene odası: tam ekrana açılan fotoğraf
+    muayeneBaslik: ['Randevu hızlı,', 'muayene acelesiz'], muayeneMetin: 'Doktorun önce seni dinler. Tetkikleri yalnızca gerekliyse ister, sonucu da kendisi anlatır.', muayeneBag: 'Dr. Aslı Koran’ı tanı',
+    muayeneAlt: 'Muayene odasında dedesiyle gelen çocuğu dinleyen Dr. Aslı Koran',
     ekran: { saatSec: 'Saatini seç', gun: '24 Aralık Perşembe', saatler: ['13.00', '14.30', '16.00'], onayla: 'Randevuyu onayla', doktor: 'Dr. Kerem Aydın', brans: 'Kardiyoloji', sure: '04.12', hazir: 'Reçeten hazır', satirlar: [['Doktorun', 'Dr. Kerem Aydın'], ['Kullanım', 'Sabah ve akşam, tok'], ['Kontrol', 'Bir hafta sonra']] as [string, string][], ac: 'Sonuçlarımda aç' },
     merhaba: 'Merhaba', yaklasan: 'Yaklaşan randevun', yaklasanGiris: 'Randevularını görmek için giriş yap.', yaklasanYok: 'Yaklaşan randevun yok.', randevumuGor: 'Randevumu gör', katil: 'Görüşmeye katıl',
     saatler: 'En yakın boş saatler', saatlerNot: 'Saate dokun, randevun hazır olsun.', tumDoktorlar: 'Tüm doktorları gör',
@@ -54,7 +57,7 @@ export default {
     onerSonuc: '{brans} uygun görünüyor. Bu bir tanı değildir.', onerRandevu: 'Bu branştan randevu al',
     onerYok: 'Bu şikâyet için branş bulamadık. Başka kelimelerle yaz ya da 0850 000 00 00 numarasını ara.', onerBos: 'Önce şikâyetini yaz.',
     gorusBaslik: ['Kliniğe gelmeden', 'doktorunla görüş'],
-    gorusAlt: 'Dizüstü bilgisayarında görüntülü görüşme yapan genç adam',
+    gorusAlt: 'Dizüstü bilgisayarında görüntülü görüşme yapan genç adam', gorusDoktor: 'Görüşmedeki doktor: Dr. Kerem Aydın',
     adimlar: [
       ['Saatini seç', 'Görüntülü görüşme yapan doktorların boş saatlerini gör.'],
       ['Bağlantıya dokun', 'Hatırlatma bir saat önce telefonuna gelir.'],
@@ -81,6 +84,7 @@ export default {
     diger: 'Yarın boş saati olan doktor',
   },
   doktorlar: {
+    ekip: 'Klinikten beş doktor yan yana: Ozan Pekel, Nihat Ergun, Aslı Koran, Melis Arda ve gülen Kerem Aydın',
     baslik: 'Doktorlar | Gamzeli Klinik', aciklama: 'Dokuz branştaki doktorları ada veya branşa göre bul, en yakın boş saatten randevu al.',
     h1: 'Doktorlar', giris: 'Ada ya da branşa göre bul, boş saate dokun.', ara: 'Doktor adı', araOrnek: 'Örneğin: Kerem', bulunan: '{n} doktor bulundu', yok: 'Bu aramaya uyan doktor yok. Başka bir ad ya da branş dene.',
   },
@@ -140,6 +144,7 @@ export default {
   },
 
   kurumsal: {
+    foto: 'Hastasının tansiyonunu ölçen Dr. Nihat Ergun',
     baslik: 'Kurumsal | Gamzeli Klinik', aciklama: 'Gamzeli Klinik hakkında bilgi, sık sorulan sorular, KVKK, çerez ve erişilebilirlik açıklamaları.',
     h1: 'Kurumsal', giris: 'Gamzeli Klinik, randevuyu, görüşmeyi ve sonucu tek hesapta birleştiren kurgusal bir akıllı kliniktir.',
     hakkinda: 'Hakkımızda', hakkindaMetin: [
