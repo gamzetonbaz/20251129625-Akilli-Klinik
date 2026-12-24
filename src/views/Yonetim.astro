@@ -56,40 +56,40 @@ const durumlar = ['yeni', 'onayli', 'iptal'] as const;
   </template>
 </Sayfa>
 <style>
-  .kapali { display: grid; justify-items: start; gap: 14px; padding: 32px 24px; border-radius: 28px; background: var(--erik); color: var(--beyaz); }
-  .kapali h2 { font-size: clamp(30px, 5vw, 52px); line-height: 1.05; letter-spacing: -0.025em; color: var(--beyaz); }
+  .kapali { display: grid; justify-items: start; gap: 14px; padding: 32px 24px; border-radius: var(--kose-panel); background: var(--erik); color: var(--beyaz); }
+  .kapali h2 { font-size: var(--dev-2); line-height: 1.05; letter-spacing: -0.025em; color: var(--beyaz); }
   .sayilar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .sayilar div { display: flex; flex-direction: column-reverse; padding: 18px 20px; border-radius: 24px; background: var(--acik-mor); }
+  .sayilar div { display: flex; flex-direction: column-reverse; padding: 18px 20px; border-radius: var(--kose-kart); background: var(--acik-mor); }
   .sayilar div:nth-child(2) { background: var(--erik); color: var(--beyaz); }
-  .sayilar dt { font-size: 15.5px; line-height: 22px; }
+  .sayilar dt { font-size: var(--yazi-2); line-height: 22px; }
   .sayilar dd { font: 700 clamp(48px, 7vw, 84px) / 1 var(--font-baslik); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
   section { margin-top: 44px; }
   .kapali { margin-top: 0; }
-  section > h2 { margin-bottom: 16px; font-size: clamp(28px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.02em; outline: none; }
+  section > h2 { margin-bottom: 16px; font-size: var(--dev-1); line-height: 1.1; letter-spacing: -0.02em; outline: none; }
   .kapali > h2 { margin: 0; }
   .liste { display: grid; gap: 10px; margin-block: 18px 14px; }
-  .satir { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 16px; padding: 16px 18px; border: 1.5px solid var(--cizgi); border-radius: 24px; background: var(--beyaz); }
+  .satir { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 16px; padding: 16px 18px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-kart); background: var(--beyaz); }
   .satir strong, .satir small { display: block; }
-  .satir small { font-size: 15px; line-height: 22px; color: var(--gri); }
-  .saat-yazi strong { font: 700 30px / 34px var(--font-baslik); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--erik); }
+  .satir small { font-size: var(--yazi-2); line-height: 22px; color: var(--gri); }
+  .saat-yazi strong { font: 700 var(--yazi-7) / 34px var(--font-baslik); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--erik); }
   .ne { min-width: 0; overflow-wrap: anywhere; }
   .ne strong { font-weight: 600; }
   .satir .durum, .adet { justify-self: start; }
-  .adet { font-weight: 600; font-size: 15px; }
+  .adet { font-weight: 600; font-size: var(--yazi-2); }
   .islem { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
   .satir > .durum, .satir > .adet { grid-column: 1; }
   .satir > .islem { grid-column: 2; }
   @media (max-width: 767px) { .satir:has(.saat-yazi) > .islem { grid-column: 1 / -1; justify-content: flex-start; } }
-  .kucuk-dugme { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--erik); border-radius: var(--kose-kucuk); background: var(--beyaz); font-weight: 600; font-size: 15.5px; color: var(--erik); transition: background var(--gecis); }
+  .kucuk-dugme { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--erik); border-radius: var(--kose-kucuk); background: var(--beyaz); font-weight: 600; font-size: var(--yazi-2); color: var(--erik); transition: background var(--gecis); }
   .kucuk-dugme:hover { background: var(--acik-mor); }
   .dolu { background: var(--erik); color: var(--beyaz); }
   .dolu:hover { background: var(--koyu-erik); }
-  .harf { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--acik-seftali); font: 700 21px / 30px var(--font-baslik); color: var(--erik); }
+  .harf { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--acik-seftali); font: 700 var(--yazi-5) / 30px var(--font-baslik); color: var(--erik); }
   .cikis { margin-top: 28px; }
   @media (min-width: 768px) {
-    .kapali { padding: 48px clamp(36px, 6vw, 72px); border-radius: 48px; }
+    .kapali { padding: 48px clamp(36px, 6vw, 72px); border-radius: var(--kose-dev); }
     .sayilar { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-    .sayilar div { padding: 24px 28px; border-radius: 32px; }
+    .sayilar div { padding: 24px 28px; border-radius: var(--kose-panel); }
     .satir { grid-template-columns: 150px minmax(0, 1fr) auto auto; padding: 14px 20px; }
     .satir:has(.harf) { grid-template-columns: 48px minmax(0, 1fr) auto auto; }
     .satir > .durum, .satir > .adet, .satir > .islem { grid-column: auto; }

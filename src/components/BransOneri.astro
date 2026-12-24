@@ -37,11 +37,11 @@ const adlar = Object.fromEntries(branslar.map((b) => [b.id, b[dil]]));
   .arama { position: relative; }
   .arama :global(svg) { position: absolute; top: 15px; right: 17px; color: var(--erik); pointer-events: none; }
   .arama .kutu { padding-right: 50px; }
-  .cevap:has(> :not([hidden])) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 14px; padding: 12px 17px; border-radius: var(--kose); background: var(--beyaz); font-size: 16px; line-height: 24px; }
+  .cevap:has(> :not([hidden])) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 14px; padding: 12px 17px; border-radius: var(--kose); background: var(--beyaz); font-size: var(--yazi-3); line-height: 24px; }
   .cevap a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; color: var(--erik); text-decoration: underline; text-underline-offset: 3px; }
-  .cevap .acil { gap: 12px; margin: -4px -9px 4px; padding: 10px 14px; border-radius: 14px; background: var(--seftali); color: var(--metin); }
+  .cevap .acil { gap: 12px; margin: -4px -9px 4px; padding: 10px 14px; border-radius: var(--kose); background: var(--seftali); color: var(--metin); }
   .cevap .acil :global(svg) { flex: none; }
-  .sik { margin-block: 20px 10px; font-weight: 600; font-size: 15px; line-height: 22px; }
+  .sik { margin-block: 20px 10px; font-weight: 600; font-size: var(--yazi-2); line-height: 22px; }
   @media (min-width: 768px) {
     .oneri { padding: 36px; }
     .giris { grid-template-columns: 1fr auto; align-items: end; }

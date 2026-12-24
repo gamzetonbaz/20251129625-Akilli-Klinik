@@ -9,7 +9,7 @@ if (h) {
   // "Kendim, Elif" gibi yazılarda {ad} yerine kişinin adı gelir
   if (h.rol === 'hasta') document.querySelectorAll<HTMLElement>('[data-ben]').forEach((o) => (o.textContent = o.dataset.ben!.replace('{ad}', () => ilkAd)));
   // Tasarımdaki kişiler (Elif, 32 ve Deniz, 6) yalnızca örnek hastaya aittir
-  if (h.ornek) document.querySelectorAll<HTMLElement>('[data-ornek]').forEach((o) => (o.textContent = o.dataset.ornek!));
+  if (h.ornek) document.querySelectorAll<HTMLElement>('[data-ornek-kisi]').forEach((o) => (o.textContent = o.dataset.ornekKisi!));
 } else if (document.documentElement.dataset.oturum) {
   cikisYap(); // hesap silinmiş ama oturum kalmış
   delete document.documentElement.dataset.oturum;

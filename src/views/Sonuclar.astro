@@ -13,10 +13,15 @@ const m = metin(dil);
 const t = m.sonuclar;
 const sayi = (s: string) => parseFloat(s.replace(',', '.'));
 /** Değerin göstergedeki yeri: beklenen aralık çubuğun %20'si ile %80'i arasını kaplar */
-const satirlar = t.satirlar.map(([ad, deger, aralik]) => {
+const satirlar = t.satirlar.map(([ad, deger, aralik, ...once]) => {
   const [alt, ust] = aralik.split(' - ').map(sayi);
   const [rakam, birim] = deger.split(' ');
-  return { ad, rakam, birim, aralik, yer: 20 + (60 * (sayi(deger) - alt)) / (ust - alt) };
+  // Dört ölçümün çizgisi: en düşük değer altta, en yüksek üstte (100 x 40 birimlik alan)
+  const olcumler = [...once, rakam];
+  const s = olcumler.map(sayi), enAz = Math.min(...s), fark = s[3] - s[0];
+  const cizgi = s.map((x, i) => [12.5 + 25 * i, 34 - (28 * (x - enAz)) / (Math.max(...s) - enAz)]);
+  const degisim = (fark < 0 ? t.azaldi : t.artti).replace('{fark}', new Intl.NumberFormat(dil, { maximumFractionDigits: 1 }).format(Math.abs(fark)));
+  return { ad, rakam, birim, aralik, olcumler, cizgi, degisim, yer: 20 + (60 * (sayi(deger) - alt)) / (ust - alt) };
 });
 const asli = doktorlar.find((d) => d.id === 'asli-koran')!;
 ---
@@ -34,11 +39,20 @@ const asli = doktorlar.find((d) => d.id === 'asli-koran')!;
             <p class="deger"><b>{s.rakam}</b> {s.birim}</p>
             <div class="cubuk" aria-hidden="true"><span style={`--yer:${s.yer.toFixed(1)}%`}></span></div>
             <p class="aralik">{t.aralik}: {s.aralik}</p>
+            <div class="seyir">
+              <h4>{t.olcumler}</h4>
+              <p>{s.degisim}</p>
+              <div class="grafik" aria-hidden="true">
+                <svg viewBox="0 0 100 40" preserveAspectRatio="none"><polyline points={s.cizgi.map((n) => n.join()).join(' ')} pathLength="1" /></svg>
+                {s.cizgi.map(([x, y]) => <span style={`left:${x}%;top:${(y * 2.5).toFixed(1)}%`}></span>)}
+              </div>
+              <dl>{s.olcumler.map((o, i) => <div><dt>{t.aylar[i]}</dt><dd>{o}</dd></div>)}</dl>
+            </div>
           </li>
         ))}</ul>
       </section>
       <section class="yorum koyu" aria-labelledby="yorum">
-        <div><h2 id="yorum">{t.yorumBaslik}</h2><p>{t.yorum}</p><Buton tur="vurgu" ikon="gorusme" href={`${yol('randevu', dil)}?brans=dahiliye&tur=goruntulu`}>{t.yorumBag}</Buton></div>
+        <div><h2 id="yorum">{t.yorumBaslik}</h2><p>{t.yorum}</p><p class="siradaki"><IkonKare ad="randevu" boyut={44} /><span><small>{t.siradaki}</small><strong>{t.siradakiMetin}</strong></span></p><Buton tur="vurgu" ikon="gorusme" href={`${yol('randevu', dil)}?brans=dahiliye&tur=goruntulu`}>{t.yorumBag}</Buton></div>
         <Image src={asliGenis} alt={`${asli.ad}, ${m.ortak.portre}`} widths={[320, 640, 1000]} sizes="(min-width: 768px) 500px, 320px" quality={82} loading="lazy" />
       </section>
       <div class="iki">
@@ -49,47 +63,63 @@ const asli = doktorlar.find((d) => d.id === 'asli-koran')!;
   </div>
 </Sayfa>
 <style>
-  .bos { display: grid; justify-items: start; gap: 12px; padding: 28px 24px; border-radius: 28px; background: var(--seftali); }
-  .bos h2 { font-size: clamp(28px, 4vw, 44px); line-height: 1.1; }
+  .bos { display: grid; justify-items: start; gap: 12px; padding: 28px 24px; border-radius: var(--kose-panel); background: var(--seftali); }
+  .bos h2 { font-size: var(--dev-1); line-height: 1.1; }
   .ornek-not { margin-bottom: 20px; color: var(--gri); }
-  h2 { font-size: clamp(28px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.025em; }
+  h2 { font-size: var(--dev-1); line-height: 1.1; letter-spacing: -0.025em; }
   .ust { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
-  .rozet { padding: 7px 21px; border-radius: var(--kose-tam); background: var(--yesil-zemin); font-weight: 600; font-size: 15px; line-height: 22px; color: #17654b; }
+  .rozet { padding: 7px 21px; border-radius: var(--kose-tam); background: var(--yesil-zemin); font-weight: 600; font-size: var(--yazi-2); line-height: 22px; color: var(--yesil-koyu); }
 
   .degerler { display: grid; gap: 12px; }
-  .degerler li { padding: 20px 22px 22px; border-radius: 30px; background: var(--acik-mor); }
+  .degerler li { padding: 20px 22px 22px; border-radius: var(--kose-panel); background: var(--acik-mor); }
   .degerler li:nth-child(2) { background: var(--acik-seftali); }
   .degerler li:nth-child(3) { background: var(--yesil-zemin); }
-  .degerler h3 { font: 600 17px / 25px var(--font-metin); color: var(--metin); }
-  .deger { font-size: 17px; line-height: 1; }
+  .degerler h3 { font: 600 var(--yazi-4) / 25px var(--font-metin); color: var(--metin); }
+  .deger { font-size: var(--yazi-4); line-height: 1; }
   .deger b { font: 700 clamp(58px, 6.6vw, 92px) / 1.02 var(--font-baslik); letter-spacing: -0.05em; color: var(--erik); font-variant-numeric: tabular-nums; }
   /* Gösterge: koyu bölüm beklenen aralık, daire hastanın değeri */
   .cubuk { position: relative; height: 14px; margin-block: 18px 12px; border-radius: 7px; background: linear-gradient(90deg, rgb(74 44 109 / 0.16) 20%, var(--yesil) 20% 80%, rgb(74 44 109 / 0.16) 80%); }
   .cubuk span { position: absolute; top: 50%; left: var(--yer); width: 30px; height: 30px; margin: -15px 0 0 -15px; border: 6px solid var(--erik); border-radius: 50%; background: var(--beyaz); }
-  .aralik { font-size: 15.5px; line-height: 23px; }
+  .aralik { font-size: var(--yazi-2); line-height: 23px; }
 
-  .yorum { position: relative; display: grid; margin-top: 14px; overflow: clip; border-radius: 36px; background: var(--erik); color: var(--beyaz); }
+  .seyir { margin-top: 18px; padding-top: 16px; border-top: 1.5px solid rgb(74 44 109 / 0.16); }
+  .seyir h4 { margin: 0; font: 600 var(--yazi-3) / 24px var(--font-metin); }
+  .seyir p { font-size: var(--yazi-2); line-height: 22px; }
+  .grafik { position: relative; height: 72px; margin-top: 10px; }
+  .grafik svg { width: 100%; height: 100%; overflow: visible; }
+  .grafik polyline { fill: none; stroke: var(--erik); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .grafik span { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 3px solid var(--erik); border-radius: 50%; background: var(--beyaz); }
+  .grafik span:last-child { width: 18px; height: 18px; margin: -9px 0 0 -9px; background: var(--seftali); }
+  .seyir dl { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 6px; text-align: center; }
+  .seyir dl div { display: flex; flex-direction: column-reverse; }
+  .seyir dt { font-size: var(--yazi-1); line-height: 19px; }
+  .seyir dd { font-weight: 600; font-size: var(--yazi-3); line-height: 23px; font-variant-numeric: tabular-nums; }
+
+  .yorum { position: relative; display: grid; margin-top: 14px; overflow: clip; border-radius: var(--kose-panel); background: var(--erik); color: var(--beyaz); }
   .yorum > div { padding: 28px 24px 8px; }
   .yorum h2 { color: var(--beyaz); }
-  .yorum p { max-width: 32em; margin-block: 14px 22px; font-size: 18px; line-height: 28px; }
+  .yorum p { max-width: 32em; margin-block: 14px 22px; font-size: var(--yazi-4); line-height: 28px; }
+  .yorum .siradaki { display: flex; align-items: center; gap: 14px; }
+  .siradaki span:last-child { display: grid; }
+  .siradaki small { font-size: var(--yazi-2); line-height: 22px; }
   .yorum > :global(img) { justify-self: center; width: min(100%, 340px); }
 
   .iki { display: grid; gap: 40px; margin-top: 44px; }
-  .iki h2 { margin-bottom: 10px; font-size: 30px; }
+  .iki h2 { margin-bottom: 10px; font-size: var(--yazi-7); }
   .iki li { display: flex; align-items: center; gap: 16px; padding-block: 16px; border-top: 1.5px solid var(--cizgi); }
   .iki li :global(img) { flex: none; width: 56px; height: 56px; border-radius: 50%; }
   .iki li div { display: grid; }
-  .iki strong { font-weight: 600; font-size: 18px; }
-  .iki li div > span, .iki small { font-size: 15.5px; line-height: 23px; color: var(--gri); }
+  .iki strong { font-weight: 600; font-size: var(--yazi-4); }
+  .iki li div > span, .iki small { font-size: var(--yazi-2); line-height: 23px; color: var(--gri); }
   @media (prefers-reduced-motion: no-preference) {
     .js .cubuk span { transition: left 1.1s cubic-bezier(0.16, 1, 0.3, 1) 200ms; }
     .js .belir:not(.gorundu) .cubuk span { left: 4%; }
   }
   @media (min-width: 768px) {
-    .bos { padding: 48px clamp(36px, 6vw, 72px); border-radius: 48px; }
+    .bos { padding: 48px clamp(36px, 6vw, 72px); border-radius: var(--kose-dev); }
     .degerler { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .degerler li { padding: 28px 28px 30px; border-radius: 40px; }
-    .yorum { grid-template-columns: 1fr 46%; align-items: end; min-height: 400px; margin-top: 18px; border-radius: 48px; }
+    .degerler li { padding: 28px 28px 30px; border-radius: var(--kose-dev); }
+    .yorum { grid-template-columns: 1fr 46%; align-items: end; min-height: 400px; margin-top: 18px; border-radius: var(--kose-dev); }
     .yorum > div { align-self: center; padding: 48px 0 48px 56px; }
     .yorum > :global(img) { width: 100%; }
     .iki { grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 72px; }

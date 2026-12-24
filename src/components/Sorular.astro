@@ -13,12 +13,12 @@ const { sorular } = Astro.props;
 </div>
 <style>
   .sorular { display: grid; gap: 12px; }
-  details { border: 1.5px solid var(--cizgi); border-radius: 20px; background: var(--beyaz); transition: border-color var(--gecis); }
+  details { border: 1.5px solid var(--cizgi); border-radius: var(--kose-kart); background: var(--beyaz); transition: border-color var(--gecis); }
   details:hover, details[open] { border-color: var(--erik); }
-  summary { display: flex; align-items: center; justify-content: space-between; gap: var(--b2); min-height: 51px; padding: 12px 22px; border-radius: 20px; font-weight: 600; font-size: 17.5px; line-height: 25px; cursor: pointer; list-style: none; }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: var(--b2); min-height: 51px; padding: 12px 22px; border-radius: var(--kose-kart); font-weight: 600; font-size: var(--yazi-4); line-height: 25px; cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
   summary :global(svg) { flex: none; color: var(--erik); }
   details[open] :global(.kapali), details:not([open]) .acik { display: none; }
   details[open] summary { padding-block: 18px 4px; }
-  p { max-width: 540px; padding: 0 22px 20px; font-size: 16.5px; line-height: 26px; color: var(--gri); }
+  p { max-width: 540px; padding: 0 22px 20px; font-size: var(--yazi-3); line-height: 26px; color: var(--gri); }
 </style>

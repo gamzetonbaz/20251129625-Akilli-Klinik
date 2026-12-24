@@ -17,7 +17,7 @@ const kolonlar = [
       {kolonlar.map((k, i) => (
         <nav class={`kolon k${i + 1}`} aria-label={k.baslik}>
           <p class="baslik">{k.baslik}</p>
-          <ul>{k.baglar.map(([ad, href]) => <li><a href={href}>{ad}</a></li>)}</ul>
+          <ul>{k.baglar.map(([ad, href]) => <li><a href={href} aria-current={!href.includes('#') && Astro.url.pathname.replace(/\/?$/, '/') === href ? 'page' : undefined}>{ad}</a></li>)}</ul>
         </nav>
       ))}
       <div class="iletisim">
@@ -37,22 +37,22 @@ const kolonlar = [
   </div>
 </footer>
 <style>
-  footer { margin-top: var(--b4); background: var(--metin); color: #e4dcea; font-size: 16px; line-height: 25px; }
+  footer { margin-top: var(--b4); background: var(--metin); color: var(--koyu-yazi); font-size: var(--yazi-3); line-height: 25px; }
   .ust { display: grid; grid-template-columns: 1fr 1fr; gap: var(--b3) var(--b2); padding-block: 40px 28px; }
   .tanitim, .iletisim { grid-column: 1 / -1; }
   .tanitim p { max-width: 310px; margin-top: 14px; }
-  .baslik { font-weight: 600; font-size: 17px; line-height: 25px; color: var(--beyaz); }
+  .baslik { font-weight: 600; font-size: var(--yazi-4); line-height: 25px; color: var(--beyaz); }
   .kolon a { display: flex; align-items: center; min-height: 44px; }
   footer a:hover { color: var(--seftali); }
-  .telefon { display: inline-block; padding-block: 3px; font: 700 27px / 39px var(--font-baslik); color: var(--seftali); }
-  .alt { display: grid; gap: var(--b1); padding-block: 14px 24px; border-top: 1px solid #534465; font-size: 14.5px; line-height: 21px; }
+  .telefon { display: inline-block; padding-block: 3px; font: 700 var(--yazi-7) / 39px var(--font-baslik); color: var(--seftali); }
+  .alt { display: grid; gap: var(--b1); padding-block: 14px 24px; border-top: 1px solid var(--koyu-cizgi); font-size: var(--yazi-1); line-height: 21px; }
   .alt ul { display: flex; flex-wrap: wrap; column-gap: 15px; }
   .alt a { display: flex; align-items: center; min-width: 44px; min-height: 44px; }
   /* Telefonda alt sekme çubuğunun arkası da koyu kalsın */
   @media (max-width: 767px) { footer { margin-bottom: -90px; padding-bottom: 90px; } }
   /* Sayfanın sonunda dev marka adı. Süs olduğu için CSS ile yazılır, ekran okuyucuya bir kez de logoda okunur. */
   footer { overflow: clip; }
-  footer::after { content: 'Gamzeli Klinik' / ''; display: block; margin: 10px 0 -0.16em; font: 700 14.6vw / 1 var(--font-baslik); letter-spacing: -0.055em; text-align: center; white-space: nowrap; color: #44305c; }
+  footer::after { content: 'Gamzeli Klinik' / ''; display: block; margin: 10px 0 -0.16em; font: 700 14.6vw / 1 var(--font-baslik); letter-spacing: -0.055em; text-align: center; white-space: nowrap; color: var(--koyu-iz); }
   @media (min-width: 768px) {
     footer { margin-top: var(--b5); }
     .ust { grid-template-columns: repeat(12, 1fr); padding-block: 56px 30px; }

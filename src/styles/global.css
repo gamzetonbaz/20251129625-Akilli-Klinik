@@ -120,7 +120,7 @@ html:not([data-oturum]) [data-goster]:not([data-goster~='misafir']),
 
 /* Stil rehberindeki metin kutusu, açılır liste ve hata durumu */
 .alan { display: grid; gap: 5px; align-content: start; }
-.alan > label { font-weight: 600; font-size: 15px; line-height: 22px; }
+.alan > label { font-weight: 600; font-size: var(--yazi-2); line-height: 22px; }
 .kutu {
   width: 100%;
   min-height: 54px;
@@ -128,7 +128,7 @@ html:not([data-oturum]) [data-goster]:not([data-goster~='misafir']),
   border: 1.5px solid var(--kenarlik);
   border-radius: var(--kose);
   background: var(--beyaz);
-  font-size: 16.5px;
+  font-size: var(--yazi-3);
   line-height: 24px;
 }
 textarea.kutu { min-height: 150px; resize: vertical; }
@@ -141,11 +141,11 @@ select.kutu {
 .kutu:hover { border-color: var(--erik); }
 .kutu:focus { outline: none; border-color: var(--erik); box-shadow: inset 0 0 0 1px var(--erik); }
 .kutu[aria-invalid='true'] { border-color: var(--kirmizi); box-shadow: inset 0 0 0 1px var(--kirmizi); }
-.hata { color: var(--kirmizi); font-weight: 600; font-size: 14px; line-height: 20px; }
+.hata { color: var(--kirmizi); font-weight: 600; font-size: var(--yazi-1); line-height: 20px; }
 .hata:empty { display: none; }
 
 /* Onay kutusu ve seçenek */
-.onay { display: flex; align-items: center; gap: 15px; min-height: 44px; cursor: pointer; font-size: 16.5px; line-height: 24px; }
+.onay { display: flex; align-items: center; gap: 15px; min-height: 44px; cursor: pointer; font-size: var(--yazi-3); line-height: 24px; }
 .onay a { text-decoration: underline; text-underline-offset: 3px; }
 .onay input[type='checkbox']:not([role='switch']) {
   appearance: none;
@@ -193,12 +193,12 @@ select.kutu {
 }
 
 /* Saat kutusu: boş, seçili, dolu */
-.saat { display: grid; place-items: center; width: 100%; min-height: 46px; padding: 0; border: 1.5px solid var(--kenarlik); border-radius: var(--kose-kucuk); background: var(--beyaz); font: 600 16px / 23px var(--font-metin); color: var(--metin); transition: background var(--gecis), border-color var(--gecis); }
+.saat { display: grid; place-items: center; width: 100%; min-height: 46px; padding: 0; border: 1.5px solid var(--kenarlik); border-radius: var(--kose-kucuk); background: var(--beyaz); font: 600 var(--yazi-3) / 23px var(--font-metin); color: var(--metin); transition: background var(--gecis), border-color var(--gecis); }
 .saat:hover { border-color: var(--erik); background: var(--acik-mor); }
 .saat[aria-pressed='true'] { border-color: var(--seftali); background: var(--seftali); }
 .saat:disabled { border-color: var(--pasif-zemin); background: var(--pasif-zemin); color: var(--pasif-yazi); cursor: not-allowed; }
 /* Çip */
-.cip { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 17px; border: 1.5px solid var(--kenarlik); border-radius: var(--kose-tam); background: var(--beyaz); font: 600 15.5px / 22px var(--font-metin); color: var(--metin); transition: background var(--gecis), border-color var(--gecis); }
+.cip { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 17px; border: 1.5px solid var(--kenarlik); border-radius: var(--kose-tam); background: var(--beyaz); font: 600 var(--yazi-2) / 22px var(--font-metin); color: var(--metin); transition: background var(--gecis), border-color var(--gecis); }
 .cip:hover { border-color: var(--erik); background: var(--acik-mor); }
 .cip[aria-pressed='true'] { border-color: var(--erik); background: var(--erik); color: var(--beyaz); }
 .cipler { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -223,7 +223,7 @@ select.kutu {
 }
 
 /* Randevu durumu */
-.durum { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: var(--kose-tam); background: var(--acik-seftali); font-weight: 600; font-size: 14px; line-height: 20px; color: var(--metin); white-space: nowrap; }
+.durum { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: var(--kose-tam); background: var(--acik-seftali); font-weight: 600; font-size: var(--yazi-1); line-height: 20px; color: var(--metin); white-space: nowrap; }
 .durum::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-.durum[data-durum='onayli'] { background: var(--yesil-zemin); color: #17654b; }
+.durum[data-durum='onayli'] { background: var(--yesil-zemin); color: var(--yesil-koyu); }
 .durum[data-durum='iptal'] { background: var(--pasif-zemin); color: var(--metin); }

@@ -191,7 +191,7 @@ const durak = (no: number) => ({ no, saat: a.anlar[no][0], gorsel: gorsel(no ===
   .gun { isolation: isolate; margin-top: calc(-1 * var(--ust-yuk)); overflow-x: clip; }
   :global(main:has(.gun) + footer) { margin-top: 0; }
   .bolum { position: relative; padding-block: 72px 100px; color: var(--metin); }
-  .bolum::before { content: ''; position: absolute; z-index: -2; inset: 0 0 -40px; border-radius: 40px 40px 0 0; background: var(--gok); }
+  .bolum::before { content: ''; position: absolute; z-index: -2; inset: 0 0 -40px; border-radius: var(--kose-dev) var(--kose-dev) 0 0; background: var(--gok); }
   .hero { --gok: var(--seftali); padding-top: calc(var(--ust-yuk) + 20px); }
   .hero::before { border-radius: 0; }
   .saatler { --gok: var(--zemin); }
@@ -203,11 +203,11 @@ const durak = (no: number) => ({ no, saat: a.anlar[no][0], gorsel: gorsel(no ===
   .sonuclar, .yakin { color: var(--beyaz); }
   .ic { width: min(100% - 2 * var(--kenar), var(--icerik)); margin-inline: auto; }
 
-  .an { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; margin-bottom: 14px; font-weight: 600; font-size: 17px; line-height: 26px; }
-  .an b { font: 700 24px / 30px var(--font-baslik); font-variant-numeric: tabular-nums; }
-  .bolum h2 { max-width: 13em; font-size: clamp(36px, 5.2vw, 76px); line-height: 1.02; letter-spacing: -0.03em; }
+  .an { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; margin-bottom: 14px; font-weight: 600; font-size: var(--yazi-4); line-height: 26px; }
+  .an b { font: 700 var(--yazi-6) / 30px var(--font-baslik); font-variant-numeric: tabular-nums; }
+  .bolum h2 { max-width: 13em; font-size: var(--dev-3); line-height: 1.02; letter-spacing: -0.03em; }
   .koyu h2 { color: var(--beyaz); }
-  .giris { max-width: 26em; margin-top: 18px; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.5; }
+  .giris { max-width: 26em; margin-top: 18px; font-size: var(--giris); line-height: 1.5; }
   :global(.durak) { width: min(100%, 400px); margin-inline: auto; }
 
   /* 08.00 */
@@ -217,7 +217,7 @@ const durak = (no: number) => ({ no, saat: a.anlar[no][0], gorsel: gorsel(no ===
   .slaytlar { display: grid; }
   .slayt { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 300ms ease, visibility 0s 300ms; }
   .slayt[data-aktif] { opacity: 1; visibility: visible; transition: opacity 300ms ease 100ms; }
-  .hero-metin { max-width: 24em; margin-top: 14px; font-size: 18px; line-height: 27px; }
+  .hero-metin { max-width: 24em; margin-top: 14px; font-size: var(--yazi-4); line-height: 27px; }
   /* Doktor saatin önünde durur, alt kenarı kartın (geniş ekranda menünün) arkasında kalır. Saatin yeri başına göre verilir. */
   .hekimler { --boy: min(50svh, 116vw); position: relative; width: calc(var(--boy) * 0.8); height: var(--boy); margin: 18px calc(50% - 50vw) 0 auto; }
   .hekimler :global(.durak) { position: absolute; top: 26%; left: 47%; width: 88%; max-width: none; margin: 0; translate: -50% -50%; }
@@ -226,41 +226,41 @@ const durak = (no: number) => ({ no, saat: a.anlar[no][0], gorsel: gorsel(no ===
   .dev, .en-yakin, .hero-alt, .kisayollar, .yaklasan { position: relative; z-index: 1; }
   .hero-buton { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
   @media (max-width: 767px) { .hero-buton { gap: 10px; } .hero-buton :global(.buton) { padding-inline: 16px; } }
-  .guven { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 600; font-size: 16px; line-height: 24px; }
+  .guven { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 600; font-size: var(--yazi-2); line-height: 24px; }
   .guven :global(svg) { flex: none; }
   .noktalar { display: flex; margin: 6px 0 0 -8px; }
   .noktalar button { display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 4px; border: 0; background: none; }
-  .noktalar span { width: 10px; height: 10px; border-radius: 5px; background: #8a5a6b; transition: width var(--gecis), background var(--gecis); }
+  .noktalar span { width: 10px; height: 10px; border-radius: 5px; background: var(--nokta); transition: width var(--gecis), background var(--gecis); }
   .noktalar button:hover span { background: var(--erik); }
   .noktalar [aria-current] span { width: 36px; background: var(--erik); }
   .en-yakin { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: var(--kose-kart); background: var(--beyaz); }
-  .en-yakin > span:last-child { display: grid; font-size: 15px; line-height: 22px; color: var(--gri); }
-  .en-yakin small { font-size: 14.5px; line-height: 21px; }
+  .en-yakin > span:last-child { display: grid; font-size: var(--yazi-2); line-height: 22px; color: var(--gri); }
+  .en-yakin small { font-size: var(--yazi-1); line-height: 21px; }
   .en-yakin strong span { display: inline-block; }
   .en-yakin strong span::first-letter { text-transform: uppercase; }
-  .en-yakin strong { font: 700 20px / 29px var(--font-baslik); color: var(--metin); }
+  .en-yakin strong { font: 700 var(--yazi-5) / 29px var(--font-baslik); color: var(--metin); }
 
-  .yaklasan { margin-top: 14px; padding: 20px 22px 22px; border-radius: 26px; background: var(--erik); color: var(--beyaz); }
-  .yaklasan h2 { margin-bottom: 10px; font-size: 26px; line-height: 32px; letter-spacing: -0.01em; }
-  .yaklasan-not { font-size: 15.5px; line-height: 23px; }
-  .yaklasan-gun { font: 700 20px / 29px var(--font-baslik); }
+  .yaklasan { margin-top: 14px; padding: 20px 22px 22px; border-radius: var(--kose-panel); background: var(--erik); color: var(--beyaz); }
+  .yaklasan h2 { margin-bottom: 10px; font-size: var(--yazi-7); line-height: 32px; letter-spacing: -0.01em; }
+  .yaklasan-not { font-size: var(--yazi-2); line-height: 23px; }
+  .yaklasan-gun { font: 700 var(--yazi-5) / 29px var(--font-baslik); }
   .yaklasan-islem { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; padding-right: 8px; }
   .yaklasan :global(.buton) { min-height: 48px; padding: 9px 26px; }
 
   .kisayollar { margin-top: 14px; }
   .kisayollar ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .kisayollar a { display: flex; align-items: center; gap: 10px; min-height: 76px; padding: 12px; border-radius: 20px; background-color: var(--erik); color: var(--beyaz); transition: background-color var(--gecis); }
+  .kisayollar a { display: flex; align-items: center; gap: 10px; min-height: 76px; padding: 12px; border-radius: var(--kose-kart); background-color: var(--erik); color: var(--beyaz); transition: background-color var(--gecis); }
   .kisayollar a:hover { background-color: var(--erik-acik); }
   .kisayollar a > :global(.kare) { --boy: 44px !important; }
   .kisayollar a > :global(.kare svg) { width: 21px; height: 21px; }
-  .kisayollar strong { display: block; font-weight: 600; font-size: 15px; line-height: 19px; }
-  .kisayollar small { display: none; font-size: 15px; line-height: 21px; }
+  .kisayollar strong { display: block; font-weight: 600; font-size: var(--yazi-2); line-height: 19px; }
+  .kisayollar small { display: none; font-size: var(--yazi-2); line-height: 21px; }
   @media (max-width: 359px) { .kisayollar a { flex-direction: column; align-items: flex-start; } }
 
   /* 09.30 */
   .saatler-ust :global(.durak) { width: 260px; margin-top: 8px; }
   .suz { display: grid; gap: 8px; margin-block: 20px 18px; }
-  .tum { display: flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; font-size: 17px; }
+  .tum { display: flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; font-size: var(--yazi-4); }
   .tum :global(svg) { transition: transform var(--gecis); }
   .tum:hover { text-decoration: underline; text-underline-offset: 4px; }
   .tum:hover :global(svg) { transform: translateX(4px); }
@@ -282,35 +282,35 @@ const durak = (no: number) => ({ no, saat: a.anlar[no][0], gorsel: gorsel(no ===
 
   /* 11.00: BransOneri bileşeni burada panelsiz, tam genişlikte durur */
   .gun .oneri-bolum :global(.oneri) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; min-height: 0; padding: 0; background: none; }
-  .gun .oneri-bolum :global(.oneri h2) { max-width: 11em; font-size: clamp(36px, 4.9vw, 76px); line-height: 1.04; }
+  .gun .oneri-bolum :global(.oneri h2) { max-width: 11em; font-size: var(--dev-3); line-height: 1.04; }
   .gun .oneri-bolum :global(.oneri form) { padding: 0; }
 
   /* 14.30 */
   .gorus ol { margin-block: 28px; }
   .gorus li { display: flex; gap: 18px; padding-block: 16px; border-top: 2px solid var(--erik); }
-  .gorus li > span { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--erik); font: 700 20px / 29px var(--font-baslik); color: var(--beyaz); }
+  .gorus li > span { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--erik); font: 700 var(--yazi-5) / 29px var(--font-baslik); color: var(--beyaz); }
   .gorus h3 { font-size: clamp(21px, 2vw, 28px); line-height: 1.25; }
-  .gorus li p { margin-top: 4px; font-size: 17px; line-height: 26px; }
+  .gorus li p { margin-top: 4px; font-size: var(--yazi-4); line-height: 26px; }
 
   /* 18.00 */
   .tahlil { max-width: 420px; margin-block: 28px; padding: 20px 24px; border-radius: var(--kose-kart); background: var(--beyaz); color: var(--metin); }
-  .tahlil h3 { font-size: 20px; line-height: 28px; color: var(--metin); }
-  .tarih { font-size: 14.5px; line-height: 21px; color: var(--gri); }
+  .tahlil h3 { font-size: var(--yazi-5); line-height: 28px; color: var(--metin); }
+  .tarih { font-size: var(--yazi-1); line-height: 21px; color: var(--gri); }
   .tahlil dl { margin-top: 10px; }
-  .tahlil dl div { display: flex; justify-content: space-between; padding-block: 11px; border-top: 1px solid var(--cizgi); font-size: 16px; line-height: 23px; }
+  .tahlil dl div { display: flex; justify-content: space-between; padding-block: 11px; border-top: 1px solid var(--cizgi); font-size: var(--yazi-3); line-height: 23px; }
   .tahlil dt { color: var(--gri); }
   .tahlil dd { font-weight: 600; }
-  .rozet { display: inline-block; margin-top: 6px; padding: 5px 21px; border-radius: var(--kose-tam); background: var(--yesil-zemin); font-weight: 600; font-size: 14px; line-height: 20px; color: #17654b; }
+  .rozet { display: inline-block; margin-top: 6px; padding: 5px 21px; border-radius: var(--kose-tam); background: var(--yesil-zemin); font-weight: 600; font-size: var(--yazi-1); line-height: 20px; color: var(--yesil-koyu); }
 
   /* 20.00 */
   .yakin :global(.buton) { margin-top: 28px; }
 
   @media (min-width: 768px) {
     .bolum { padding-block: 110px 150px; }
-    .bolum::before { border-radius: 64px 64px 0 0; inset-block-end: -64px; }
+    .bolum::before { border-radius: var(--kose-dev) var(--kose-dev) 0 0; inset-block-end: -64px; }
     .hero::before { border-radius: 0; }
-    .an { font-size: 19px; }
-    .an b { font-size: 30px; line-height: 36px; }
+    .an { font-size: var(--yazi-5); }
+    .an b { font-size: var(--yazi-7); line-height: 36px; }
     .yaklasan { display: none; }
     .hekimler { --boy: min(62svh, 90vw); margin-top: 0; }
     .dev { font-size: min(12.2vw, 14svh); }
@@ -338,7 +338,7 @@ const durak = (no: number) => ({ no, saat: a.anlar[no][0], gorsel: gorsel(no ===
     .dev { font-size: min(8.2vw, 18svh, 136px); }
     :global([lang='en']) .dev { font-size: min(7.8vw, 17svh, 128px); }
     .slaytlar { margin-top: auto; }
-    .hero-metin { position: absolute; top: 58px; max-width: 21em; margin: 0; font-size: 21px; line-height: 32px; }
+    .hero-metin { position: absolute; top: 58px; max-width: 21em; margin: 0; font-size: var(--yazi-5); line-height: 32px; }
     .hero-alt { margin-top: 26px; }
     .hero-buton { margin: 0; }
     .noktalar { margin: 6px 0 0 -4px; }
@@ -347,7 +347,7 @@ const durak = (no: number) => ({ no, saat: a.anlar[no][0], gorsel: gorsel(no ===
   @media (min-width: 1200px) {
     .kisayollar a > :global(.kare) { --boy: 56px !important; }
     .kisayollar a > :global(.kare svg) { width: 28px; height: 28px; }
-    .kisayollar strong { font-size: 19px; line-height: 26px; }
+    .kisayollar strong { font-size: var(--yazi-5); line-height: 26px; }
     .kisayollar small { display: block; }
     .saatler-ust { grid-template-columns: 1fr 400px; }
     .iki { min-height: 82svh; grid-template-columns: 1fr min(44vw, 520px); gap: 60px; }

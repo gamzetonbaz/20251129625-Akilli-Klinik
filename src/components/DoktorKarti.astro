@@ -24,27 +24,27 @@ const { sira, saatler } = d.ilk;
   ))}</ul>
 </article>
 <style>
-  .kart { position: relative; container-type: inline-size; padding: 10px 10px 14px; border: 1.5px solid var(--cizgi); border-radius: 30px; background-color: var(--beyaz); }
+  .kart { position: relative; container-type: inline-size; padding: 10px 10px 14px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-panel); background-color: var(--beyaz); }
   .kart:hover { border-color: var(--erik); }
   .kart:hover :global(.portre img), .kart:focus-within :global(.portre img) { transform: scale(1.05); }
   .ust, .gun, ul { margin-inline: 8px; }
   .ust { margin-top: 14px; }
-  .ad { font-size: 25px; line-height: 30px; letter-spacing: -0.02em; color: var(--erik); }
+  .ad { font-size: var(--yazi-6); line-height: 30px; letter-spacing: -0.02em; color: var(--erik); }
   /* Bağlantının dokunma alanı portreyi de kaplar */
   .ad a { display: block; margin-block: -12px; padding-block: 12px; }
-  .ad a::before { content: ''; position: absolute; inset: 0 0 auto; aspect-ratio: 4 / 5; border-radius: 30px; }
+  .ad a::before { content: ''; position: absolute; inset: 0 0 auto; aspect-ratio: 4 / 5; border-radius: var(--kose-panel); }
   .ad a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .brans { font-size: 17px; line-height: 25px; color: var(--metin); }
-  .tur { display: flex; align-items: center; gap: 5px; margin-top: 2px; font-weight: 600; font-size: 14px; line-height: 20px; color: var(--yesil); }
-  .gun { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--cizgi); font-weight: 600; font-size: 15px; line-height: 22px; }
+  .brans { font-size: var(--yazi-4); line-height: 25px; color: var(--metin); }
+  .tur { display: flex; align-items: center; gap: 5px; margin-top: 2px; font-weight: 600; font-size: var(--yazi-1); line-height: 20px; color: var(--yesil); }
+  .gun { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--cizgi); font-weight: 600; font-size: var(--yazi-2); line-height: 22px; }
   ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
   /* Dar kart (telefonda ikili dizilim): yalnızca ilk boş saat */
   @container (max-width: 240px) {
     .ust, .gun, ul { margin-inline: 4px; }
-    .ad { font-size: 18px; line-height: 23px; }
-    .brans { font-size: 14.5px; line-height: 21px; }
+    .ad { font-size: var(--yazi-4); line-height: 23px; }
+    .brans { font-size: var(--yazi-1); line-height: 21px; }
     .tur, li:nth-child(n + 2) { display: none; }
-    .gun { margin-top: 8px; padding-top: 8px; font-size: 14px; line-height: 19px; }
+    .gun { margin-top: 8px; padding-top: 8px; font-size: var(--yazi-1); line-height: 19px; }
     ul { grid-template-columns: 1fr; }
   }
 </style>

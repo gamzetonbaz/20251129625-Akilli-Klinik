@@ -64,23 +64,23 @@ const veri = { dil, hata: m.hata, t, hesap: yol('hesap', dil), yonetim: yol('yon
 <style>
   .izgara { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .kart { padding: 20px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-panel); background: var(--beyaz); }
-  .secim { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 24px; padding: 5px; border-radius: 18px; background: var(--acik-mor); }
+  .secim { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 24px; padding: 5px; border-radius: var(--kose-kart); background: var(--acik-mor); }
   .secim button { min-height: 48px; padding: 0 12px; border: 0; border-radius: var(--kose); background: none; font-weight: 600; color: var(--erik); transition: background var(--gecis); }
   .secim button:hover { background: var(--cizgi); }
   .secim button[aria-pressed='true'] { background: var(--erik); color: var(--beyaz); }
-  .bekleyen { margin-bottom: 20px; padding: 14px 18px; border-radius: 18px; background: var(--yesil-zemin); font-weight: 600; }
+  .bekleyen { margin-bottom: 20px; padding: 14px 18px; border-radius: var(--kose-kart); background: var(--yesil-zemin); font-weight: 600; }
   form { display: grid; gap: 16px; }
-  .not { font-size: 14px; line-height: 20px; color: var(--gri); }
+  .not { font-size: var(--yazi-1); line-height: 20px; color: var(--gri); }
   .ornek { padding: 26px 24px; border-radius: var(--kose-panel); background: var(--erik); color: var(--beyaz); }
-  .ornek h2, .nerede h2 { font-size: 24px; line-height: 30px; }
+  .ornek h2, .nerede h2 { font-size: var(--yazi-6); line-height: 30px; }
   .ornek h2, .ornek h3 { color: var(--beyaz); }
   .ornek h2 + p { margin-top: 6px; }
   .ornek ul { display: grid; gap: 12px; margin-top: 18px; }
-  .ornek li { display: grid; gap: 4px; padding: 18px; border-radius: 22px; background: var(--erik-acik); }
-  .ornek h3 { font-size: 19px; line-height: 27px; }
-  .ornek li p { font-size: 15.5px; line-height: 23px; overflow-wrap: anywhere; }
+  .ornek li { display: grid; gap: 4px; padding: 18px; border-radius: var(--kose-kart); background: var(--erik-acik); }
+  .ornek h3 { font-size: var(--yazi-5); line-height: 27px; }
+  .ornek li p { font-size: var(--yazi-2); line-height: 23px; overflow-wrap: anywhere; }
   .ornek li :global(.buton) { margin-top: 10px; padding-inline: 16px; }
-  .nerede { margin-top: 20px; padding: 24px 24px 26px; border-radius: 28px; background: var(--acik-seftali); font-size: 16px; line-height: 25px; }
+  .nerede { margin-top: 20px; padding: 24px 24px 26px; border-radius: var(--kose-panel); background: var(--acik-seftali); font-size: var(--yazi-3); line-height: 25px; }
   .nerede h2 { margin-bottom: 8px; color: var(--metin); }
   @media (prefers-reduced-motion: no-preference) {
     form { animation: form-gel 420ms cubic-bezier(0.16, 1, 0.3, 1); }

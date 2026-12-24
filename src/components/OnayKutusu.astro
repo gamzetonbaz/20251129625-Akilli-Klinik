@@ -10,9 +10,9 @@ interface Props { vazgec: string }
   </form>
 </dialog>
 <style>
-  .kutu-sor { width: min(440px, 100% - 32px); padding: 28px; border: 0; border-radius: 32px; background: var(--beyaz); color: var(--metin); }
+  .kutu-sor { width: min(440px, 100% - 32px); padding: 28px; border: 0; border-radius: var(--kose-panel); background: var(--beyaz); color: var(--metin); }
   .kutu-sor::backdrop { background: rgb(42 27 61 / 0.55); }
-  h2 { font-size: 26px; line-height: 31px; }
+  h2 { font-size: var(--yazi-7); line-height: 31px; }
   p { margin-top: 10px; }
   div { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
   div :global(.buton) { padding-inline: 12px; }

@@ -1,4 +1,5 @@
-/* Stil rehberi (stil_rehberi.psd). Renk, yazı, boşluk ve köşe değerleri yalnızca burada tanımlanır. */
+/* Stil rehberi (stil_rehberi.psd). Renkler, yazı ölçüleri ve köşeler burada tanımlanır, bileşenler değişkenleri kullanır.
+   Yalnızca ekrana göre büyüyen tek seferlik dev rakam ve başlıklar kendi dosyasındadır (örneğin ana sayfanın açılışı). */
 :root {
   /* Ana */
   --erik: #4a2c6d;
@@ -15,6 +16,7 @@
   --beyaz: #ffffff;
   /* Durum */
   --yesil: #1f7a5c;
+  --yesil-koyu: #17654b;
   --yesil-zemin: #dcf0e7;
   --kirmizi: #b23a2e;
   /* PSD katmanlarından: form kenarlığı ve pasif durum */
@@ -24,6 +26,12 @@
   --erik-acik: #5f4084;
   /* Ana sayfada öğleden sonranın rengi: açık mor ile çizgi renginin arası */
   --gun-mor: #dccfe6;
+
+  /* Koyu alt bilgide yazı, çizgi ve dev marka adı; açılıştaki slayt noktası */
+  --koyu-yazi: #e4dcea;
+  --koyu-cizgi: #534465;
+  --koyu-iz: #44305c;
+  --nokta: #8a5a6b;
 
   --font-baslik: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif;
   --font-metin: 'Figtree', 'Segoe UI', sans-serif;
@@ -42,6 +50,22 @@
   --kucuk: 14px;
   --kucuk-satir: 21px;
 
+  /* Bileşen yazıları: yedi basamak */
+  --yazi-1: 14px;
+  --yazi-2: 15.5px;
+  --yazi-3: 16.5px;
+  --yazi-4: 17.5px;
+  --yazi-5: 20px;
+  --yazi-6: 24px;
+  --yazi-7: 28px;
+  /* Bölüm başlıkları: ekranla birlikte büyür */
+  --dev-1: clamp(28px, 4vw, 44px);
+  --dev-2: clamp(32px, 5vw, 56px);
+  --dev-3: clamp(36px, 5.2vw, 76px);
+  --dev-4: clamp(33px, 7.4vw, 104px);
+  /* Başlık altındaki giriş cümlesi */
+  --giris: clamp(16px, 1.5vw, 20px);
+
   /* Boşluk adımları: 8, 16, 24, 48, 90 */
   --b1: 8px;
   --b2: 16px;
@@ -54,6 +78,7 @@
   --kose: 14px;
   --kose-kart: 22px;
   --kose-panel: 32px;
+  --kose-dev: 56px;
   --kose-tam: 999px;
 
   /* Grid: mobilde 20 px kenar, masaüstünde 12 kolon x 65 px, 30 px ara, 1110 px içerik */

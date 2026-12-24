@@ -34,25 +34,25 @@ const t = metin(dil).branslar;
 <style>
   ul { display: grid; gap: 14px; margin-bottom: var(--b4); }
   /* Telefonda nesne solda, geniş ekranda kartın üstünde */
-  li { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; padding: 12px 16px 16px; border: 2px solid transparent; border-radius: 30px; background: radial-gradient(90% 80% at 30% 20%, color-mix(in srgb, var(--renk), white 55%), var(--renk)); }
+  li { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; padding: 12px 16px 16px; border: 2px solid transparent; border-radius: var(--kose-panel); background: radial-gradient(90% 80% at 30% 20%, color-mix(in srgb, var(--renk), white 55%), var(--renk)); }
   li:hover, li:target { border-color: var(--erik); }
   li > :global(.nesne) { --boy: 112px !important; }
   .yazi { grid-column: 2 / 4; }
-  h2 { font-size: 23px; line-height: 28px; letter-spacing: -0.02em; }
-  li p { font-size: 15.5px; line-height: 22px; color: var(--metin); }
-  .doktor { grid-column: 1 / 3; display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 48px; font-weight: 600; font-size: 15.5px; line-height: 20px; }
+  h2 { font-size: var(--yazi-6); line-height: 28px; letter-spacing: -0.02em; }
+  li p { font-size: var(--yazi-2); line-height: 22px; color: var(--metin); }
+  .doktor { grid-column: 1 / 3; display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 48px; font-weight: 600; font-size: var(--yazi-2); line-height: 20px; }
   .doktor :global(img) { flex: none; width: 40px; height: 40px; border: 2px solid var(--beyaz); border-radius: 50%; }
   .doktor:hover span { text-decoration: underline; text-underline-offset: 4px; }
-  .al { display: grid; place-items: center; min-height: 44px; padding: 8px 14px; border-radius: var(--kose); background: var(--erik); font-weight: 600; font-size: 15px; line-height: 22px; color: var(--beyaz); transition: background var(--gecis); }
+  .al { display: grid; place-items: center; min-height: 44px; padding: 8px 14px; border-radius: var(--kose); background: var(--erik); font-weight: 600; font-size: var(--yazi-2); line-height: 22px; color: var(--beyaz); transition: background var(--gecis); }
   .al:hover { background: var(--koyu-erik); }
   @media (max-width: 389px) { li { grid-template-columns: 84px minmax(0, 1fr) auto; } li > :global(.nesne) { --boy: 84px !important } }
   @media (min-width: 768px) {
     ul { grid-template-columns: 1fr 1fr; gap: 20px; }
-    li { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; gap: 14px 12px; padding: 18px 26px 24px; border-radius: 40px; }
+    li { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; gap: 14px 12px; padding: 18px 26px 24px; border-radius: var(--kose-dev); }
     li > :global(.nesne) { --boy: 240px !important; grid-area: 1 / 1 / 2 / 3; justify-self: center; }
     .yazi { grid-column: 1 / 3; align-self: start; }
     h2 { font-size: 32px; line-height: 36px; }
-    li p { margin-top: 4px; font-size: 17px; line-height: 25px; }
+    li p { margin-top: 4px; font-size: var(--yazi-4); line-height: 25px; }
     .doktor { grid-column: 1; }
     .doktor :global(img) { width: 48px; height: 48px; }
   }

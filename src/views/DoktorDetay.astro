@@ -64,7 +64,7 @@ const sema = [
           <div class="kimin">
             <IkonKare ad="kisi" acik boyut={44} />
             <label for="kimin">{t.kimin}</label>
-            <select id="kimin">{t.kisiler.map(([deger, ad, ornek]) => <option value={deger} selected={deger === (d.brans === 'cocuk' ? 'cocuk' : 'kendim')} data-ben={deger === 'kendim' ? t.kendimAdli : undefined} data-ornek={ornek || undefined}>{ad}</option>)}</select>
+            <select id="kimin">{t.kisiler.map(([deger, ad, ornek]) => <option value={deger} selected={deger === (d.brans === 'cocuk' ? 'cocuk' : 'kendim')} data-ben={deger === 'kendim' ? t.kendimAdli : undefined} data-ornek-kisi={ornek || undefined}>{ad}</option>)}</select>
             <Icon ad="asagi" />
           </div>
           <p class="kisa-not">{t.hatirlatKisa}</p>
@@ -92,14 +92,14 @@ const sema = [
   .kim { padding-top: 5px; margin-bottom: -5px; }
   /* Doktorun rengindeki bant fotoğrafın ve randevu kartının arkasından geçer */
   .doktor { position: relative; isolation: isolate; }
-  .doktor::before { content: ''; position: absolute; z-index: -1; top: calc(-1 * var(--ust-yuk) - 20px); left: calc(50% - 50vw); width: 100vw; height: calc(var(--ust-yuk) + 196px); border-radius: 0 0 36px 36px; background: var(--renk); }
+  .doktor::before { content: ''; position: absolute; z-index: -1; top: calc(-1 * var(--ust-yuk) - 20px); left: calc(50% - 50vw); width: 100vw; height: calc(var(--ust-yuk) + 196px); border-radius: 0 0 var(--kose-panel) var(--kose-panel); background: var(--renk); }
   .foto-kutu { position: relative; flex: none; align-self: flex-start; width: 150px; }
   .foto-kutu :global(.portre) { border: 4px solid var(--beyaz); }
   .brans-nesne { display: none; }
-  h1 { font-size: 23px; line-height: 31px; }
-  .unvan { font-size: 16px; line-height: 23px; }
+  h1 { font-size: var(--yazi-6); line-height: 31px; }
+  .unvan { font-size: var(--yazi-3); line-height: 23px; }
   .kim ul { margin-top: 5px; }
-  .kim li { display: flex; align-items: center; gap: 6px; font-size: 15px; line-height: 25px; }
+  .kim li { display: flex; align-items: center; gap: 6px; font-size: var(--yazi-2); line-height: 25px; }
   .kim li :global(svg) { flex: none; width: 20px; height: 20px; color: var(--erik); }
   .kim ul { display: flex; flex-direction: column; }
   .kim .b0 { order: 1; }
@@ -107,42 +107,42 @@ const sema = [
 
   .randevu > h2 { display: none; }
   .randevu :global(.takvim) { margin-top: 18px; }
-  .kimin { position: relative; display: grid; grid-template-columns: 44px 1fr 24px; column-gap: 14px; align-items: center; margin-top: 26px; padding: 9px 11px; border: 1.5px solid var(--cizgi); border-radius: 20px; background: var(--beyaz); }
+  .kimin { position: relative; display: grid; grid-template-columns: 44px 1fr 24px; column-gap: 14px; align-items: center; margin-top: 26px; padding: 9px 11px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-kart); background: var(--beyaz); }
   .kimin:hover, .kimin:focus-within { border-color: var(--erik); }
   .kimin > :global(.kare) { grid-area: 1 / 1 / 3; }
-  .kimin label { grid-area: 1 / 2; pointer-events: none; font-size: 14px; line-height: 20px; color: var(--gri); }
+  .kimin label { grid-area: 1 / 2; pointer-events: none; font-size: var(--yazi-1); line-height: 20px; color: var(--gri); }
   /* Seçim kutusu kartın tamamını kaplar, kartın her yerine dokunulabilir */
-  .kimin select { grid-area: 1 / 1 / 3 / 4; appearance: none; align-self: stretch; width: auto; height: auto; min-height: 0; margin: -9px -11px; padding: 29px 46px 9px 69px; border: 0; border-radius: 20px; background: none; font-weight: 600; font-size: 16.5px; line-height: 24px; outline: none; cursor: pointer; }
+  .kimin select { grid-area: 1 / 1 / 3 / 4; appearance: none; align-self: stretch; width: auto; height: auto; min-height: 0; margin: -9px -11px; padding: 29px 46px 9px 69px; border: 0; border-radius: var(--kose-kart); background: none; font-weight: 600; font-size: var(--yazi-3); line-height: 24px; outline: none; cursor: pointer; }
   .kimin:has(select:focus-visible) { outline: 3px solid var(--erik); outline-offset: 3px; }
   .kimin > :global(svg) { grid-area: 1 / 3 / 3; color: var(--erik); pointer-events: none; }
-  .kisa-not { margin-top: 16px; text-align: center; font-size: 15px; line-height: 23px; color: var(--gri); }
+  .kisa-not { margin-top: 16px; text-align: center; font-size: var(--yazi-2); line-height: 23px; color: var(--gri); }
   .onay-cubugu { position: fixed; z-index: 15; inset: auto 0 0; padding: 18px var(--kenar) max(24px, env(safe-area-inset-bottom)); border-top: 1px solid var(--cizgi); background: var(--beyaz); }
   .onay-cubugu :global(.buton) { width: 100%; }
   .not { display: none; }
-  .once { margin-top: 28px; padding: 22px 28px 26px; border-radius: 28px; background: var(--acik-seftali); }
-  .once h2, .diger h2 { font-size: 22px; line-height: 32px; }
+  .once { margin-top: 28px; padding: 22px 28px 26px; border-radius: var(--kose-panel); background: var(--acik-seftali); }
+  .once h2, .diger h2 { font-size: var(--yazi-6); line-height: 32px; }
   .once h2 { color: var(--metin); }
-  .once li { display: flex; align-items: center; gap: 14px; margin-top: 12px; font-size: 16.5px; line-height: 28px; }
+  .once li { display: flex; align-items: center; gap: 14px; margin-top: 12px; font-size: var(--yazi-3); line-height: 28px; }
   .once li :global(svg) { flex: none; color: var(--erik); }
   .diger { margin-top: 28px; }
   .diger h2 { margin-bottom: 14px; }
 
   .ayrinti { display: grid; gap: 36px; margin-top: 12px; }
-  .ayrinti h2 { margin-bottom: 16px; font-size: 24px; line-height: 30px; }
+  .ayrinti h2 { margin-bottom: 16px; font-size: var(--yazi-6); line-height: 30px; }
   .alanlar { display: grid; gap: 12px; }
-  .alanlar li { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 16px; border: 1.5px solid var(--cizgi); border-radius: 16px; background: var(--beyaz); font-weight: 600; font-size: 16.5px; line-height: 24px; }
+  .alanlar li { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 16px; border: 1.5px solid var(--cizgi); border-radius: var(--kose); background: var(--beyaz); font-weight: 600; font-size: var(--yazi-3); line-height: 24px; }
   .alanlar :global(svg) { flex: none; color: var(--yesil); }
   .gecmis li { position: relative; display: grid; padding: 0 0 24px 35px; }
   .gecmis li::before { content: ''; position: absolute; z-index: 1; top: 4px; left: 1px; width: 14px; height: 14px; border: 2px solid var(--erik); border-radius: 50%; background: var(--seftali); }
   .gecmis li::after { content: ''; position: absolute; top: 12px; bottom: -4px; left: 7px; width: 2px; background: var(--kenarlik); }
   .gecmis li:last-child { padding-bottom: 0; }
   .gecmis li:last-child::after { bottom: 14px; }
-  .gecmis span { font-size: 15.5px; line-height: 22px; color: var(--gri); }
-  .gecmis strong { font-weight: 600; font-size: 17.5px; line-height: 26px; }
+  .gecmis span { font-size: var(--yazi-2); line-height: 22px; color: var(--gri); }
+  .gecmis strong { font-weight: 600; font-size: var(--yazi-4); line-height: 26px; }
 
   @media (min-width: 768px) {
     :global(body) { padding-bottom: 0; }
-    .yol { display: block; margin-top: 18px; font-size: 15.5px; line-height: 22px; color: var(--metin); }
+    .yol { display: block; margin-top: 18px; font-size: var(--yazi-2); line-height: 22px; color: var(--metin); }
     .yol ol { display: flex; flex-wrap: wrap; align-items: center; }
     .yol li { display: flex; align-items: center; }
     .yol li + li::before { content: '/'; margin-inline: 7.5px; }
@@ -152,45 +152,45 @@ const sema = [
     .izgara { gap: 40px; margin-top: 14px; }
     .tanitim { gap: 30px; margin: 0; }
     .kim { padding: 0; margin: 0; }
-    .doktor::before { height: calc(var(--ust-yuk) + 350px); border-radius: 0 0 64px 64px; }
+    .doktor::before { height: calc(var(--ust-yuk) + 350px); border-radius: 0 0 var(--kose-dev) var(--kose-dev); }
     .foto-kutu { width: 290px; }
     .foto-kutu :global(.portre) { border-width: 6px; border-radius: var(--kose-panel); }
     /* Branşın 3D nesnesi fotoğrafın alt köşesinden taşar */
     .brans-nesne { position: absolute; right: -14px; bottom: -34px; display: block; }
     h1 { margin-top: 10px; font-size: 54px; line-height: 54px; letter-spacing: -0.035em; }
-    .unvan { margin-top: 7px; font-weight: 600; font-size: 19px; line-height: 28px; }
+    .unvan { margin-top: 7px; font-weight: 600; font-size: var(--yazi-5); line-height: 28px; }
     .kim ul { margin-top: 6px; }
-    .kim li, .kim .b1 { display: flex; gap: 12px; font-size: 17px; line-height: 36px; }
+    .kim li, .kim .b1 { display: flex; gap: 12px; font-size: var(--yazi-4); line-height: 36px; }
     .kim li :global(svg) { width: 22px; height: 22px; }
     .kim .b0 { order: 0; }
     .kim .uzun { display: inline; }
     .kim .kisa { display: none; }
-    .kim .metin { display: block; max-width: 325px; margin-top: 16px; font-size: 17px; line-height: 26px; color: var(--metin); }
+    .kim .metin { display: block; max-width: 325px; margin-top: 16px; font-size: var(--yazi-4); line-height: 26px; color: var(--metin); }
     .randevu { max-width: 445px; padding: 22px 46px 26px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-panel); background: var(--beyaz); }
-    .randevu > h2 { display: block; margin-bottom: 17px; font-size: 28px; line-height: 33px; }
+    .randevu > h2 { display: block; margin-bottom: 17px; font-size: var(--yazi-7); line-height: 33px; }
     .randevu :global(.takvim) { margin-top: 24px; }
     .kimin, .kisa-not { display: none; }
     .onay-cubugu { position: static; margin-top: 28px; padding: 0; border: 0; }
-    .not { display: flex; gap: 10px; max-width: 445px; margin-top: 25px; padding-left: 2px; font-size: 15.5px; line-height: 24px; color: var(--gri); }
+    .not { display: flex; gap: 10px; max-width: 445px; margin-top: 25px; padding-left: 2px; font-size: var(--yazi-2); line-height: 24px; color: var(--gri); }
     .not :global(svg) { flex: none; color: var(--erik); }
     .once { max-width: 445px; margin-top: 42px; padding: 25px 30px 24px; }
     .once h2 { margin-bottom: -3px; }
     .diger { max-width: 350px; }
-    .ayrinti h2 { margin-bottom: 19px; font-size: 30px; line-height: 36px; }
+    .ayrinti h2 { margin-bottom: 19px; font-size: var(--yazi-7); line-height: 36px; }
     .alanlar { grid-template-columns: 1fr 1fr; gap: 14px 15px; }
   }
   /* Tablet: bant bütün tanıtımı kaplar, randevu kartı tam genişliktedir (solda takvim, sağda saatler) */
   @media (min-width: 768px) and (max-width: 1199px) {
     .doktor::before { content: none; }
     .tanitim { position: relative; margin-bottom: 40px; }
-    .tanitim::before { content: ''; position: absolute; z-index: -1; inset: -300px calc(50% - 50vw) -56px; border-radius: 0 0 64px 64px; background: var(--renk); }
+    .tanitim::before { content: ''; position: absolute; z-index: -1; inset: -300px calc(50% - 50vw) -56px; border-radius: 0 0 var(--kose-dev) var(--kose-dev); background: var(--renk); }
     .kim .metin { max-width: 30em; }
     aside { display: grid; grid-template-columns: 1fr 1fr; gap: 40px var(--ara); align-items: start; }
     .randevu, .not { grid-column: 1 / -1; max-width: none; margin: 0; }
     .randevu { padding: 32px 40px 36px; }
     .randevu :global(.takvim) { display: grid; grid-template: auto auto 1fr / 1fr 1fr; column-gap: 56px; }
     .randevu :global(.takvim > *) { grid-column: 1; }
-    .randevu :global(.takvim .gun-ad) { grid-area: 1 / 2; margin: 0; font: 700 18.5px / 27px var(--font-baslik); }
+    .randevu :global(.takvim .gun-ad) { grid-area: 1 / 2; margin: 0; font: 700 var(--yazi-4) / 27px var(--font-baslik); }
     .randevu :global(.takvim .saatler) { grid-area: 2 / 2 / span 2; grid-template-columns: 1fr 1fr; align-content: start; gap: 12px; margin-top: 18px; }
     .not { margin-top: -20px; }
     .once, .diger { max-width: none; margin: 0; }

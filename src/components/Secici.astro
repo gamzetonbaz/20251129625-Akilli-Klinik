@@ -11,10 +11,10 @@ const m = metin(dil).ortak;
   <label><input type="radio" name={ad} value="goruntulu" /><span>{m.goruntulu}</span></label>
 </fieldset>
 <style>
-  .secici { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 100%; padding: 5px; gap: 4px; border-radius: 18px; background: var(--acik-mor); }
+  .secici { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 100%; padding: 5px; gap: 4px; border-radius: var(--kose-kart); background: var(--acik-mor); }
   label { position: relative; cursor: pointer; }
   input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-  span { display: grid; place-items: center; min-height: 44px; border-radius: var(--kose); font-weight: 600; font-size: 16px; line-height: 23px; color: var(--erik); transition: background var(--gecis); }
+  span { display: grid; place-items: center; min-height: 44px; border-radius: var(--kose); font-weight: 600; font-size: var(--yazi-3); line-height: 23px; color: var(--erik); transition: background var(--gecis); }
   label:hover span { background: var(--cizgi); }
   input:checked + span { background: var(--erik); color: var(--beyaz); }
   input:focus-visible + span { outline: 3px solid var(--erik); outline-offset: 3px; }
