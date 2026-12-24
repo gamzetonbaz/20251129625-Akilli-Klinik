@@ -8,15 +8,17 @@ import halka from '../assets/3d/saat-halkasi.png';
 import kalp from '../assets/3d/saat-kalbi.png';
 import { saatAcisi } from '../scripts/randevu-saati';
 import type { Doktor } from '../data/doktorlar';
-interface Props { foto: string | null; harf: string; /** Verilirse fotoğraf ekran okuyucuya bu adla okunur */ ad?: string; /** Boşsa kalp görünmez */ saat?: string; /** Verilirse portresi kadrandan dışarı taşar */ doktor?: Doktor }
-const { foto, harf, ad, saat, doktor } = Astro.props;
+import { metin, type Dil } from '../i18n';
+interface Props { dil: Dil; foto: string | null; harf: string; /** Verilirse fotoğraf ekran okuyucuya bu adla okunur */ ad?: string; /** Boşsa kalp görünmez */ saat?: string; /** Verilirse portresi kadrandan dışarı taşar */ doktor?: Doktor }
+const { dil, foto, harf, ad, saat, doktor } = Astro.props;
 const BOS = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"; // fotoğraf yokken harf görünür
+const m = metin(dil).ortak;
 ---
 <div class="rs" data-rs data-adli={ad !== undefined ? '' : undefined} data-bos={saat ? undefined : ''} style={saat && `--aci:${saatAcisi(saat)}deg`}>
-  <Image src={halka} alt="" widths={[200, 400, 720]} sizes="(min-width: 768px) 360px, 280px" />
+  <Image src={halka} alt={m.saatAlt} widths={[200, 400, 720]} sizes="(min-width: 768px) 360px, 280px" />
   <img class="yuz" src={foto ?? BOS} alt={ad ?? ''} width="240" height="240" data-foto hidden={!foto} />
   <span class="yuz harf" aria-hidden="true" data-harf hidden={!!foto || !!doktor}>{harf}</span>
-  {doktor && <div class="yuz zemin" style={`--renk:var(--${doktor.renk})`}></div><div class="kisi"><Image src={doktor.portre} alt="" widths={[120, 240, 420]} sizes="(min-width: 768px) 210px, 90px" quality={82} loading="eager" /></div>}
+  {doktor && <div class="yuz zemin" style={`--renk:var(--${doktor.renk})`}></div><div class="kisi"><Image src={doktor.portre} alt={`${doktor.ad}, ${m.portre}`} widths={[120, 240, 420]} sizes="(min-width: 768px) 210px, 90px" quality={82} loading="eager" /></div>}
   <Image class="kalp" src={kalp} alt="" width={117} densities={[1, 2]} />
 </div>
 <style>

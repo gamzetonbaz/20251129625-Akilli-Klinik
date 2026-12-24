@@ -27,7 +27,7 @@ const asli = doktorlar.find((d) => d.id === 'asli-koran')!;
 ---
 <Sayfa dil={dil} aktif="sonuclar" baslik={t.baslik} aciklama={t.aciklama}>
   <div class="sarmal">
-    <SayfaUst baslik={t.h1} giris={t.giris} saat="4" renk="erik" />
+    <SayfaUst dil={dil} baslik={t.h1} giris={t.giris} saat="4" renk="erik" />
     <section class="bos" aria-labelledby="bos" data-goster="kendi"><h2 id="bos">{t.bos}</h2><p>{t.bosMetin}</p><Buton href={yol('randevu', dil)}>{m.menu.randevu}</Buton></section>
     <div data-goster="misafir ornek yonetici">
       <p class="ornek-not">{t.ornekNot}</p>
@@ -57,7 +57,7 @@ const asli = doktorlar.find((d) => d.id === 'asli-koran')!;
       </section>
       <div class="iki">
         <section aria-labelledby="receteler"><h2 id="receteler">{t.receteler}</h2><ul>{t.receteListe.map(([tarih, ad, not]) => <li><IkonKare ad="sonuc" acik /><div><strong>{ad}</strong><span>{not}</span><small>{tarih}</small></div></li>)}</ul></section>
-        <section aria-labelledby="gecmis"><h2 id="gecmis">{t.gecmis}</h2><ul>{t.gecmisListe.map(([tarih, ad, not]) => <li><Image src={doktorlar.find((d) => d.ad === ad)!.foto} alt="" width={56} height={56} densities={[1, 2]} /><div><strong>{ad}</strong><span>{not}</span><small>{tarih}</small></div></li>)}</ul></section>
+        <section aria-labelledby="gecmis"><h2 id="gecmis">{t.gecmis}</h2><ul>{t.gecmisListe.map(([tarih, ad, not]) => <li><Image src={doktorlar.find((d) => d.ad === ad)!.foto} alt={`${ad}, ${m.ortak.portre}`} width={56} height={56} densities={[1, 2]} /><div><strong>{ad}</strong><span>{not}</span><small>{tarih}</small></div></li>)}</ul></section>
       </div>
     </div>
   </div>
@@ -98,18 +98,18 @@ const asli = doktorlar.find((d) => d.id === 'asli-koran')!;
   .yorum { position: relative; display: grid; margin-top: 14px; overflow: clip; border-radius: var(--kose-panel); background: var(--erik); color: var(--beyaz); }
   .yorum > div { padding: 28px 24px 8px; }
   .yorum h2 { color: var(--beyaz); }
-  .yorum p { max-width: 32em; margin-block: 14px 22px; font-size: var(--yazi-4); line-height: 28px; }
+  .yorum p { max-width: 32em; margin-block: 14px 22px; font-size: var(--yazi-5); line-height: 28px; }
   .yorum .siradaki { display: flex; align-items: center; gap: 14px; }
   .siradaki span:last-child { display: grid; }
   .siradaki small { font-size: var(--yazi-2); line-height: 22px; }
   .yorum > :global(img) { justify-self: center; width: min(100%, 340px); }
 
   .iki { display: grid; gap: 40px; margin-top: 44px; }
-  .iki h2 { margin-bottom: 10px; font-size: var(--yazi-7); }
+  .iki h2 { margin-bottom: 10px; font-size: var(--yazi-8); }
   .iki li { display: flex; align-items: center; gap: 16px; padding-block: 16px; border-top: 1.5px solid var(--cizgi); }
   .iki li :global(img) { flex: none; width: 56px; height: 56px; border-radius: 50%; }
   .iki li div { display: grid; }
-  .iki strong { font-weight: 600; font-size: var(--yazi-4); }
+  .iki strong { font-weight: 600; font-size: var(--yazi-5); }
   .iki li div > span, .iki small { font-size: var(--yazi-2); line-height: 23px; color: var(--gri); }
   @media (prefers-reduced-motion: no-preference) {
     .js .cubuk span { transition: left 1.1s cubic-bezier(0.16, 1, 0.3, 1) 200ms; }

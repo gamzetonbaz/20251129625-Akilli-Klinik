@@ -14,7 +14,7 @@ const veri = { dil, hata: m.hata, t, hesap: yol('hesap', dil), yonetim: yol('yon
 <Sayfa dil={dil} aktif="giris" baslik={t.baslik} aciklama={t.aciklama}>
   <div class="sarmal" data-giris data-veri={JSON.stringify(veri)}>
     {/* Kayıt formu doldukça kalp saatin çevresinde ilerler, ortada kişinin baş harfleri görünür */}
-    <SayfaUst baslik={t.giris} renk="gun-mor" doktor="melis-arda" />
+    <SayfaUst dil={dil} baslik={t.giris} renk="gun-mor" doktor="melis-arda" />
     <div class="izgara">
       <div class="kart">
         <div class="secim" role="group" aria-label={t.secim}>
@@ -72,7 +72,7 @@ const veri = { dil, hata: m.hata, t, hesap: yol('hesap', dil), yonetim: yol('yon
   form { display: grid; gap: 16px; }
   .not { font-size: var(--yazi-1); line-height: 20px; color: var(--gri); }
   .ornek { padding: 26px 24px; border-radius: var(--kose-panel); background: var(--erik); color: var(--beyaz); }
-  .ornek h2, .nerede h2 { font-size: var(--yazi-6); line-height: 30px; }
+  .ornek h2, .nerede h2 { font-size: var(--yazi-7); line-height: 30px; }
   .ornek h2, .ornek h3 { color: var(--beyaz); }
   .ornek h2 + p { margin-top: 6px; }
   .ornek ul { display: grid; gap: 12px; margin-top: 18px; }

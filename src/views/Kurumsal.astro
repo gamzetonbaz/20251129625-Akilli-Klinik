@@ -14,7 +14,7 @@ const sema = [{ '@type': 'FAQPage', mainEntity: t.sorular.map(([name, text]) => 
 ---
 <Sayfa dil={dil} aktif="kurumsal" baslik={t.baslik} aciklama={t.aciklama} sema={sema}>
   <div class="sarmal kurumsal">
-    <SayfaUst baslik={t.h1} giris={t.giris} sade renk="seftali" />
+    <SayfaUst dil={dil} baslik={t.h1} giris={t.giris} sade renk="seftali" />
     <Image class="foto" src={foto} alt={t.foto} widths={[640, 1280, 2200]} sizes="(min-width: 1200px) 1110px, 100vw" quality={78} loading="eager" fetchpriority="high" />
     <div class="izgara">
       <nav aria-label={t.h1}><ul>{icerik.map(([id, ad]) => <li><a href={`#${id}`}>{ad}</a></li>)}<li><a href={yol('iletisim', dil)}>{m.altbilgi.iletisim}</a></li></ul></nav>
@@ -41,5 +41,5 @@ const sema = [{ '@type': 'FAQPage', mainEntity: t.sorular.map(([name, text]) => 
   h2 { margin-bottom: 14px; font-size: var(--yazi-7); line-height: 32px; }
   section > p { max-width: 55ch; }
   section > p + p { margin-top: 14px; }
-  @media (min-width: 1200px) { .izgara { grid-template-columns: 255px 730px; justify-content: space-between; } nav ul { position: sticky; top: 112px; } h2 { font-size: var(--yazi-7); line-height: 36px; } section + section { margin-top: 58px; } }
+  @media (min-width: 1200px) { .izgara { grid-template-columns: 255px 730px; justify-content: space-between; } nav ul { position: sticky; top: 112px; } h2 { font-size: var(--yazi-8); line-height: 36px; } section + section { margin-top: 58px; } }
 </style>

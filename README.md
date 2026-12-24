@@ -88,7 +88,7 @@ Site önce PSD'ye birebir uyularak yapıldı (`9c1759f` commit'i ve öncesi), so
 | Ana sayfa açılışı | Krem zemin, sağda dikdörtgen fotoğraf, 72 px başlık | Şeftali zemin, 3D saatin önünde duran doktor, tam genişlikte başlık |
 | Ana sayfa bölümleri | Krem zemin üzerinde panel ve kartlar | Aynı bölümler aynı sırayla, her biri tam genişlikte kendi renginde |
 | Görüntülü görüşme bölümü | Fotoğraf | Ekranı kaydırdıkça değişen 3D telefon. Fotoğraf Görüntülü görüşme sayfasında |
-| Açılıştaki doktor | Fotoğraf yazının sağında, telefonda "Merhaba Elif" kartı en üstte | Telefonda önce başlık ve düğmeler, altında doktor, sonra "Merhaba" kartı |
+| Açılıştaki doktor | Fotoğraf yazının sağında, telefonda "Merhaba Elif" kartı en üstte | Telefonda giriş yapan hasta tasarımdaki gibi önce "Merhaba" kartını ve kısayolları görür, açılış altındadır. Misafir önce başlığı, düğmeleri ve doktoru görür |
 | Muayene odası bölümü | Yok | En yakın boş saatlerden sonra, kaydırdıkça ekranı kaplayan fotoğraf |
 | Doktor kartları | 72 px kare fotoğraf, yanında ad | Üstte büyük portre, altında ad, branş ve boş saatler |
 | Doktor detayı | Krem zemin, 255 x 312 px fotoğraf, 42 px ad | Üstte doktorun renginde bant, 290 px genişlikte portre, 54 px ad. Bölümler ve yerleri aynı |
@@ -100,7 +100,7 @@ Site önce PSD'ye birebir uyularak yapıldı (`9c1759f` commit'i ve öncesi), so
 | İç sayfa açılışları | Çizilmedi (yalnızca doktor detayı ve randevu al var) | Branşlar, Randevu al ve Giriş'te saatten taşan bir doktor, İletişim'de 3D klinik binası, Kurumsal'da banda binen fotoğraf |
 | Sonuçlarım | Ana sayfadaki üç değerlik kart | Değerin beklenen aralıktaki yeri, son dört ölçümün çizgisi ve doktorun notu |
 | Alt bilgi | Logo ve bağlantılar | Aynı içerik, en altta büyük marka adı |
-| Yazı ölçüleri ve köşeler | Ara değerler (örneğin 15, 16, 18,5 px yazı; 20, 24, 28 px köşe) | Küçük yazılar yedi, köşeler beş basamağa toplandı, fark çoğu yerde 1 px |
+| Yazı ölçüleri ve köşeler | Ara değerler (örneğin 15, 16, 18,5 px yazı; 20, 24, 28 px köşe) | Küçük yazılar sekiz, köşeler beş basamağa toplandı. Stil rehberindeki punto değerleri aynen duruyor, yalnız ara değerler en yakın basamağa geçti |
 | Randevu al, 2. adım ve onay | Çizilmedi, yalnızca adım adları var | Takvimin yanında seçilen saati gösteren kapsül saat; onayda saat 3D kurulur, kalp seçilen saatte durur |
 
 Renkler, fontlar, tasarımdaki bölümlerin metinleri ve sırası, 1110 px'lik içerik genişliği, doktor detayının iskeleti ve formlar tasarımdaki gibidir. Tasarımda olmayıp eklenenler: iletişim, 404, doktorlar, branşlar, görüntülü görüşme, sonuçlarım, giriş, hesabım, yönetim ve kurumsal sayfaları, dil bağlantısı ve 3D nesneler.

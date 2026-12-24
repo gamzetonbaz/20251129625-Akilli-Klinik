@@ -18,11 +18,14 @@ const ogeler: { sayfa: Sayfa; ad: string; ikon: IkonAdi }[] = [
   { sayfa: 'kurumsal', ad: m.menu.kurumsal, ikon: 'bilgi' },
 ];
 const simdi = (s: Sayfa) => (aktif === s ? 'page' : undefined);
+// İletişim menüde Kurumsal'ın altındadır, o öğe etkin görünür
+const icinde = (s: Sayfa) => aktif === s || (s === 'kurumsal' && aktif === 'iletisim');
+const simdiUst = (s: Sayfa) => simdi(s) ?? (icinde(s) ? 'true' : undefined);
 ---
 <header class:list={['ust', { detay: mobilBaslik }]}>
   <div class="sarmal satir">
     {geri && <a class="kare-buton geri" href={geri} aria-label={m.menu.geri}><Icon ad="sol" /></a>}
-    <a class="logo-bag" href={yol('ana', dil)} aria-label={`${m.site} ${m.slogan}, ${m.sekme.ana}`}><Logo dil={dil} /></a>
+    <a class="logo-bag" href={yol('ana', dil)} aria-current={simdi('ana')} aria-label={`${m.site} ${m.slogan}, ${m.sekme.ana}`}><Logo dil={dil} /></a>
     {mobilBaslik && <span class="mobil-baslik">{mobilBaslik}</span>}
 
     <nav class="genis" aria-label={m.menu.ad}>
@@ -30,7 +33,7 @@ const simdi = (s: Sayfa) => (aktif === s ? 'page' : undefined);
         {ogeler.slice(1).map(({ sayfa, ad }) =>
           sayfa === 'branslar' ? (
             <li class="acilir">
-              <button type="button" class:list={['bag', { aktif: aktif === 'branslar' }]} aria-expanded="false" aria-controls="brans-menu" data-brans-dugme>
+              <button type="button" class:list={['bag', { aktif: aktif === 'branslar' }]} aria-current={simdi('branslar')} aria-expanded="false" aria-controls="brans-menu" data-brans-dugme>
                 {ad}<Icon ad="asagi" boyut={16} />
               </button>
               <div id="brans-menu" class="panel" hidden>
@@ -39,7 +42,7 @@ const simdi = (s: Sayfa) => (aktif === s ? 'page' : undefined);
               </div>
             </li>
           ) : (
-            <li><a class:list={['bag', { aktif: aktif === sayfa }]} href={yol(sayfa, dil)} aria-current={simdi(sayfa)}>{ad}</a></li>
+            <li><a class:list={['bag', { aktif: icinde(sayfa) }]} href={yol(sayfa, dil)} aria-current={simdiUst(sayfa)}>{ad}</a></li>
           )
         )}
       </ul>
@@ -63,7 +66,7 @@ const simdi = (s: Sayfa) => (aktif === s ? 'page' : undefined);
   <nav aria-label={m.menu.ad}>
     <ul>
       {ogeler.map(({ sayfa, ad, ikon }) => (
-        <li><a class:list={['oge', { aktif: aktif === sayfa }]} href={yol(sayfa, dil)} aria-current={simdi(sayfa)}><Icon ad={ikon} class="oge-ikon" /><span>{ad}</span><Icon ad="sag" /></a></li>
+        <li><a class:list={['oge', { aktif: icinde(sayfa) }]} href={yol(sayfa, dil)} aria-current={simdiUst(sayfa)}><Icon ad={ikon} class="oge-ikon" /><span>{ad}</span><Icon ad="sag" /></a></li>
       ))}
     </ul>
   </nav>
@@ -109,7 +112,7 @@ const simdi = (s: Sayfa) => (aktif === s ? 'page' : undefined);
 
   @media (max-width: 767px) {
     .detay .logo-bag { display: none; }
-    .detay .mobil-baslik { display: block; flex: 1; padding-left: 52px; text-align: center; font: 700 var(--yazi-4) / 26px var(--font-baslik); }
+    .detay .mobil-baslik { display: block; flex: 1; padding-left: 52px; text-align: center; font: 700 var(--yazi-5) / 26px var(--font-baslik); }
   }
   @media (min-width: 768px) {
     .ust { padding-top: 14px; }
@@ -144,7 +147,7 @@ const simdi = (s: Sayfa) => (aktif === s ? 'page' : undefined);
   .dil.acik { color: var(--beyaz); }
   .dil.acik:hover { background: var(--erik-acik); }
   .mobil nav { margin-top: 28px; }
-  .oge { display: flex; align-items: center; gap: 16px; min-height: 66px; margin-inline: -10px; padding-inline: 16px 14px; border-radius: var(--kose); font: 700 var(--yazi-5) / 30px var(--font-baslik); }
+  .oge { display: flex; align-items: center; gap: 16px; min-height: 66px; margin-inline: -10px; padding-inline: 16px 14px; border-radius: var(--kose); font: 700 var(--yazi-6) / 30px var(--font-baslik); }
   .mobil nav li { position: relative; }
   .mobil nav li:nth-child(n + 4)::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: rgb(255 255 255 / 0.16); }
   .oge span { flex: 1; padding-top: 1px; }
@@ -152,10 +155,10 @@ const simdi = (s: Sayfa) => (aktif === s ? 'page' : undefined);
   .mobil li .oge:hover, .mobil li .oge.aktif { background: var(--erik-acik); }
   .ara { display: flex; justify-content: space-between; min-height: 104px; margin-top: 24px; padding: 19px 20px 15px 22px; border-radius: var(--kose-kart); background: var(--seftali); color: var(--metin); }
   .ara-not { display: block; font-size: var(--yazi-3); line-height: 23px; }
-  .ara strong { display: block; margin-top: 4px; font: 700 var(--yazi-6) / 36px var(--font-baslik); }
+  .ara strong { display: block; margin-top: 4px; font: 700 var(--yazi-7) / 36px var(--font-baslik); }
   .ara-ikon { display: grid; place-items: center; margin-top: 5px; width: 56px; height: 56px; border-radius: var(--kose); background: var(--erik); color: var(--beyaz); }
   .hesap { display: flex; align-items: center; gap: 13px; margin-top: 30px; }
-  .harf { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--acik-seftali); color: var(--erik); font: 700 var(--yazi-5) / 30px var(--font-baslik); }
+  .harf { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--acik-seftali); color: var(--erik); font: 700 var(--yazi-6) / 30px var(--font-baslik); }
   .hesap-ad { flex: 1; padding-top: 5px; font-size: var(--yazi-2); line-height: 22px; }
   .hesap-ad strong { display: block; font-weight: 600; font-size: var(--yazi-4); line-height: 25px; }
   .cikis { display: grid; place-items: center; padding-top: 4px; min-height: 44px; font-weight: 600; font-size: var(--yazi-2); color: var(--seftali); }

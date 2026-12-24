@@ -39,9 +39,11 @@
   /* Punto / satır aralığı. Önce mobil değerler, masaüstü aşağıda. */
   --h1: 30px;
   --h1-satir: 36px;
-  --h2: 21px;
+  --h2-mobil: 21px;
+  --h2: var(--h2-mobil);
   --h2-satir: 27px;
-  --h3: 18.5px;
+  --h3-mobil: 18.5px;
+  --h3: var(--h3-mobil);
   --h3-satir: 24px;
   --govde: 16px;
   --govde-satir: 24px;
@@ -50,14 +52,15 @@
   --kucuk: 14px;
   --kucuk-satir: 21px;
 
-  /* Bileşen yazıları: yedi basamak */
-  --yazi-1: 14px;
-  --yazi-2: 15.5px;
-  --yazi-3: 16.5px;
-  --yazi-4: 17.5px;
-  --yazi-5: 20px;
-  --yazi-6: 24px;
-  --yazi-7: 28px;
+  /* Bileşen yazıları: sekiz basamak. Yanında tasarımdaki yeri yazar. */
+  --yazi-1: var(--kucuk);  /* tarih, not */
+  --yazi-2: 15.5px;        /* kart ayrıntısı, çip */
+  --yazi-3: 16.5px;        /* liste, saat kutusu */
+  --yazi-4: var(--buton);  /* buton, alt başlık */
+  --yazi-5: var(--h3-mobil);
+  --yazi-6: var(--h2-mobil);
+  --yazi-7: 26px;          /* H3 */
+  --yazi-8: 30px;          /* iç sayfa bölüm başlığı */
   /* Bölüm başlıkları: ekranla birlikte büyür */
   --dev-1: clamp(28px, 4vw, 44px);
   --dev-2: clamp(32px, 5vw, 56px);

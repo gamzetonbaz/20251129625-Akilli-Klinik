@@ -29,7 +29,7 @@ const { sira, saatler } = d.ilk;
   .kart:hover :global(.portre img), .kart:focus-within :global(.portre img) { transform: scale(1.05); }
   .ust, .gun, ul { margin-inline: 8px; }
   .ust { margin-top: 14px; }
-  .ad { font-size: var(--yazi-6); line-height: 30px; letter-spacing: -0.02em; color: var(--erik); }
+  .ad { font-size: var(--yazi-7); line-height: 30px; letter-spacing: -0.02em; color: var(--erik); }
   /* Bağlantının dokunma alanı portreyi de kaplar */
   .ad a { display: block; margin-block: -12px; padding-block: 12px; }
   .ad a::before { content: ''; position: absolute; inset: 0 0 auto; aspect-ratio: 4 / 5; border-radius: var(--kose-panel); }
@@ -41,7 +41,7 @@ const { sira, saatler } = d.ilk;
   /* Dar kart (telefonda ikili dizilim): yalnızca ilk boş saat */
   @container (max-width: 240px) {
     .ust, .gun, ul { margin-inline: 4px; }
-    .ad { font-size: var(--yazi-4); line-height: 23px; }
+    .ad { font-size: var(--yazi-5); line-height: 23px; }
     .brans { font-size: var(--yazi-1); line-height: 21px; }
     .tur, li:nth-child(n + 2) { display: none; }
     .gun { margin-top: 8px; padding-top: 8px; font-size: var(--yazi-1); line-height: 19px; }

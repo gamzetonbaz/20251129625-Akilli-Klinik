@@ -15,7 +15,7 @@ const t = m.doktorlar;
 ---
 <Sayfa dil={dil} aktif="doktorlar" baslik={t.baslik} aciklama={t.aciklama}>
   <div class="sarmal" data-liste data-bulunan={t.bulunan} data-yok={t.yok}>
-    <SayfaUst baslik={t.h1} giris={t.giris} saat="2" renk="gun-mor">
+    <SayfaUst dil={dil} baslik={t.h1} giris={t.giris} saat="2" renk="gun-mor">
       <Image class="ekip" src={ekip} alt={t.ekip} widths={[480, 800, 1200, 1800]} sizes="(min-width: 1200px) 64vw, 100vw" quality={82} loading="eager" fetchpriority="high" />
     </SayfaUst>
     <div class="alan ara"><label for="doktor-ara">{t.ara}</label><div><input class="kutu" id="doktor-ara" type="search" autocomplete="off" placeholder={t.araOrnek} /><Icon ad="ara" /></div></div>

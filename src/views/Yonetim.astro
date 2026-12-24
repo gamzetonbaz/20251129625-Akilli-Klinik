@@ -15,7 +15,7 @@ const durumlar = ['yeni', 'onayli', 'iptal'] as const;
 <Sayfa dil={dil} aktif="yonetim" baslik={t.baslik} aciklama={t.aciklama} dizin={false}>
   <div class="sarmal" data-yonetim data-veri={JSON.stringify(veri)}>
     {/* Saatin ortasında onay bekleyen randevu sayısı, kalp sıradaki randevunun saatinde */}
-    <SayfaUst baslik={t.h1} giris={t.giris} renk="seftali" saat="1"><RandevuSaati foto={null} harf="+" /></SayfaUst>
+    <SayfaUst dil={dil} baslik={t.h1} giris={t.giris} renk="seftali" saat="1"><RandevuSaati dil={dil} foto={null} harf="+" /></SayfaUst>
 
     <section class="kapali koyu" aria-labelledby="kapali" data-goster="misafir kendi ornek">
       <h2 id="kapali">{t.kapali}</h2><p>{t.kapaliMetin}</p>
@@ -71,7 +71,7 @@ const durumlar = ['yeni', 'onayli', 'iptal'] as const;
   .satir { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 16px; padding: 16px 18px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-kart); background: var(--beyaz); }
   .satir strong, .satir small { display: block; }
   .satir small { font-size: var(--yazi-2); line-height: 22px; color: var(--gri); }
-  .saat-yazi strong { font: 700 var(--yazi-7) / 34px var(--font-baslik); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--erik); }
+  .saat-yazi strong { font: 700 var(--yazi-8) / 34px var(--font-baslik); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--erik); }
   .ne { min-width: 0; overflow-wrap: anywhere; }
   .ne strong { font-weight: 600; }
   .satir .durum, .adet { justify-self: start; }
@@ -84,7 +84,7 @@ const durumlar = ['yeni', 'onayli', 'iptal'] as const;
   .kucuk-dugme:hover { background: var(--acik-mor); }
   .dolu { background: var(--erik); color: var(--beyaz); }
   .dolu:hover { background: var(--koyu-erik); }
-  .harf { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--acik-seftali); font: 700 var(--yazi-5) / 30px var(--font-baslik); color: var(--erik); }
+  .harf { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--acik-seftali); font: 700 var(--yazi-6) / 30px var(--font-baslik); color: var(--erik); }
   .cikis { margin-top: 28px; }
   @media (min-width: 768px) {
     .kapali { padding: 48px clamp(36px, 6vw, 72px); border-radius: var(--kose-dev); }

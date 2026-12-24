@@ -19,7 +19,7 @@ export default {
   },
   ortak: {
     klinikVeyaGoruntulu: 'Klinikte veya görüntülü', klinikte: 'Klinikte', goruntulu: 'Görüntülü', gorusmeTuru: 'Görüşme türü',
-    dolu: 'dolu', saatSec: 'saatini seç', tumu: 'Tümü', bransSuz: 'Branşa göre süz', profil: 'Doktor sayfası', portre: 'portre fotoğrafı',
+    dolu: 'dolu', saatSec: 'saatini seç', tumu: 'Tümü', bransSuz: 'Branşa göre süz', profil: 'Doktor sayfası', portre: 'portre fotoğrafı', saatAlt: 'Kapsül saat',
   },
   ana: {
     baslik: 'Gamzeli Klinik | Akıllı klinikte randevu ve sonuçlar',

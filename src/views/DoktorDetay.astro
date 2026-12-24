@@ -88,7 +88,7 @@ const sema = [
   :global(body) { padding-bottom: 108px; }
   .yol { display: none; }
   .izgara { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .tanitim { display: flex; gap: 18px; margin-top: 18px; }
+  .tanitim { display: flex; gap: 14px; margin-top: 18px; }
   .kim { padding-top: 5px; margin-bottom: -5px; }
   /* Doktorun rengindeki bant fotoğrafın ve randevu kartının arkasından geçer */
   .doktor { position: relative; isolation: isolate; }
@@ -128,7 +128,7 @@ const sema = [
   .diger h2 { margin-bottom: 14px; }
 
   .ayrinti { display: grid; gap: 36px; margin-top: 12px; }
-  .ayrinti h2 { margin-bottom: 16px; font-size: var(--yazi-6); line-height: 30px; }
+  .ayrinti h2 { margin-bottom: 16px; font-size: var(--yazi-7); line-height: 30px; }
   .alanlar { display: grid; gap: 12px; }
   .alanlar li { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 16px; border: 1.5px solid var(--cizgi); border-radius: var(--kose); background: var(--beyaz); font-weight: 600; font-size: var(--yazi-3); line-height: 24px; }
   .alanlar :global(svg) { flex: none; color: var(--yesil); }
@@ -167,7 +167,7 @@ const sema = [
     .kim .kisa { display: none; }
     .kim .metin { display: block; max-width: 325px; margin-top: 16px; font-size: var(--yazi-4); line-height: 26px; color: var(--metin); }
     .randevu { max-width: 445px; padding: 22px 46px 26px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-panel); background: var(--beyaz); }
-    .randevu > h2 { display: block; margin-bottom: 17px; font-size: var(--yazi-7); line-height: 33px; }
+    .randevu > h2 { display: block; margin-bottom: 17px; font-size: var(--yazi-8); line-height: 33px; }
     .randevu :global(.takvim) { margin-top: 24px; }
     .kimin, .kisa-not { display: none; }
     .onay-cubugu { position: static; margin-top: 28px; padding: 0; border: 0; }
@@ -176,7 +176,7 @@ const sema = [
     .once { max-width: 445px; margin-top: 42px; padding: 25px 30px 24px; }
     .once h2 { margin-bottom: -3px; }
     .diger { max-width: 350px; }
-    .ayrinti h2 { margin-bottom: 19px; font-size: var(--yazi-7); line-height: 36px; }
+    .ayrinti h2 { margin-bottom: 19px; font-size: var(--yazi-8); line-height: 36px; }
     .alanlar { grid-template-columns: 1fr 1fr; gap: 14px 15px; }
   }
   /* Tablet: bant bütün tanıtımı kaplar, randevu kartı tam genişliktedir (solda takvim, sağda saatler) */
@@ -190,7 +190,7 @@ const sema = [
     .randevu { padding: 32px 40px 36px; }
     .randevu :global(.takvim) { display: grid; grid-template: auto auto 1fr / 1fr 1fr; column-gap: 56px; }
     .randevu :global(.takvim > *) { grid-column: 1; }
-    .randevu :global(.takvim .gun-ad) { grid-area: 1 / 2; margin: 0; font: 700 var(--yazi-4) / 27px var(--font-baslik); }
+    .randevu :global(.takvim .gun-ad) { grid-area: 1 / 2; margin: 0; font: 700 var(--yazi-5) / 27px var(--font-baslik); }
     .randevu :global(.takvim .saatler) { grid-area: 2 / 2 / span 2; grid-template-columns: 1fr 1fr; align-content: start; gap: 12px; margin-top: 18px; }
     .not { margin-top: -20px; }
     .once, .diger { max-width: none; margin: 0; }

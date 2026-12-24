@@ -13,7 +13,7 @@ const t = metin(dil).branslar;
 ---
 <Sayfa dil={dil} aktif="branslar" baslik={t.baslik} aciklama={t.aciklama}>
   <div class="sarmal">
-    <SayfaUst baslik={t.h1} giris={t.giris} doktor="asli-koran" />
+    <SayfaUst dil={dil} baslik={t.h1} giris={t.giris} doktor="asli-koran" />
     <ul>{branslar.map((b, i) => {
       const d = doktorlar.find((x) => x.brans === b.id)!;
       return (
@@ -23,7 +23,7 @@ const t = metin(dil).branslar;
             <h2>{b[dil]}</h2>
             <p>{dil === 'tr' ? b.trNot : b.enNot}</p>
           </div>
-          <a class="doktor" href={doktorYolu(d.id, dil)} aria-label={`${b[dil]}: ${t.doktor}, ${d.ad}`}><Image src={d.foto} alt="" width={48} height={48} densities={[1, 2]} /><span>{d.ad}</span></a>
+          <a class="doktor" href={doktorYolu(d.id, dil)} aria-label={`${b[dil]}: ${t.doktor}, ${d.ad}`}><Image src={d.foto} alt={`${d.ad}, ${metin(dil).ortak.portre}`} width={48} height={48} densities={[1, 2]} /><span>{d.ad}</span></a>
           <a class="al" href={`${yol('randevu', dil)}?brans=${b.id}`} aria-label={`${b[dil]}: ${t.randevu}`}>{t.randevu}</a>
         </li>
       );

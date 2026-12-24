@@ -15,7 +15,7 @@ const asli = doktorlar.find((d) => d.id === 'asli-koran')!; // hastaya, yani kam
 ---
 <Sayfa dil={dil} aktif="gorusme" baslik={t.baslik} aciklama={t.aciklama}>
   <div class="sarmal">
-    <SayfaUst baslik={t.h1} giris={t.giris} saat={`3-${dil}`} renk="gun-mor" />
+    <SayfaUst dil={dil} baslik={t.h1} giris={t.giris} saat={`3-${dil}`} renk="gun-mor" />
     <div class="ust">
       <div class="ekran">
         <Image src={foto} alt={m.ana.gorusAlt} widths={[420, 840, 1280, 1800]} sizes="(min-width: 1200px) 1110px, 100vw" quality={80} loading="eager" fetchpriority="high" class="foto" />
@@ -45,12 +45,12 @@ const asli = doktorlar.find((d) => d.id === 'asli-koran')!; // hastaya, yani kam
   .kimlik span::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--seftali); }
   ol { display: grid; gap: 28px; margin-bottom: 32px; }
   ol li { display: flex; gap: 16px; }
-  ol span { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--acik-mor); font: 700 var(--yazi-5) / 29px var(--font-baslik); color: var(--erik); }
-  ol h2 { font: 600 var(--yazi-4) / 27px var(--font-metin); color: var(--metin); }
+  ol span { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--acik-mor); font: 700 var(--yazi-6) / 29px var(--font-baslik); color: var(--erik); }
+  ol h2 { font: 600 var(--yazi-5) / 27px var(--font-metin); color: var(--metin); }
   ol p { font-size: var(--yazi-3); line-height: 25px; color: var(--gri); }
   .alt { margin-top: var(--b4); }
   .alt section { padding: 24px 28px 28px; border-radius: var(--kose-panel); }
-  .alt h2 { margin-bottom: 10px; font-size: var(--yazi-6); line-height: 32px; }
+  .alt h2 { margin-bottom: 10px; font-size: var(--yazi-7); line-height: 32px; }
   .gerek { border: 1.5px solid var(--cizgi); background: var(--beyaz); }
   .gerek li { display: flex; gap: 10px; padding-block: 7px; font-size: var(--yazi-3); line-height: 24px; }
   .gerek :global(svg) { flex: none; color: var(--yesil); }

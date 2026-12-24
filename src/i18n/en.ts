@@ -21,7 +21,7 @@ const en: Metin = {
   },
   ortak: {
     klinikVeyaGoruntulu: 'In clinic or by video', klinikte: 'In clinic', goruntulu: 'By video', gorusmeTuru: 'Visit type',
-    dolu: 'taken', saatSec: 'choose this time', tumu: 'All', bransSuz: 'Filter by department', profil: 'Doctor page', portre: 'portrait photo',
+    dolu: 'taken', saatSec: 'choose this time', tumu: 'All', bransSuz: 'Filter by department', profil: 'Doctor page', portre: 'portrait photo', saatAlt: 'Capsule clock',
   },
   ana: {
     baslik: 'Gamzeli Klinik | Smart clinic for visits and results',

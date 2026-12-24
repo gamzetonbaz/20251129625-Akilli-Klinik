@@ -28,7 +28,7 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
 ---
 <Sayfa dil={dil} aktif="randevu" baslik={r.baslik} aciklama={r.aciklama}>
   <div class="sarmal randevu">
-    <SayfaUst baslik={r.h1} doktor="selin-akca" renk="seftali" />
+    <SayfaUst dil={dil} baslik={r.h1} doktor="selin-akca" renk="seftali" />
     <div class="izgara">
       <form novalidate data-randevu data-veri={JSON.stringify(veri)}>
         <ol class="adimlar">{r.adimlar.map((a, i) => <li aria-current={i === 0 ? 'step' : undefined} data-gosterge><span aria-hidden="true">{i + 1}</span><strong><span class="gizli-metin">{r.adim} {i + 1}: </span>{a}</strong></li>)}</ol>
@@ -67,7 +67,7 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
         <div data-adim="2" hidden>
           <h2 tabindex="-1">{r.doktorSec}</h2>
           <div class="doktor">
-            <RandevuSaati foto={doktorListe.find((d) => d.id === ilk.id)!.foto} harf={basHarf(ilk.ad)} ad={ilk.ad} />
+            <RandevuSaati dil={dil} foto={doktorListe.find((d) => d.id === ilk.id)!.foto} harf={basHarf(ilk.ad)} ad={ilk.ad} />
             <p><strong data-doktor-ad>{ilk.ad}</strong><span data-doktor-unvan>{ilk.unvan[dil]}</span><b class="secilen"><span data-secilen-gun></span><span class="secilen-saat" data-secilen-saat></span></b></p>
           </div>
           <div class="takvim-kart"><Takvim doktor={ilk} dil={dil} /></div>
@@ -87,7 +87,7 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
         <div class="islem" data-islem><Buton tur="ikincil" data-geri>{r.geri}</Buton><Buton type="submit" data-ileri>{r.devam}</Buton></div>
 
         <div class="tamam" data-tamam hidden>
-          <div class="tamam-saat"><RandevuSaati foto={null} harf="" /><canvas aria-hidden="true" data-tuval></canvas></div>
+          <div class="tamam-saat"><RandevuSaati dil={dil} foto={null} harf="" /><canvas aria-hidden="true" data-tuval></canvas></div>
           <div class="tamam-yazi">
             <h2 tabindex="-1">{r.tamam}</h2>
             <p class="tamam-ne" data-ozet="doktor"></p>
