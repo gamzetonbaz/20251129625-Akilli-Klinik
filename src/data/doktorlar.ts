@@ -1,6 +1,5 @@
 import type { ImageMetadata } from 'astro';
 import type { BransId } from './branslar';
-import { YARIN } from './takvim';
 
 type IkiDil<T = string> = { tr: T; en: T };
 
@@ -18,13 +17,13 @@ export interface Doktor {
   /** Arka planı saydam portre. Hepsinde kafa boyu ve yeri aynıdır, arkasına `renk` gelir. */
   portre: ImageMetadata;
   renk: 'seftali' | 'acik-seftali' | 'gun-mor';
-  /** Kartta görünen ilk boş gün ve üç saat */
-  ilk: { gun: string; saatler: [string, string, string] };
+  /** Kartta görünen ilk boş gün ve üç saat. Günler sıra ile yazılır: 1, randevu verilen ilk gündür (takvim.ts, acikGun). */
+  ilk: { sira: number; saatler: [string, string, string] };
   saatler: string[];
   /** Dolu saatler, güne göre */
-  dolu: Record<string, string[]>;
+  dolu: Record<number, string[]>;
   /** Doktor sayfası açıldığında seçili gelen gün ve saat */
-  secili: { gun: string; saat: string };
+  secili: { sira: number; saat: string };
 }
 
 const dosyalar = import.meta.glob<{ default: ImageMetadata }>('../assets/img/doktor/*.webp', { eager: true });
@@ -62,10 +61,10 @@ export const doktorlar: Doktor[] = [
     },
     gecmis: [klinik('2019', 'kardiyoloji uzmanı', 'consultant cardiologist'), hastane('2013 - 2019'), okul('2007 - 2013')],
     ...fotograf('kerem', 'seftali'),
-    ilk: { gun: YARIN, saatler: ['13.00', '14.30', '16.00'] },
+    ilk: { sira: 1, saatler: ['13.00', '14.30', '16.00'] },
     saatler: SAATLER,
-    dolu: { '2026-12-22': ['09.30', '11.00', '17.30'], '2026-12-24': ['09.30'], '2026-12-26': ['14.30', '16.00', '17.30'] },
-    secili: { gun: '2026-12-24', saat: '14.30' },
+    dolu: { 1: ['09.30', '11.00', '17.30'], 3: ['09.30'], 5: ['14.30', '16.00', '17.30'] },
+    secili: { sira: 3, saat: '14.30' },
   },
   {
     id: 'nihat-ergun',
@@ -83,10 +82,10 @@ export const doktorlar: Doktor[] = [
     },
     gecmis: [klinik('2012', 'çocuk sağlığı uzmanı', 'consultant paediatrician'), hastane('1990 - 2012'), okul('1984 - 1990')],
     ...fotograf('nihat', 'gun-mor'),
-    ilk: { gun: YARIN, saatler: ['09.30', '11.00', '17.30'] },
+    ilk: { sira: 1, saatler: ['09.30', '11.00', '17.30'] },
     saatler: SAATLER,
-    dolu: { '2026-12-22': ['13.00'], '2026-12-23': ['09.30', '11.00'], '2026-12-25': ['16.00'] },
-    secili: { gun: YARIN, saat: '17.30' },
+    dolu: { 1: ['13.00'], 2: ['09.30', '11.00'], 4: ['16.00'] },
+    secili: { sira: 1, saat: '17.30' },
   },
   {
     id: 'sevgi-tuna',
@@ -104,10 +103,10 @@ export const doktorlar: Doktor[] = [
     },
     gecmis: [klinik('2021', 'dermatoloji uzmanı', 'consultant dermatologist'), hastane('2016 - 2021'), okul('2010 - 2016')],
     ...fotograf('sevgi', 'acik-seftali'),
-    ilk: { gun: '2026-12-23', saatler: ['10.00', '12.30', '15.00'] },
+    ilk: { sira: 2, saatler: ['10.00', '12.30', '15.00'] },
     saatler: ['10.00', '11.30', '12.30', '15.00', '16.30', '17.30'],
-    dolu: { '2026-12-22': ['10.00', '11.30', '12.30', '15.00', '16.30', '17.30'], '2026-12-23': ['11.30', '16.30', '17.30'] },
-    secili: { gun: '2026-12-23', saat: '10.00' },
+    dolu: { 1: ['10.00', '11.30', '12.30', '15.00', '16.30', '17.30'], 2: ['11.30', '16.30', '17.30'] },
+    secili: { sira: 2, saat: '10.00' },
   },
   {
     id: 'asli-koran',
@@ -125,10 +124,10 @@ export const doktorlar: Doktor[] = [
     },
     gecmis: [klinik('2018', 'dahiliye uzmanı', 'internal medicine'), hastane('2013 - 2018'), okul('2007 - 2013')],
     ...fotograf('asli', 'gun-mor'),
-    ilk: { gun: YARIN, saatler: ['11.00', '14.30', '16.00'] },
+    ilk: { sira: 1, saatler: ['11.00', '14.30', '16.00'] },
     saatler: SAATLER,
-    dolu: { '2026-12-22': ['09.30', '13.00', '17.30'] },
-    secili: { gun: YARIN, saat: '11.00' },
+    dolu: { 1: ['09.30', '13.00', '17.30'] },
+    secili: { sira: 1, saat: '11.00' },
   },
   {
     id: 'ozan-pekel',
@@ -146,10 +145,10 @@ export const doktorlar: Doktor[] = [
     },
     gecmis: [klinik('2020', 'göz hastalıkları uzmanı', 'consultant ophthalmologist'), hastane('2015 - 2020'), okul('2009 - 2015')],
     ...fotograf('ozan', 'seftali'),
-    ilk: { gun: '2026-12-23', saatler: ['09.30', '13.00', '14.30'] },
+    ilk: { sira: 2, saatler: ['09.30', '13.00', '14.30'] },
     saatler: SAATLER,
-    dolu: { '2026-12-22': SAATLER, '2026-12-23': ['11.00', '16.00', '17.30'] },
-    secili: { gun: '2026-12-23', saat: '09.30' },
+    dolu: { 1: SAATLER, 2: ['11.00', '16.00', '17.30'] },
+    secili: { sira: 2, saat: '09.30' },
   },
   {
     id: 'melis-arda',
@@ -167,10 +166,10 @@ export const doktorlar: Doktor[] = [
     },
     gecmis: [klinik('2017', 'kadın doğum uzmanı', 'obstetrics and gynaecology'), hastane('2012 - 2017'), okul('2006 - 2012')],
     ...fotograf('melis', 'acik-seftali'),
-    ilk: { gun: '2026-12-23', saatler: ['11.00', '13.00', '16.00'] },
+    ilk: { sira: 2, saatler: ['11.00', '13.00', '16.00'] },
     saatler: SAATLER,
-    dolu: { '2026-12-22': SAATLER, '2026-12-23': ['09.30', '14.30', '17.30'] },
-    secili: { gun: '2026-12-23', saat: '11.00' },
+    dolu: { 1: SAATLER, 2: ['09.30', '14.30', '17.30'] },
+    secili: { sira: 2, saat: '11.00' },
   },
   {
     id: 'tarik-soylu',
@@ -188,10 +187,10 @@ export const doktorlar: Doktor[] = [
     },
     gecmis: [klinik('2016', 'ortopedi uzmanı', 'orthopaedics'), hastane('2010 - 2016'), okul('2004 - 2010')],
     ...fotograf('tarik', 'gun-mor'),
-    ilk: { gun: YARIN, saatler: ['09.30', '13.00', '17.30'] },
+    ilk: { sira: 1, saatler: ['09.30', '13.00', '17.30'] },
     saatler: SAATLER,
-    dolu: { '2026-12-22': ['11.00', '14.30', '16.00'] },
-    secili: { gun: YARIN, saat: '09.30' },
+    dolu: { 1: ['11.00', '14.30', '16.00'] },
+    secili: { sira: 1, saat: '09.30' },
   },
   {
     id: 'ece-varol',
@@ -209,10 +208,10 @@ export const doktorlar: Doktor[] = [
     },
     gecmis: [klinik('2020', 'klinik psikolog', 'clinical psychologist'), okul('2017 - 2019', 'Klinik psikoloji yüksek lisansı', 'MSc in clinical psychology'), okul('2012 - 2016', 'Psikoloji bölümü', 'BSc in psychology')],
     ...fotograf('ece', 'acik-seftali'),
-    ilk: { gun: YARIN, saatler: ['13.00', '16.00', '17.30'] },
+    ilk: { sira: 1, saatler: ['13.00', '16.00', '17.30'] },
     saatler: SAATLER,
-    dolu: { '2026-12-22': ['09.30', '11.00', '14.30'] },
-    secili: { gun: YARIN, saat: '13.00' },
+    dolu: { 1: ['09.30', '11.00', '14.30'] },
+    secili: { sira: 1, saat: '13.00' },
   },
   {
     id: 'selin-akca',
@@ -230,10 +229,10 @@ export const doktorlar: Doktor[] = [
     },
     gecmis: [klinik('2022', 'diyetisyen', 'dietitian'), okul('2017 - 2021', 'Beslenme ve diyetetik bölümü', 'BSc in nutrition and dietetics')],
     ...fotograf('selin', 'seftali'),
-    ilk: { gun: '2026-12-23', saatler: ['09.30', '11.00', '14.30'] },
+    ilk: { sira: 2, saatler: ['09.30', '11.00', '14.30'] },
     saatler: SAATLER,
-    dolu: { '2026-12-22': SAATLER, '2026-12-23': ['13.00', '16.00', '17.30'] },
-    secili: { gun: '2026-12-23', saat: '09.30' },
+    dolu: { 1: SAATLER, 2: ['13.00', '16.00', '17.30'] },
+    secili: { sira: 2, saat: '09.30' },
   },
 ];
 

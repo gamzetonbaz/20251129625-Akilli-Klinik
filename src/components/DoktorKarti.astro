@@ -4,14 +4,12 @@ import Portre from './Portre.astro';
 import { metin, doktorYolu, type Dil } from '../i18n';
 import type { Doktor } from '../data/doktorlar';
 import { bransAdi } from '../data/branslar';
-import { YARIN, gunAdi, saatYaz } from '../data/takvim';
+import { gunYaz, saatYaz } from '../data/takvim';
 interface Props { doktor: Doktor; dil: Dil; baslik?: 'h2' | 'h3'; hidden?: boolean; class?: string }
 const { doktor: d, dil, baslik: Baslik = 'h3', hidden, class: sinif } = Astro.props;
 const m = metin(dil).ortak;
 const href = doktorYolu(d.id, dil);
-const gun = gunAdi(d.ilk.gun, dil);
-// Tasarımdaki yazım: "Yarın, 22 Aralık Salı" ve "Çarşamba, 23 Aralık"
-const gunYazi = d.ilk.gun === YARIN ? `${m.yarin}, ${gun}` : dil === 'tr' ? gun.replace(/^(\d+ \S+) (\S+)$/, '$2, $1') : gun;
+const { sira, saatler } = d.ilk;
 ---
 <article data-egim="5" data-isik style={`view-transition-name: kart-${d.id}`} class:list={['kart', sinif]} data-doktor data-brans={d.brans} data-ad={d.ad} hidden={hidden}>
   <Portre doktor={d} dil={dil} sizes="(min-width: 768px) 420px, 76vw" />
@@ -20,9 +18,9 @@ const gunYazi = d.ilk.gun === YARIN ? `${m.yarin}, ${gun}` : dil === 'tr' ? gun.
     <p class="brans">{bransAdi(d.brans, dil)}</p>
     <p class="tur"><Icon ad="gorusme" boyut={18} />{m.klinikVeyaGoruntulu}</p>
   </div>
-  <p class="gun">{gunYazi}</p>
-  <ul>{d.ilk.saatler.map((s) => (
-    <li><a class="saat" href={`${href}?gun=${d.ilk.gun}&saat=${s}`} aria-label={`${d.ad}, ${gun}, ${saatYaz(s, dil)}, ${m.saatSec}`}>{saatYaz(s, dil)}</a></li>
+  <p class="gun" data-sira={sira} data-yazim="kart">{gunYaz(sira, dil, 'kart')}</p>
+  <ul>{saatler.map((s) => (
+    <li><a class="saat" href={`${href}?gun=${sira}&saat=${s}`}>{saatYaz(s, dil)}<span class="gizli-metin">, <span data-sira={sira} data-yazim="uzun">{gunYaz(sira, dil, 'uzun')}</span>, {d.ad}, {m.saatSec}</span></a></li>
   ))}</ul>
 </article>
 <style>

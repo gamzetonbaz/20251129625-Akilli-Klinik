@@ -104,7 +104,7 @@ const veri = {
 </style>
 <script>
   import { gunAdi, saatYaz } from '../data/takvim';
-  import { aktifHesap, aktifHasta, cikisYap, durumDegistir, guncelle, hesapSil, tariheGore, type Randevu } from '../scripts/hesap';
+  import { aktifHesap, aktifHasta, cikisYap, durumDegistir, guncelle, gecti, hesapSil, siradaki, tariheGore, type Randevu } from '../scripts/hesap';
   import { saatiAyarla } from '../scripts/randevu-saati';
   import { sor } from '../scripts/sor';
 
@@ -125,7 +125,7 @@ const veri = {
     const degistir = bul<HTMLAnchorElement>('[data-degistir]', nerede);
     const iptal = bul<HTMLButtonElement>('[data-iptal]', nerede);
     degistir.href = `${veri.randevu}?degistir=${r.id}`;
-    degistir.hidden = iptal.hidden = r.durum === 'iptal';
+    degistir.hidden = iptal.hidden = r.durum === 'iptal' || gecti(r);
     iptal.onclick = async () => {
       if (!(await sor(t.iptalSor, `${zaman(r)}, ${r.doktorAd}`, t.iptalEvet))) return;
       durumDegistir(aktifHasta()!.id, r.id, 'iptal');
@@ -140,7 +140,7 @@ const veri = {
     bul('[data-merhaba]').textContent = t.merhaba.replace('{ad}', () => h.ad.split(' ')[0]);
 
     const sirali = [...h.randevular].sort(tariheGore);
-    const ilk = sirali.find((r) => r.durum !== 'iptal');
+    const ilk = siradaki(h);
     const kart = bul('[data-yaklasan]');
     kart.hidden = !ilk;
     bul('[data-bos-kart]').hidden = !!ilk;

@@ -1,4 +1,5 @@
 import type { Hesap } from '../scripts/hesap';
+import { acikGun } from './takvim';
 
 /**
  * Siteyi denemek isteyenler için iki örnek hesap. Bilgileri giriş ekranında açıkça yazar, gizli değildir:
@@ -8,8 +9,8 @@ export const ORNEK_HESAPLAR: (Pick<Hesap, 'rol' | 'ad' | 'eposta' | 'telefon' | 
   {
     rol: 'hasta', ad: 'Elif Yılmaz', eposta: 'elif@ornek.com', telefon: '0532 000 00 00', sifre: 'elif12345',
     randevular: [
-      { id: 'ornek-1', doktor: 'kerem-aydin', doktorAd: 'Dr. Kerem Aydın', gun: '2026-12-24', saat: '14.30', tur: 'goruntulu', kim: 'kendim', kimAd: 'Elif Yılmaz', durum: 'onayli' },
-      { id: 'ornek-2', doktor: 'nihat-ergun', doktorAd: 'Dr. Nihat Ergun', gun: '2026-12-28', saat: '11.00', tur: 'klinikte', kim: 'cocuk', kimAd: 'Deniz', durum: 'yeni' },
+      { id: 'ornek-1', doktor: 'kerem-aydin', doktorAd: 'Dr. Kerem Aydın', gun: acikGun(3), saat: '14.30', tur: 'goruntulu', kim: 'kendim', kimAd: 'Elif Yılmaz', durum: 'onayli' },
+      { id: 'ornek-2', doktor: 'nihat-ergun', doktorAd: 'Dr. Nihat Ergun', gun: acikGun(6), saat: '11.00', tur: 'klinikte', kim: 'cocuk', kimAd: 'Deniz', durum: 'yeni' },
     ],
   },
   { rol: 'yonetici', ad: 'Klinik Yöneticisi', eposta: 'yonetici@ornek.com', telefon: '', sifre: 'yonetici123', randevular: [] },

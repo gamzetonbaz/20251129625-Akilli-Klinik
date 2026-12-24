@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SekmeCubugu from '../components/SekmeCubugu.astro';
 import { kok, mutlak } from '../data/site';
+import { BUGUN } from '../data/takvim';
 import { metin, yol, yollar, type Dil, type Sayfa } from '../i18n';
 
 interface Props {
@@ -27,7 +28,7 @@ const klinik = {
 const graf = { '@context': 'https://schema.org', '@graph': [klinik, { '@type': 'WebPage', name: baslik, description: aciklama, url: mutlak(adres[dil]), inLanguage: dil, about: { '@id': klinik['@id'] } }, ...sema] };
 ---
 <!doctype html>
-<html lang={dil}>
+<html lang={dil} data-bugun={BUGUN}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -69,6 +70,7 @@ const graf = { '@context': 'https://schema.org', '@graph': [klinik, { '@type': '
     <Footer dil={dil} />
     {sekme && <SekmeCubugu dil={dil} aktif={aktif} />}
     <script>
+      import '../scripts/tarih';
       import '../scripts/egim';
       import '../scripts/uye';
       // Bölümler ekrana girince bir kez belirir.

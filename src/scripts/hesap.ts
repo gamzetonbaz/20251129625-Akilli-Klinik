@@ -4,6 +4,7 @@
  * Gerçek bir klinikte bu işler sunucuda yapılırdı; buradaki akış onun gösterimidir.
  */
 import { ORNEK_HESAPLAR } from '../data/ornek-hesaplar';
+import { BUGUN } from '../data/takvim';
 
 export type Durum = 'yeni' | 'onayli' | 'iptal';
 export interface Randevu {
@@ -47,9 +48,13 @@ async function ekle(bilgi: Pick<Hesap, 'ad' | 'eposta' | 'telefon'> & Partial<He
   return hesap;
 }
 
-/** Herkese açık örnek hesaplar (hasta ve yönetici) ilk kullanıldıklarında oluşur. */
+/** Herkese açık örnek hesaplar (hasta ve yönetici) ilk kullanıldıklarında oluşur. Randevularının günü geçmişse yenilenir. */
 async function ornekleriHazirla() {
-  for (const { sifre, ...bilgi } of ORNEK_HESAPLAR) if (!hesaplar().some((h) => h.eposta === bilgi.eposta)) await ekle({ ...bilgi, ornek: true }, sifre);
+  for (const { sifre, ...bilgi } of ORNEK_HESAPLAR) {
+    const h = hesaplar().find((x) => x.eposta === bilgi.eposta);
+    if (!h) await ekle({ ...bilgi, ornek: true }, sifre);
+    else if (h.randevular.length && h.randevular.every(gecti)) guncelle(h.id, { randevular: bilgi.randevular });
+  }
 }
 
 function oturumAc(h: Hesap) {
@@ -97,6 +102,9 @@ export const durumDegistir = (hesapId: string, randevuId: string, durum: Durum) 
   guncelle(hesapId, { randevular: h.randevular.map((r) => (r.id === randevuId ? { ...r, durum } : r)) });
 };
 export const tariheGore = (a: Randevu, b: Randevu) => (a.gun + a.saat).localeCompare(b.gun + b.saat);
+export const gecti = (r: Randevu) => r.gun < BUGUN;
+/** Üyenin iptal edilmemiş ilk randevusu */
+export const siradaki = (h: Hesap) => [...h.randevular].sort(tariheGore).find((r) => r.durum !== 'iptal' && !gecti(r));
 
 /** Doktorun bu tarayıcıda alınmış saatleri. Örnek kayıtlar sayılmaz ki tasarımda seçili gelen saat boş kalsın. */
 export const alinanSaatler = (doktor: string) =>

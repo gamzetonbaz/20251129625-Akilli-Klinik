@@ -1,17 +1,28 @@
 import type { Dil } from '../i18n';
 
-/**
- * Site kurgusal bir klinik olduğu için takvim, PSD tasarımındaki güne sabitlendi.
- * Böylece "Yarın, 22 Aralık Salı" gibi metinler tasarımla aynı kalır.
- */
-export const BUGUN = '2026-12-21';
-export const YARIN = '2026-12-22';
-/** Randevu açılan son gün */
-export const SON_GUN = '2027-01-30';
-
 const yerel = { tr: 'tr-TR', en: 'en-GB' } as const;
 const tarih = (iso: string) => new Date(`${iso}T12:00:00Z`);
 const isoYap = (d: Date) => d.toISOString().slice(0, 10);
+const gunEkle = (iso: string, n: number) => {
+  const d = tarih(iso);
+  d.setUTCDate(d.getUTCDate() + n);
+  return isoYap(d);
+};
+
+/**
+ * Bugün, kliniğin saatine (Türkiye) göre. Bu dosya hem derlerken hem tarayıcıda çalışır:
+ * HTML'e derleme günü yazılır, sayfa açılınca tarih.ts onu gerçek güne çeker.
+ * PSD ile yan yana bakmak için gün adresten verilebilir: ?tarih=2026-12-21 tasarımdaki gündür.
+ */
+function bugunuBul() {
+  const istenen = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('tarih');
+  if (istenen && /^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|1\d|2[0-8])$/.test(istenen)) return istenen;
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date());
+}
+export const BUGUN = bugunuBul();
+export const YARIN = gunEkle(BUGUN, 1);
+/** Randevu açılan son gün */
+export const SON_GUN = gunEkle(BUGUN, 40);
 
 export const bicimle = (iso: string, dil: Dil, secenek: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat(yerel[dil], { timeZone: 'UTC', ...secenek }).format(tarih(iso));
@@ -28,8 +39,10 @@ export const ayAdi = (iso: string, dil: Dil) =>
 /** Saatler Türkçede 14.30, İngilizcede 14:30 yazılır; veri hep 14.30 biçimindedir. */
 export const saatYaz = (saat: string, dil: Dil) => (dil === 'tr' ? saat : saat.replace('.', ':'));
 
+/** Klinik pazar günleri ve tarihi değişmeyen resmî tatillerde randevu vermez. */
+const TATILLER = ['01-01', '04-23', '05-01', '05-19', '07-15', '08-30', '10-29'];
 export const acikMi = (iso: string) =>
-  iso > BUGUN && iso <= SON_GUN && tarih(iso).getUTCDay() !== 0 && iso !== '2027-01-01';
+  iso > BUGUN && iso <= SON_GUN && tarih(iso).getUTCDay() !== 0 && !TATILLER.includes(iso.slice(5));
 
 /** Pazartesi başlangıçlı ay görünümü. Boş hücreler null. */
 export function ayGunleri(ay: string): (string | null)[] {
@@ -40,14 +53,28 @@ export function ayGunleri(ay: string): (string | null)[] {
   return sonuc;
 }
 
-/** Mobildeki gün şeridi: verilen aydaki ilk beş açık gün */
+/** Yarından başlayarak randevu verilen ilk günler */
 export const acikGunler = (adet: number): string[] => {
   const sonuc: string[] = [];
-  for (const d = tarih(YARIN); sonuc.length < adet; d.setUTCDate(d.getUTCDate() + 1)) {
-    if (acikMi(isoYap(d))) sonuc.push(isoYap(d));
-  }
+  for (let g = YARIN; sonuc.length < adet; g = gunEkle(g, 1)) if (acikMi(g)) sonuc.push(g);
   return sonuc;
 };
+/** Doktor verisinde tarih yerine sıra yazar: 1, randevu verilen ilk gündür. */
+export const acikGun = (sira: number) => acikGunler(sira)[sira - 1];
+
+/**
+ * Sayfalarda geçen gün yazıları. uzun: "22 Aralık Salı", kart: "Yarın, 22 Aralık Salı" ya da "Çarşamba, 23 Aralık"
+ * (tasarımdaki yazım), kisa: "yarın" ya da "23 Aralık Çarşamba".
+ */
+export type Yazim = 'uzun' | 'kart' | 'kisa';
+export function gunYaz(sira: number, dil: Dil, yazim: Yazim) {
+  const gun = acikGun(sira);
+  const ad = gunAdi(gun, dil);
+  const yarin = dil === 'tr' ? 'yarın' : 'tomorrow';
+  if (yazim === 'uzun') return ad;
+  if (gun === YARIN) return yazim === 'kisa' ? yarin : `${yarin[0].toUpperCase()}${yarin.slice(1)}, ${ad}`;
+  return yazim === 'kart' && dil === 'tr' ? ad.replace(/^(\d+ \S+) (\S+)$/, '$2, $1') : ad;
+}
 
 /** Takvimin ihtiyaç duyduğu doktor bilgisi. Sayfaya JSON olarak yazılır. */
 export interface TakvimDoktoru {
@@ -55,13 +82,15 @@ export interface TakvimDoktoru {
   ad: string;
   brans: string;
   saatler: string[];
-  dolu: Record<string, string[]>;
-  secili: { gun: string; saat: string };
+  /** Dolu saatler. Anahtar, randevu verilen kaçıncı gün olduğudur (bkz. acikGun). */
+  dolu: Record<number, string[]>;
+  secili: { sira: number; saat: string };
 }
 
 /** Dolu saatler. Elle girilmemiş günlerde güne göre değişen iki saat dolu görünür. */
 export function doluSaatler(d: TakvimDoktoru, gun: string): string[] {
-  if (d.dolu[gun]) return d.dolu[gun];
+  const elle = d.dolu[acikGunler(5).indexOf(gun) + 1];
+  if (elle) return elle;
   const sayi = Number(gun.slice(8)) + d.id.length;
   return [d.saatler[sayi % 6], d.saatler[(sayi * 5 + 1) % 6]];
 }

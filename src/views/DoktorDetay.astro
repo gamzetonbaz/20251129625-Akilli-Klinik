@@ -13,19 +13,15 @@ import { kok, mutlak } from '../data/site';
 import { metin, yol, doktorYolu, type Dil } from '../i18n';
 import { doktorlar, type Doktor } from '../data/doktorlar';
 import { bransAdi } from '../data/branslar';
-import { YARIN, gunAdi, saatYaz } from '../data/takvim';
+import { gunYaz, saatYaz } from '../data/takvim';
 
 interface Props { doktor: Doktor; dil: Dil }
 const { doktor: d, dil } = Astro.props;
 const m = metin(dil);
 const t = m.doktor;
 const doldur = (s: string) => s.replaceAll('{ad}', d.ad).replace('{unvan}', d.unvan[dil]);
-const ilkGun = d.ilk.gun === YARIN ? m.ortak.yarin.toLocaleLowerCase(dil) : gunAdi(d.ilk.gun, dil);
-const bilgiler: [IkonAdi, string][] = [
-  ['konum', t.turler], ['saat', `${t.ilkBos} ${ilkGun} ${saatYaz(d.ilk.saatler[0], dil)}`], ['bilgi', d.diller[dil]],
-];
 const onceIkon: IkonAdi[] = ['kod', 'sonuc', 'kisi'];
-const diger = doktorlar.find((x) => x.id !== d.id && x.ilk.gun === YARIN && x.id !== 'kerem-aydin') ?? doktorlar[0];
+const diger = doktorlar.find((x) => x.id !== d.id && x.ilk.sira === 1 && x.id !== 'kerem-aydin') ?? doktorlar[0];
 const adres = { tr: doktorYolu(d.id, 'tr'), en: doktorYolu(d.id, 'en') };
 const sema = [
   { '@type': 'Physician', name: d.ad, url: mutlak(adres[dil]), description: d.tanitim[dil], medicalSpecialty: bransAdi(d.brans, dil), parentOrganization: { '@id': mutlak(kok('/#klinik')) } },
@@ -51,7 +47,11 @@ const sema = [
         <div class="kim">
           <h1 id="ad">{d.ad}</h1>
           <p class="unvan">{d.unvan[dil]}</p>
-          <ul>{bilgiler.map(([ikon, yazi], i) => <li class={`b${i}`}><Icon ad={ikon} boyut={22} />{i === 0 ? <Fragment><span class="uzun">{yazi}</span><span class="kisa">{m.ortak.klinikVeyaGoruntulu}</span></Fragment> : yazi}</li>)}</ul>
+          <ul>
+            <li class="b0"><Icon ad="konum" boyut={22} /><span class="uzun">{t.turler}</span><span class="kisa">{m.ortak.klinikVeyaGoruntulu}</span></li>
+            <li class="b1"><Icon ad="saat" boyut={22} /><span>{t.ilkBos} <span data-sira={d.ilk.sira} data-yazim="kisa">{gunYaz(d.ilk.sira, dil, 'kisa')}</span> {saatYaz(d.ilk.saatler[0], dil)}</span></li>
+            <li class="b2"><Icon ad="bilgi" boyut={22} />{d.diller[dil]}</li>
+          </ul>
           <p class="metin">{d.tanitim[dil]}</p>
         </div>
       </section>

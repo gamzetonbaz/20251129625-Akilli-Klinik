@@ -1,13 +1,14 @@
 ---
 import Icon from './Icon.astro';
 import { metin, type Dil } from '../i18n';
-import { ayAdi, bicimle, gunAdi, type TakvimDoktoru } from '../data/takvim';
+import { acikGun, ayAdi, bicimle, doluSaatler, gunAdi, type TakvimDoktoru } from '../data/takvim';
 import type { Doktor } from '../data/doktorlar';
 import { ayHtml, saatHtml, seritHtml } from '../scripts/takvim-html';
 interface Props { doktor: Doktor; dil: Dil }
 const { doktor, dil } = Astro.props;
 const m = metin(dil).doktor;
-const { gun, saat } = doktor.secili;
+const { sira, saat } = doktor.secili;
+const gun = acikGun(sira);
 const veri: TakvimDoktoru = { id: doktor.id, ad: doktor.ad, brans: doktor.brans, saatler: doktor.saatler, dolu: doktor.dolu, secili: doktor.secili };
 // 21 Aralık 2026 pazartesidir
 const haftalar = Array.from({ length: 7 }, (_, i) => bicimle(`2026-12-${21 + i}`, dil, { weekday: 'short' }));
@@ -24,7 +25,7 @@ const haftalar = Array.from({ length: 7 }, (_, i) => bicimle(`2026-12-${21 + i}`
   <div class="ay-izgara" role="group" aria-label={m.gunSec} data-izgara set:html={ayHtml(gun.slice(0, 7), gun, dil)} />
   <div class="serit" role="group" aria-label={m.gunSec} data-serit set:html={seritHtml(gun, dil)} />
   <p class="gun-ad" data-gun-ad aria-live="polite">{gunAdi(gun, dil)}</p>
-  <div class="saatler" role="group" aria-label={m.saatSec} data-saatler set:html={saatHtml(veri, gun, saat, dil, metin(dil).ortak.dolu)} />
+  <div class="saatler" role="group" aria-label={m.saatSec} data-saatler set:html={saatHtml(doktor.saatler, doluSaatler(veri, gun), saat, dil, metin(dil).ortak.dolu)} />
 </div>
 <style is:global>
   .takvim .ay-ust { display: flex; align-items: center; justify-content: space-between; min-height: 27px; }

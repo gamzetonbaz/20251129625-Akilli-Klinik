@@ -18,7 +18,7 @@ export default {
     not: 'Web Tasarımının Temelleri için hazırlanmış kurgusal bir öğrenci projesidir.',
   },
   ortak: {
-    klinikVeyaGoruntulu: 'Klinikte veya görüntülü', klinikte: 'Klinikte', goruntulu: 'Görüntülü', yarin: 'Yarın', gorusmeTuru: 'Görüşme türü',
+    klinikVeyaGoruntulu: 'Klinikte veya görüntülü', klinikte: 'Klinikte', goruntulu: 'Görüntülü', gorusmeTuru: 'Görüşme türü',
     dolu: 'dolu', saatSec: 'saatini seç', tumu: 'Tümü', bransSuz: 'Branşa göre süz', profil: 'Doktor sayfası', portre: 'portre fotoğrafı',
   },
   ana: {
@@ -47,7 +47,7 @@ export default {
     // Muayene odası: tam ekrana açılan fotoğraf
     muayeneBaslik: ['Randevu hızlı,', 'muayene acelesiz'], muayeneMetin: 'Doktorun önce seni dinler. Tetkikleri yalnızca gerekliyse ister, sonucu da kendisi anlatır.', muayeneBag: 'Dr. Aslı Koran’ı tanı',
     muayeneAlt: 'Muayene odasında dedesiyle gelen çocuğu dinleyen Dr. Aslı Koran',
-    ekran: { saatSec: 'Saatini seç', gun: '24 Aralık Perşembe', saatler: ['13.00', '14.30', '16.00'], onayla: 'Randevuyu onayla', doktor: 'Dr. Kerem Aydın', brans: 'Kardiyoloji', sure: '04.12', hazir: 'Reçeten hazır', satirlar: [['Doktorun', 'Dr. Kerem Aydın'], ['Kullanım', 'Sabah ve akşam, tok'], ['Kontrol', 'Bir hafta sonra']] as [string, string][], ac: 'Sonuçlarımda aç' },
+    ekran: { saatSec: 'Saatini seç', gun: 'Yarın', saatler: ['13.00', '14.30', '16.00'], onayla: 'Randevuyu onayla', doktor: 'Dr. Kerem Aydın', brans: 'Kardiyoloji', sure: '04.12', hazir: 'Reçeten hazır', satirlar: [['Doktorun', 'Dr. Kerem Aydın'], ['Kullanım', 'Sabah ve akşam, tok'], ['Kontrol', 'Bir hafta sonra']] as [string, string][], ac: 'Sonuçlarımda aç' },
     merhaba: 'Merhaba', yaklasan: 'Yaklaşan randevun', yaklasanGiris: 'Randevularını görmek için giriş yap.', yaklasanYok: 'Yaklaşan randevun yok.', randevumuGor: 'Randevumu gör', katil: 'Görüşmeye katıl',
     saatler: 'En yakın boş saatler', saatlerNot: 'Saate dokun, randevun hazır olsun.', tumDoktorlar: 'Tüm doktorları gör',
     onerBaslik: 'Hangi branşa gideceğini bilmiyor musun?',

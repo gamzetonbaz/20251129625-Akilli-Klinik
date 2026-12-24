@@ -20,7 +20,7 @@ const en: Metin = {
     not: 'A fictional student project made for the Web Design Basics course.',
   },
   ortak: {
-    klinikVeyaGoruntulu: 'In clinic or by video', klinikte: 'In clinic', goruntulu: 'By video', yarin: 'Tomorrow', gorusmeTuru: 'Visit type',
+    klinikVeyaGoruntulu: 'In clinic or by video', klinikte: 'In clinic', goruntulu: 'By video', gorusmeTuru: 'Visit type',
     dolu: 'taken', saatSec: 'choose this time', tumu: 'All', bransSuz: 'Filter by department', profil: 'Doctor page', portre: 'portrait photo',
   },
   ana: {
@@ -48,7 +48,7 @@ const en: Metin = {
     // Exam room: the photo that opens to full screen
     muayeneBaslik: ['Quick to book,', 'unhurried in the room'], muayeneMetin: 'Your doctor listens first, orders tests only when they are needed and explains the results in person.', muayeneBag: 'Meet Dr. Aslı Koran',
     muayeneAlt: 'Dr. Aslı Koran listening to a boy who came to the exam room with his grandfather',
-    ekran: { saatSec: 'Choose a time', gun: 'Thursday 24 December', saatler: ['13:00', '14:30', '16:00'], onayla: 'Confirm booking', doktor: 'Dr. Kerem Aydın', brans: 'Cardiology', sure: '04:12', hazir: 'Prescription ready', satirlar: [['Your doctor', 'Dr. Kerem Aydın'], ['How to take it', 'Morning and evening'], ['Check-up', 'In one week']], ac: 'Open in my results' },
+    ekran: { saatSec: 'Choose a time', gun: 'Tomorrow', saatler: ['13:00', '14:30', '16:00'], onayla: 'Confirm booking', doktor: 'Dr. Kerem Aydın', brans: 'Cardiology', sure: '04:12', hazir: 'Prescription ready', satirlar: [['Your doctor', 'Dr. Kerem Aydın'], ['How to take it', 'Morning and evening'], ['Check-up', 'In one week']], ac: 'Open in my results' },
     merhaba: 'Hello', yaklasan: 'Your next appointment', yaklasanGiris: 'Sign in to see your appointments.', yaklasanYok: 'You have no upcoming appointment.', randevumuGor: 'See my appointment', katil: 'Join the visit',
     saatler: 'Next free times', saatlerNot: 'Tap a time and your appointment is ready.', tumDoktorlar: 'See all doctors',
     onerBaslik: 'Not sure which department you need?',

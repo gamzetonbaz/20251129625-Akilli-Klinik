@@ -15,7 +15,7 @@ import SaatSahnesi from '../components/SaatSahnesi.astro';
 import { metin, yol, doktorYolu, type Dil } from '../i18n';
 import { doktorlar } from '../data/doktorlar';
 import { bransAdi } from '../data/branslar';
-import { saatYaz } from '../data/takvim';
+import { gunYaz, saatYaz } from '../data/takvim';
 import heroKerem from '../assets/img/doktor/hero-kerem.webp';
 import heroNihat from '../assets/img/doktor/hero-nihat.webp';
 import muayene from '../assets/img/muayene-odasi.jpg';
@@ -65,9 +65,9 @@ const durak = (no: number) => ({ no, saat: a.anlar[no][0], gorsel: gorsel(no ===
           ))}
         </div>
         {hekimler.map(({ d }, i) => (
-          <a class="en-yakin" data-egim="8" data-kare={i} hidden={i > 0} href={`${doktorYolu(d.id, dil)}?gun=${d.ilk.gun}&saat=${d.ilk.saatler[0]}`}>
+          <a class="en-yakin" data-egim="8" data-kare={i} hidden={i > 0} href={`${doktorYolu(d.id, dil)}?gun=${d.ilk.sira}&saat=${d.ilk.saatler[0]}`}>
             <IkonKare ad="randevu" acik />
-            <span><small>{a.enYakin}</small><strong>{m.ortak.yarin}, {saatYaz(d.ilk.saatler[0], dil)}</strong><span>{d.ad}</span></span>
+            <span><small>{a.enYakin}</small><strong><span data-sira={d.ilk.sira} data-yazim="kisa">{gunYaz(d.ilk.sira, dil, 'kisa')}</span>, {saatYaz(d.ilk.saatler[0], dil)}</strong><span>{d.ad}</span></span>
           </a>
         ))}
         <div class="hero-alt">
@@ -236,6 +236,8 @@ const durak = (no: number) => ({ no, saat: a.anlar[no][0], gorsel: gorsel(no ===
   .en-yakin { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: var(--kose-kart); background: var(--beyaz); }
   .en-yakin > span:last-child { display: grid; font-size: 15px; line-height: 22px; color: var(--gri); }
   .en-yakin small { font-size: 14.5px; line-height: 21px; }
+  .en-yakin strong span { display: inline-block; }
+  .en-yakin strong span::first-letter { text-transform: uppercase; }
   .en-yakin strong { font: 700 20px / 29px var(--font-baslik); color: var(--metin); }
 
   .yaklasan { margin-top: 14px; padding: 20px 22px 22px; border-radius: 26px; background: var(--erik); color: var(--beyaz); }
@@ -372,7 +374,7 @@ const durak = (no: number) => ({ no, saat: a.anlar[no][0], gorsel: gorsel(no ===
 <script>
   import { gunAdi, saatYaz } from '../data/takvim';
   import { gecisle } from '../scripts/gecis';
-  import { aktifHasta, tariheGore } from '../scripts/hesap';
+  import { aktifHasta, siradaki } from '../scripts/hesap';
 
   // Telefondaki "Merhaba" kartı: üyenin sıradaki randevusu
   const uye = aktifHasta();
@@ -380,7 +382,7 @@ const durak = (no: number) => ({ no, saat: a.anlar[no][0], gorsel: gorsel(no ===
     const kart = document.querySelector<HTMLElement>('[data-yaklasan]')!;
     const v = JSON.parse(kart.dataset.yaklasan!);
     const bul = (s: string) => kart.querySelector<HTMLElement>(`[data-${s}]`)!;
-    const r = uye.randevular.filter((x) => x.durum !== 'iptal').sort(tariheGore)[0];
+    const r = siradaki(uye);
     if (r) {
       bul('gun').textContent = `${gunAdi(r.gun, v.dil)}, ${saatYaz(r.saat, v.dil)}`;
       bul('kiminle').textContent = `${r.doktorAd}, ${v.turler[r.tur].toLocaleLowerCase(v.dil)}`;

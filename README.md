@@ -98,7 +98,7 @@ Site önce PSD'ye birebir uyularak yapıldı (`9c1759f` commit'i ve öncesi), so
 
 Renkler, fontlar, tasarımdaki bölümlerin metinleri ve sırası, doktor detayının iskeleti ve formlar tasarımdaki gibidir. Tasarımda olmayıp eklenenler: iletişim, 404, doktorlar, branşlar, görüntülü görüşme, sonuçlarım, giriş, hesabım, yönetim ve kurumsal sayfaları, dil bağlantısı ve 3D nesneler.
 
-Takvimde "bugün" 21 Aralık 2026 olarak sabittir. Böylece "Yarın, 22 Aralık Salı" gibi yazılar tasarımdaki ekranlarla aynı kalır (`src/data/takvim.ts`).
+Takvim gerçek günle çalışır: boş günler bugünden sonra başlar, pazar günleri ve tarihi değişmeyen resmî tatiller kapalıdır (`src/data/takvim.ts`). Tasarımdaki gün 21 Aralık 2026'dır. PSD ile yan yana bakarken adresin sonuna `?tarih=2026-12-21` yazılınca kartlar ve takvim o günü gösterir.
 
 ## Değerlendirme ölçütleri nerede karşılanıyor?
 
