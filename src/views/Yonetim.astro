@@ -1,0 +1,178 @@
+---
+import Sayfa from '../layouts/Sayfa.astro';
+import SayfaUst from '../components/SayfaUst.astro';
+import RandevuSaati from '../components/RandevuSaati.astro';
+import OnayKutusu from '../components/OnayKutusu.astro';
+import Buton from '../components/Buton.astro';
+import { metin, yol, type Dil } from '../i18n';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const m = metin(dil);
+const t = m.yonetim;
+const veri = { dil, t, turler: { klinikte: m.ortak.klinikte, goruntulu: m.ortak.goruntulu } };
+const durumlar = ['yeni', 'onayli', 'iptal'] as const;
+---
+<Sayfa dil={dil} aktif="yonetim" baslik={t.baslik} aciklama={t.aciklama} dizin={false}>
+  <div class="sarmal" data-yonetim data-veri={JSON.stringify(veri)}>
+    {/* Saatin ortasında onay bekleyen randevu sayısı, kalp sıradaki randevunun saatinde */}
+    <SayfaUst baslik={t.h1} giris={t.giris} renk="seftali" saat="1"><RandevuSaati foto={null} harf="+" /></SayfaUst>
+
+    <section class="kapali koyu" aria-labelledby="kapali" data-goster="misafir kendi ornek">
+      <h2 id="kapali">{t.kapali}</h2><p>{t.kapaliMetin}</p>
+      <Buton tur="vurgu" href={yol('giris', dil)} data-goster="misafir">{m.menu.giris}</Buton>
+      <Buton tur="vurgu" href={yol('giris', dil)} data-goster="kendi ornek" data-cikis>{m.menu.cikis}</Buton>
+    </section>
+
+    <div data-goster="yonetici">
+      <h2 class="gizli-metin">{t.sayilar}</h2>
+      <dl class="sayilar">{(['hasta', ...durumlar] as const).map((s) => <div><dt>{t.sayi[s]}</dt><dd data-sayi={s}>0</dd></div>)}</dl>
+
+      <section aria-labelledby="randevular">
+        <h2 id="randevular" tabindex="-1">{t.randevular}</h2>
+        <div class="cipler" role="group" aria-label={t.suz} data-suz>
+          <button type="button" class="cip" aria-pressed="true" data-deger="">{t.tumu}</button>
+          {durumlar.map((d) => <button type="button" class="cip" aria-pressed="false" data-deger={d}>{t.durum[d]}</button>)}
+        </div>
+        <p class="gizli-metin" role="status" data-haber></p>
+        <ul class="liste" data-randevular></ul>
+        <p class="yok" data-yok hidden>{t.yok}</p>
+      </section>
+
+      <section aria-labelledby="hastalar">
+        <h2 id="hastalar" tabindex="-1">{t.hastalar}</h2>
+        <ul class="liste" data-hastalar></ul>
+        <p class="gri kucuk">{t.not}</p>
+      </section>
+      <div class="cikis"><Buton tur="ikincil" href={yol('ana', dil)} data-cikis>{m.menu.cikis}</Buton></div>
+    </div>
+  </div>
+  <OnayKutusu vazgec={t.vazgec} />
+
+  <template data-kalip="randevu">
+    <li class="satir"><p class="saat-yazi"><strong data-saat></strong><small data-gun></small></p><p class="ne"><strong data-kim></strong><small data-doktor></small></p><span class="durum" data-durum></span><span class="islem"><button type="button" class="kucuk-dugme dolu" data-onayla>{t.onayla}</button><button type="button" class="kucuk-dugme" data-iptal>{t.iptal}</button><button type="button" class="kucuk-dugme" data-ac>{t.geriAl}</button></span></li>
+  </template>
+  <template data-kalip="hasta">
+    <li class="satir"><span class="harf" aria-hidden="true" data-harf></span><p class="ne"><strong data-ad></strong><small data-iletisim></small></p><span class="adet" data-adet></span><span class="islem"><button type="button" class="kucuk-dugme" data-sil>{t.sil}</button></span></li>
+  </template>
+</Sayfa>
+<style>
+  .kapali { display: grid; justify-items: start; gap: 14px; padding: 32px 24px; border-radius: 28px; background: var(--erik); color: var(--beyaz); }
+  .kapali h2 { font-size: clamp(30px, 5vw, 52px); line-height: 1.05; letter-spacing: -0.025em; color: var(--beyaz); }
+  .sayilar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .sayilar div { display: flex; flex-direction: column-reverse; padding: 18px 20px; border-radius: 24px; background: var(--acik-mor); }
+  .sayilar div:nth-child(2) { background: var(--erik); color: var(--beyaz); }
+  .sayilar dt { font-size: 15.5px; line-height: 22px; }
+  .sayilar dd { font: 700 clamp(48px, 7vw, 84px) / 1 var(--font-baslik); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  section { margin-top: 44px; }
+  .kapali { margin-top: 0; }
+  section > h2 { margin-bottom: 16px; font-size: clamp(28px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.02em; outline: none; }
+  .kapali > h2 { margin: 0; }
+  .liste { display: grid; gap: 10px; margin-block: 18px 14px; }
+  .satir { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 16px; padding: 16px 18px; border: 1.5px solid var(--cizgi); border-radius: 24px; background: var(--beyaz); }
+  .satir strong, .satir small { display: block; }
+  .satir small { font-size: 15px; line-height: 22px; color: var(--gri); }
+  .saat-yazi strong { font: 700 30px / 34px var(--font-baslik); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--erik); }
+  .ne { min-width: 0; overflow-wrap: anywhere; }
+  .ne strong { font-weight: 600; }
+  .satir .durum, .adet { justify-self: start; }
+  .adet { font-weight: 600; font-size: 15px; }
+  .islem { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  .satir > .durum, .satir > .adet { grid-column: 1; }
+  .satir > .islem { grid-column: 2; }
+  @media (max-width: 767px) { .satir:has(.saat-yazi) > .islem { grid-column: 1 / -1; justify-content: flex-start; } }
+  .kucuk-dugme { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--erik); border-radius: var(--kose-kucuk); background: var(--beyaz); font-weight: 600; font-size: 15.5px; color: var(--erik); transition: background var(--gecis); }
+  .kucuk-dugme:hover { background: var(--acik-mor); }
+  .dolu { background: var(--erik); color: var(--beyaz); }
+  .dolu:hover { background: var(--koyu-erik); }
+  .harf { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--acik-seftali); font: 700 21px / 30px var(--font-baslik); color: var(--erik); }
+  .cikis { margin-top: 28px; }
+  @media (min-width: 768px) {
+    .kapali { padding: 48px clamp(36px, 6vw, 72px); border-radius: 48px; }
+    .sayilar { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .sayilar div { padding: 24px 28px; border-radius: 32px; }
+    .satir { grid-template-columns: 150px minmax(0, 1fr) auto auto; padding: 14px 20px; }
+    .satir:has(.harf) { grid-template-columns: 48px minmax(0, 1fr) auto auto; }
+    .satir > .durum, .satir > .adet, .satir > .islem { grid-column: auto; }
+  }
+  @media (min-width: 1200px) { .islem { min-width: 190px; } }
+</style>
+<script>
+  import { gunAdi, saatYaz } from '../data/takvim';
+  import { gecisle } from '../scripts/gecis';
+  import { aktifHesap, durumDegistir, hesaplar, hesapSil, tariheGore, type Durum } from '../scripts/hesap';
+  import { saatiAyarla } from '../scripts/randevu-saati';
+  import { sor } from '../scripts/sor';
+
+  const kok = document.querySelector<HTMLElement>('[data-yonetim]')!;
+  const { t, dil, turler } = JSON.parse(kok.dataset.veri!);
+  const bul = <T extends HTMLElement>(s: string, nerede: ParentNode = kok) => nerede.querySelector<T>(s)!;
+  const kalip = (ad: string) => (document.querySelector<HTMLTemplateElement>(`[data-kalip="${ad}"]`)!.content.cloneNode(true) as DocumentFragment).firstElementChild as HTMLElement;
+  let suzgec = '';
+
+  /** Sonucu ekran okuyucuya söyler, silinen düğmenin odağını başlığa taşır. */
+  function bitir(haber: string, ad: string, baslik: string) {
+    ciz();
+    bul('[data-haber]').textContent = haber.replace('{ad}', () => ad);
+    bul(baslik).focus({ preventScroll: true });
+  }
+
+  function ciz() {
+    if (aktifHesap()?.rol !== 'yonetici') return;
+    const hastalar = hesaplar().filter((h) => h.rol === 'hasta');
+    const hepsi = hastalar.flatMap((h) => h.randevular.map((r) => ({ h, r }))).sort((a, b) => tariheGore(a.r, b.r));
+    const say = (d: Durum) => hepsi.filter((x) => x.r.durum === d).length;
+    for (const [ad, n] of Object.entries({ hasta: hastalar.length, yeni: say('yeni'), onayli: say('onayli'), iptal: say('iptal') })) bul(`[data-sayi="${ad}"]`).textContent = String(n);
+    saatiAyarla(bul('[data-rs]'), { ad: '', foto: null, harf: String(say('yeni')) }, hepsi.find((x) => x.r.durum !== 'iptal')?.r.saat ?? '');
+
+    const gorunen = hepsi.filter((x) => !suzgec || x.r.durum === suzgec);
+    bul('[data-yok]').hidden = gorunen.length > 0;
+    bul('[data-randevular]').replaceChildren(...gorunen.map(({ h, r }) => {
+      const li = kalip('randevu');
+      const yaz = (ad: string, yazi: string) => (bul(`[data-${ad}]`, li).textContent = yazi);
+      yaz('saat', saatYaz(r.saat, dil));
+      yaz('gun', gunAdi(r.gun, dil));
+      yaz('kim', r.kim === 'kendim' ? h.ad : `${r.kimAd} (${h.ad})`);
+      yaz('doktor', `${r.doktorAd}, ${turler[r.tur]}`);
+      yaz('durum', t.durum[r.durum]);
+      bul('[data-durum]', li).dataset.durum = r.durum;
+      const dugme = (ad: string, gorunur: boolean, durum: Durum, haber: string) => {
+        const d = bul<HTMLButtonElement>(`[data-${ad}]`, li);
+        d.hidden = !gorunur;
+        d.setAttribute('aria-label', `${d.textContent}: ${r.kimAd}, ${gunAdi(r.gun, dil)}, ${saatYaz(r.saat, dil)}`);
+        d.addEventListener('click', async () => {
+          if (durum === 'iptal' && !(await sor(t.iptalSor, `${r.kimAd}, ${gunAdi(r.gun, dil)}, ${saatYaz(r.saat, dil)}, ${r.doktorAd}`, t.iptal))) return;
+          durumDegistir(h.id, r.id, durum);
+          bitir(haber, r.kimAd, '#randevular');
+        });
+      };
+      dugme('onayla', r.durum === 'yeni', 'onayli', t.onaylandi);
+      dugme('iptal', r.durum !== 'iptal', 'iptal', t.iptalEdildi);
+      dugme('ac', r.durum === 'iptal', 'yeni', t.acildi);
+      return li;
+    }));
+
+    bul('[data-hastalar]').replaceChildren(...hastalar.map((h) => {
+      const li = kalip('hasta');
+      bul('[data-harf]', li).textContent = h.ad[0].toLocaleUpperCase(dil);
+      bul('[data-ad]', li).textContent = h.ornek ? `${h.ad} (${t.ornek})` : h.ad;
+      bul('[data-iletisim]', li).textContent = `${h.eposta}, ${h.telefon}`;
+      bul('[data-adet]', li).textContent = t.randevuSayisi.replace('{n}', String(h.randevular.length));
+      const sil = bul('[data-sil]', li);
+      sil.setAttribute('aria-label', `${sil.textContent}: ${h.ad}`);
+      sil.addEventListener('click', async () => {
+        if (!(await sor(t.silSor, t.silMetin.replace('{ad}', () => h.ad), t.sil))) return;
+        hesapSil(h.id);
+        bitir(t.silindi, h.ad, '#hastalar');
+      });
+      return li;
+    }));
+  }
+
+  kok.querySelectorAll<HTMLElement>('[data-suz] button').forEach((c) => c.addEventListener('click', () => gecisle(() => {
+    suzgec = c.dataset.deger!;
+    kok.querySelectorAll('[data-suz] button').forEach((d) => d.setAttribute('aria-pressed', String(d === c)));
+    ciz();
+  })));
+  ciz();
+  addEventListener('storage', ciz); // başka sekmede randevu alınınca liste kendiliğinden yenilenir
+</script>
