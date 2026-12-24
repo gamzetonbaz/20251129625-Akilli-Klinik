@@ -18,14 +18,13 @@ const gorseller = import.meta.glob<{ default: ImageMetadata }>('../assets/saat/*
   .sayfa-ust::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); border-radius: 0 0 var(--kose-panel) var(--kose-panel); background: var(--gok); }
   h1 { font-size: var(--dev-4); line-height: 1; letter-spacing: -0.035em; }
   p { max-width: 30em; margin-top: 12px; font-size: var(--giris); line-height: 1.5; }
-  .sade { grid-template-columns: 1fr; }
+  .sayfa-ust.sade { grid-template-columns: 1fr; }
   .koyu, .koyu h1 { color: var(--beyaz); }
   .sayfa-ust > :global(img), .sayfa-ust > :global(.rs) { width: 100%; view-transition-name: saat; }
   .sayfa-ust > :global(.rs) { width: 118%; margin-left: -12%; }
   @media (min-width: 768px) {
     .sayfa-ust > :global(.rs) { width: 100%; margin: 0; }
-    .sayfa-ust:not(.sade) { grid-template-columns: minmax(0, 1fr) clamp(200px, 25vw, 340px); }
-    .sayfa-ust { gap: var(--ara); margin-bottom: 48px; padding-block: calc(var(--ust-yuk) + 12px) 24px; }
+    .sayfa-ust { grid-template-columns: minmax(0, 1fr) clamp(200px, 25vw, 340px); gap: var(--ara); margin-bottom: 48px; padding-block: calc(var(--ust-yuk) + 12px) 24px; }
     .sayfa-ust::before { border-radius: 0 0 var(--kose-dev) var(--kose-dev); }
     p { margin-top: 20px; }
   }

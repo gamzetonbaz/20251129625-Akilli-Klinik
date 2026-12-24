@@ -141,11 +141,11 @@ Site statik olduğu için mesajı e-postaya Web3Forms çevirir. Koddaki anahtar 
 
 ## Test
 
-24 Aralık 2026'da canlı adreste, Lighthouse'un varsayılan mobil ayarıyla 14 sayfa ölçüldü: ana sayfa, doktorlar, doktor detayı, branşlar, randevu al, görüntülü görüşme, sonuçlarım, hesabım, giriş, kurumsal, iletişim ve üç İngilizce sayfa. Ana sayfanın performansı 99, kalan bütün puanlar 100 çıktı. Performans ölçümden ölçüme bir puan oynayabiliyor. Zorunlu sayfalar:
+24 Aralık 2026'da canlı adreste, Lighthouse'un varsayılan mobil ayarıyla 14 sayfa ölçüldü: ana sayfa, doktorlar, doktor detayı, branşlar, randevu al, görüntülü görüşme, sonuçlarım, hesabım, giriş, kurumsal, iletişim ve üç İngilizce sayfa. Sonuçlarım sayfasının performansı 99, kalan bütün puanlar 100 çıktı. Performans ölçümden ölçüme bir puan oynayabiliyor. Zorunlu sayfalar:
 
 | Sayfa | Performans | Erişilebilirlik | En iyi uygulamalar | SEO |
 | --- | --- | --- | --- | --- |
-| [Ana sayfa](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/) | 99 | 100 | 100 | 100 |
+| [Ana sayfa](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/) | 100 | 100 | 100 | 100 |
 | [Doktor detayı](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/doktorlar/kerem-aydin/) | 100 | 100 | 100 | 100 |
 | [Randevu al](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/randevu-al/) | 100 | 100 | 100 | 100 |
 | [İletişim](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/iletisim/) | 100 | 100 | 100 | 100 |
@@ -158,6 +158,7 @@ Diğer denetimler, Google Chrome ile:
 - **Karşıtlık:** Düğme, çip, saat ve menülerin normal, üzerine gelme ve basılı renkleri en az 8,2:1.
 - **Kod:** axe-core (WCAG 2.2 AA) taramasında ihlal yok, `npm run check` temiz.
 - **PSD ölçümü:** Birebir sürümde (`9c1759f`) 6 ekrandaki 444 yazı, simge ve kutu katmanının yeri site görüntüsüyle karşılaştırıldı. En büyük fark masaüstünde 2 px, mobilde 3 px.
+- **Takvim:** Tarayıcının saati altı farklı güne (cumartesi, 31 Aralık ve ay sonu dâhil) alınarak kartlar, takvim ve örnek randevular denendi.
 - **Üyelik:** Kayıt, giriş, yanlış şifre, aynı e-posta, randevu alma, değiştirme, iptal, yönetici onayı ve hesap silme iki dilde, telefon ve masaüstü genişliğinde denendi.
 - **İletişim formu:** Boş alan, hatalı adres, bağlantı kesintisi ve gerçek gönderim denendi, mesaj e-posta kutusuna ulaştı.
 
