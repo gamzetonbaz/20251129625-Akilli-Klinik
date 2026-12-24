@@ -13,6 +13,19 @@ Doktorlar, hastalar, telefon ve sağlık değerleri gerçek değildir.
 
 Ana sayfa tasarımdaki başlıktan yola çıkar: "Sağlığın, senin saatinde". Sayfa, kliniğin 08.00'de başlayan bir günüdür. Kaydırdıkça arka plan sabah şeftalisinden gece moruna döner ve on iki ilaç kapsülünden kurulan 3D saat bölümden bölüme uçar. Kalp akrep gibi dolaşıp saati gösterir, ortadaki nesne her bölümde değişir: fotoğraf, takvim, branş nesnesi, görüşme yapan telefon, tahlil tüpü.
 
+## Üyelik: kayıt, giriş ve yönetici
+
+Ziyaretçi [Giriş yap](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/giris/) sayfasından hesap açar, randevu alır, randevusunu Hesabım sayfasında görür, değiştirir ya da iptal eder. Üye olmadan alınan randevu, kişi kayıt olunca hesabına eklenir. Yönetici kayıtlı hastaları ve bütün randevuları görür, randevuyu onaylar ya da iptal eder; sonuç hastanın hesabına yansır.
+
+Denemek için iki örnek hesap var, ikisi de giriş sayfasında yazar:
+
+| Hesap | E-posta | Şifre |
+| --- | --- | --- |
+| Örnek hasta | `elif@ornek.com` | `elif12345` |
+| Örnek yönetici | `yonetici@ornek.com` | `yonetici123` |
+
+**Bu bir gösterimdir.** Site statiktir, sunucusu ve veritabanı yoktur. Hesaplar ve randevular tarayıcının `localStorage` alanında durur, bu yüzden yalnızca açıldıkları tarayıcıda görünür ve yönetici de yalnızca o tarayıcıdaki kayıtları görür. Şifre düz yazı olarak saklanmaz (PBKDF2 özeti ve tuz), ama tarayıcıdaki veriyi kullanıcı değiştirebileceği için bu gerçek bir güvenlik sınırı değildir. Gerçek bir klinikte bu denetim sunucuda yapılır. Kod: `src/scripts/hesap.ts`.
+
 ## Kurulum
 
 Node.js 22.23.4 veya üstü gerekir.
@@ -45,12 +58,12 @@ src/
   styles/tokens.css    stil rehberi: renk, yazı, boşluk, köşe, grid
   styles/global.css    fontlar, form öğeleri, çip, saat kutusu, hareket kuralları
   i18n/                tr.ts ve en.ts metinleri, iki dilin adres eşleşmesi
-  data/                asıl adres, doktorlar, branşlar, takvim, şikâyetten branş önerisi
+  data/                asıl adres, doktorlar, branşlar, takvim, örnek hesaplar, şikâyetten branş önerisi
   components/          tekrar kullanılan parçalar (Buton, Header, DoktorKarti, Takvim...)
   layouts/Sayfa.astro  ortak iskelet: başlık, açıklama, OG, JSON-LD, menü, alt bilgi
   views/               sayfaların içeriği, iki dil aynı dosyayı kullanır
   pages/               adresler: Türkçe kökte, İngilizce /en/ altında
-  scripts/             form doğrulama, takvim, 3D modeller ve sahneler
+  scripts/             form doğrulama, üyelik, takvim, 3D modeller ve sahneler
   assets/              fotoğraflar ve 3D sahnelerin durağan görüntüleri
 public/                fontlar, favicon, paylaşım görseli
 ```
@@ -77,9 +90,10 @@ Site önce PSD'ye birebir uyularak yapıldı (`9c1759f` commit'i ve öncesi), so
 | Görüntülü görüşme bölümü | Fotoğraf | Ekranı kaydırdıkça değişen 3D telefon. Fotoğraf Görüntülü görüşme sayfasında |
 | Üst menü | Sayfaya yapışık beyaz bant | Yüzen, yuvarlak köşeli menü. Öğeler ve sıraları aynı |
 | Randevu al başlığı | 46 px başlık | Renkli açılış bandı ve büyük başlık. Formun ilk adımı tasarımdaki gibi |
+| Menü ve telefondaki "Merhaba Elif" kartı | Elif'in hesabı açık çizilmiş | Giriş yapmayana giriş bağlantısı, üyeye kendi adı ve randevusu. Örnek hasta hesabıyla tasarımdaki hâli görünür |
 | Randevu al, 2. adım ve onay | Çizilmedi, yalnızca adım adları var | Takvimin yanında seçilen saati gösteren kapsül saat; onayda saat 3D kurulur, kalp seçilen saatte durur |
 
-Renkler, fontlar, metinler, bölüm sırası, doktor detayı ve formlar tasarımdaki gibidir. Tasarımda olmayıp eklenenler: iletişim, 404, doktorlar, branşlar, görüntülü görüşme, sonuçlarım, hesabım ve kurumsal sayfaları, dil bağlantısı ve 3D nesneler.
+Renkler, fontlar, metinler, bölüm sırası, doktor detayı ve formlar tasarımdaki gibidir. Tasarımda olmayıp eklenenler: iletişim, 404, doktorlar, branşlar, görüntülü görüşme, sonuçlarım, giriş, hesabım, yönetim ve kurumsal sayfaları, dil bağlantısı ve 3D nesneler.
 
 Takvimde "bugün" 21 Aralık 2026 olarak sabittir. Böylece "Yarın, 22 Aralık Salı" gibi yazılar tasarımdaki ekranlarla aynı kalır (`src/data/takvim.ts`).
 
@@ -89,7 +103,7 @@ Takvimde "bugün" 21 Aralık 2026 olarak sabittir. Böylece "Yarın, 22 Aralık 
 | --- | --- |
 | **1. Tasarıma sadakat** | Renk, font, metin, bölüm sırası ve doktor detayı tasarımdan gelir, ayrılan yerler yukarıdaki tabloda; HEX, punto, boşluk ve 12 kolonluk grid değerleri `src/styles/tokens.css` |
 | **2. Stil rehberi** | Değişkenler `tokens.css`; buton durumları `src/components/Buton.astro`; form durumları `global.css`; ortak parçalar `src/components/` |
-| **3. Sayfalar, menü, dil** | Menü ve hamburger `Header.astro`; etkin sayfa `aria-current="page"`; dil bağlantısı aynı sayfanın diğer dilini açar (`src/i18n/index.ts`); iletişim formu `Iletisim.astro` doğrular ve [Web3Forms](https://web3forms.com) ile e-posta olarak gönderir, servis adresi ve anahtarı `src/data/site.ts`; 404 `Yok.astro` |
+| **3. Sayfalar, menü, dil** | Menü ve hamburger `Header.astro`; etkin sayfa `aria-current="page"`; dil bağlantısı aynı sayfanın diğer dilini açar (`src/i18n/index.ts`); iletişim formu `Iletisim.astro` doğrular ve [Web3Forms](https://web3forms.com) ile e-posta olarak gönderir, servis adresi ve anahtarı `src/data/site.ts`; 404 `Yok.astro`; kayıt ve giriş `Giris.astro`, `Hesap.astro`, `Yonetim.astro` |
 | **4. Responsive** | Stiller önce mobil yazıldı, 768 ve 1200 px'te genişler; mobil sekme çubuğu `SekmeCubugu.astro` |
 | **5. Etkileşim** | Kaydırmayla ilerleyen 3D saat `src/scripts/saat-sahnesi.ts`; seçilen saate giden kalp ve onay sahnesi `RandevuSaati.astro`, `src/scripts/randevu-sahnesi.ts`; slider ve menü durumları `Ana.astro`, `Header.astro`; kart eğimi ve ışığı `src/scripts/egim.ts`; süzme ve sayfa geçişleri `src/scripts/gecis.ts`, `global.css`; `prefers-reduced-motion` kuralları `global.css` ve 3D sahnelerde |
 | **6. Erişilebilirlik** | İçeriğe geç bağlantısı, sıralı başlıklar, etiketli form alanları, görünür odak, Esc ile kapanan menüler; 3D nesnelerin metin karşılığı `src/data/branslar.ts` |
@@ -103,7 +117,7 @@ Site statik olduğu için mesajı e-postaya Web3Forms çevirir. Koddaki anahtar 
 ### Eksik kalanlar
 
 - Tanıtım videosu henüz yok.
-- Randevu formu gerçek kayıt oluşturmaz.
+- Randevular ve hesaplar yalnızca tarayıcıda durur, gerçek bir klinik kaydı oluşmaz. SMS ve hatırlatma gönderilmez.
 
 ## 3D nesneler
 
@@ -129,11 +143,12 @@ Site statik olduğu için mesajı e-postaya Web3Forms çevirir. Koddaki anahtar 
 
 Diğer denetimler, Google Chrome ile:
 
-- **Genişlik:** Sayfalar 320 ile 2560 px arasındaki genişliklerde açıldı, yatay kaydırma yok. 38 sayfada kırık bağlantı ve JavaScript hatası yok. 390 px'te düğme ve menü bağlantıları en az 44 x 44 px.
+- **Genişlik:** Sayfalar 320 ile 2560 px arasındaki genişliklerde açıldı, yatay kaydırma yok. 42 sayfada kırık bağlantı ve JavaScript hatası yok. 390 px'te düğme ve menü bağlantıları en az 44 x 44 px.
 - **Klavye:** Tab ile bütün sayfa türleri gezildi, odak her öğede görünüyor. Menü ve branş paneli Esc ile kapanıyor, odak açan düğmeye dönüyor. Slider ok tuşlarıyla değişiyor.
 - **Karşıtlık:** Düğme, çip, saat ve menülerin normal, üzerine gelme ve basılı renkleri en az 8,2:1.
 - **Kod:** axe-core (WCAG 2.2 AA) taramasında ihlal yok, `npm run check` temiz.
 - **PSD ölçümü:** Birebir sürümde (`9c1759f`) 6 ekrandaki 444 yazı, simge ve kutu katmanının yeri site görüntüsüyle karşılaştırıldı. En büyük fark masaüstünde 2 px, mobilde 3 px.
+- **Üyelik:** Kayıt, giriş, yanlış şifre, aynı e-posta, randevu alma, değiştirme, iptal, yönetici onayı ve hesap silme iki dilde, telefon ve masaüstü genişliğinde denendi.
 - **İletişim formu:** Boş alan, hatalı adres, bağlantı kesintisi ve gerçek gönderim denendi, mesaj e-posta kutusuna ulaştı.
 
 ## Kaynaklar
