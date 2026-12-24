@@ -11,7 +11,7 @@ interface Props { dil: Dil }
 const { dil } = Astro.props;
 const m = metin(dil);
 const t = m.gorusme;
-const kerem = doktorlar[0];
+const asli = doktorlar.find((d) => d.id === 'asli-koran')!; // hastaya, yani kameraya bakan portre
 ---
 <Sayfa dil={dil} aktif="gorusme" baslik={t.baslik} aciklama={t.aciklama}>
   <div class="sarmal">
@@ -19,8 +19,10 @@ const kerem = doktorlar[0];
     <div class="ust">
       <div class="ekran">
         <Image src={foto} alt={m.ana.gorusAlt} widths={[420, 840, 1280, 1800]} sizes="(min-width: 1200px) 1110px, 100vw" quality={80} loading="eager" fetchpriority="high" class="foto" />
-        <div class="kucuk-ekran"><Image src={kerem.portre} alt={m.ana.gorusDoktor} widths={[180, 360, 540]} sizes="(min-width: 768px) 210px, 104px" loading="eager" /></div>
-        <p class="kimlik" aria-hidden="true"><b>{kerem.ad}</b><span>{m.ana.ekran.sure}</span></p>
+        <div class="kucuk-ekran">
+          <Image src={asli.portre} alt={m.ana.gorusDoktor} widths={[180, 360, 540]} sizes="(min-width: 768px) 230px, 124px" loading="eager" />
+          <p class="kimlik" aria-hidden="true"><b>{asli.ad}</b><span>{m.ana.ekran.sure}</span></p>
+        </div>
       </div>
       <div>
         <ol>{m.ana.adimlar.map(([b, a], i) => <li><span aria-hidden="true">{i + 1}</span><div><h2>{b}</h2><p>{a}</p></div></li>)}</ol>
@@ -38,9 +40,9 @@ const kerem = doktorlar[0];
   /* Görüşme ekranı: hasta büyük, doktor köşedeki pencerede */
   .ekran { position: relative; overflow: clip; border-radius: var(--kose-panel); }
   .ekran .foto { width: 100%; aspect-ratio: 4 / 3.6; object-fit: cover; object-position: 62% 50%; }
-  .kucuk-ekran { position: absolute; right: 14px; bottom: 14px; width: 104px; overflow: clip; border: 3px solid var(--beyaz); border-radius: 18px; background: var(--seftali); }
-  .kimlik { position: absolute; left: 14px; bottom: 14px; display: grid; padding: 10px 16px; border-radius: 16px; background: rgb(42 27 61 / 0.86); color: var(--beyaz); font-size: 15px; line-height: 21px; }
-  .kimlik span::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: var(--seftali); }
+  .kucuk-ekran { position: absolute; right: 14px; bottom: 14px; width: 124px; overflow: clip; border: 3px solid var(--beyaz); border-radius: 18px; background: var(--seftali); }
+  .kimlik { position: absolute; inset: auto 0 0; display: grid; padding: 6px 10px; background: rgb(42 27 61 / 0.86); color: var(--beyaz); font-size: 14px; line-height: 19px; }
+  .kimlik span::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--seftali); }
   ol { display: grid; gap: 28px; margin-bottom: 32px; }
   ol li { display: flex; gap: 16px; }
   ol span { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--acik-mor); font: 700 20px / 29px var(--font-baslik); color: var(--erik); }
@@ -56,8 +58,8 @@ const kerem = doktorlar[0];
   .acil h2 { color: var(--metin); }
   @media (min-width: 768px) {
     .ekran .foto { aspect-ratio: 16 / 9; object-position: 50% 50%; }
-    .kucuk-ekran { right: 28px; bottom: 28px; width: 210px; border-width: 5px; border-radius: 28px; }
-    .kimlik { left: 28px; bottom: 28px; padding: 14px 22px; font-size: 18px; line-height: 26px; }
+    .kucuk-ekran { right: 28px; bottom: 28px; width: 230px; border-width: 5px; border-radius: 28px; }
+    .kimlik { padding: 10px 18px; font-size: 16px; line-height: 23px; }
     ol { grid-template-columns: repeat(3, 1fr); gap: var(--ara); }
     .ust { gap: 40px; }
     .alt { grid-template-columns: 1fr 1fr; gap: var(--ara); }

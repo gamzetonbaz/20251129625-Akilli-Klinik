@@ -45,8 +45,8 @@ export default {
     ],
     hekimler: ['Lacivert formalı, boynunda stetoskopla gülen Dr. Kerem Aydın', 'Beyaz önlüklü, gözlüklü Dr. Nihat Ergun gülümsüyor'],
     // Muayene odası: tam ekrana açılan fotoğraf
-    muayeneBaslik: ['Randevu hızlı,', 'muayene acelesiz'], muayeneMetin: 'Doktorun önce seni dinler. Tetkikleri yalnızca gerekliyse ister, sonucu da kendisi anlatır.', muayeneBag: 'Dr. Aslı Koran’ı tanı',
-    muayeneAlt: 'Muayene odasında dedesiyle gelen çocuğu dinleyen Dr. Aslı Koran',
+    muayeneBaslik: ['Randevu hızlı,', 'muayene acelesiz'], muayeneMetin: 'Doktorun önce seni dinler. Tetkikleri yalnızca gerekliyse ister, sonucu da kendisi anlatır.', muayeneBag: 'Dr. Nihat Ergun’u tanı',
+    muayeneAlt: 'Muayene odasında bir çocuk ve annesiyle konuşan Dr. Nihat Ergun',
     ekran: { saatSec: 'Saatini seç', gun: 'Yarın', saatler: ['13.00', '14.30', '16.00'], onayla: 'Randevuyu onayla', doktor: 'Dr. Kerem Aydın', brans: 'Kardiyoloji', sure: '04.12', hazir: 'Reçeten hazır', satirlar: [['Doktorun', 'Dr. Kerem Aydın'], ['Kullanım', 'Sabah ve akşam, tok'], ['Kontrol', 'Bir hafta sonra']] as [string, string][], ac: 'Sonuçlarımda aç' },
     merhaba: 'Merhaba', yaklasan: 'Yaklaşan randevun', yaklasanGiris: 'Randevularını görmek için giriş yap.', yaklasanYok: 'Yaklaşan randevun yok.', randevumuGor: 'Randevumu gör', katil: 'Görüşmeye katıl',
     saatler: 'En yakın boş saatler', saatlerNot: 'Saate dokun, randevun hazır olsun.', tumDoktorlar: 'Tüm doktorları gör',
@@ -56,8 +56,9 @@ export default {
     sikListe: ['Öksürük', 'Baş ağrısı', 'Ciltte döküntü', 'Çarpıntı'],
     onerSonuc: '{brans} uygun görünüyor. Bu bir tanı değildir.', onerRandevu: 'Bu branştan randevu al',
     onerYok: 'Bu şikâyet için branş bulamadık. Başka kelimelerle yaz ya da 0850 000 00 00 numarasını ara.', onerBos: 'Önce şikâyetini yaz.',
+    onerAcil: 'Şu an yaşıyorsan bu acil bir durum olabilir. Randevu bekleme, 112’yi ara.',
     gorusBaslik: ['Kliniğe gelmeden', 'doktorunla görüş'],
-    gorusAlt: 'Dizüstü bilgisayarında görüntülü görüşme yapan genç adam', gorusDoktor: 'Görüşmedeki doktor: Dr. Kerem Aydın',
+    gorusAlt: 'Dizüstü bilgisayarında görüntülü görüşme yapan genç adam', gorusDoktor: 'Görüşmedeki doktor: Dr. Aslı Koran',
     adimlar: [
       ['Saatini seç', 'Görüntülü görüşme yapan doktorların boş saatlerini gör.'],
       ['Bağlantıya dokun', 'Hatırlatma bir saat önce telefonuna gelir.'],
@@ -77,7 +78,7 @@ export default {
       ['Eski tahlillerimi yükleyebilir miyim?', 'Evet. Sonuçlarım sayfasına fotoğraf ya da PDF ekleyebilirsin, doktorun görüşmeden önce görür.'],
     ],
     randevu: 'Randevu al', oncekiAy: 'Önceki ay', sonrakiAy: 'Sonraki ay', gunSec: 'Gün seç', saatSec: 'Saat seç',
-    kimin: 'Kimin için?', kisiler: [['cocuk', 'Çocuğum, Deniz'], ['kendim', 'Kendim, Elif'], ['yakin', 'Başka yakınım']], kendimAdli: 'Kendim, {ad}', cocuguAdsiz: 'Çocuğum',
+    kimin: 'Kimin için?', kisiler: [['cocuk', 'Çocuğum', 'Çocuğum, Deniz'], ['kendim', 'Kendim', 'Kendim, Elif'], ['yakin', 'Başka yakınım', '']], kendimAdli: 'Kendim, {ad}',
     onayla: 'Randevuyu onayla', hatirlat: 'Randevudan bir saat önce hatırlatma göndeririz. İki saat öncesine kadar ücretsiz iptal edersin.',
     hatirlatKisa: 'Bir saat önce hatırlatma göndeririz.',
     once: 'Gelmeden önce', onceListe: ['Dijital kaydını evde tamamla', 'Eski sonuçlarını yükle', 'Kimliğini yanına al'],
@@ -145,7 +146,7 @@ export default {
   },
 
   kurumsal: {
-    foto: 'Hastasının tansiyonunu ölçen Dr. Nihat Ergun',
+    foto: 'Danışanını dinleyen Uzm. Psk. Ece Varol',
     baslik: 'Kurumsal | Gamzeli Klinik', aciklama: 'Gamzeli Klinik hakkında bilgi, sık sorulan sorular, KVKK, çerez ve erişilebilirlik açıklamaları.',
     h1: 'Kurumsal', giris: 'Gamzeli Klinik, randevuyu, görüşmeyi ve sonucu tek hesapta birleştiren kurgusal bir akıllı kliniktir.',
     hakkinda: 'Hakkımızda', hakkindaMetin: [
@@ -175,7 +176,7 @@ export default {
   randevu: {
     baslik: 'Randevu al | Gamzeli Klinik', aciklama: 'Kimin için olduğunu, branşı ve saati seç, randevunu üç adımda onayla.',
     h1: 'Randevu al', adimlar: ['Branş ve kişi', 'Doktor ve saat', 'Onay'], adim: 'Adım',
-    kimin: 'Randevu kimin için?', kisiler: [['kendim', 'Kendim', 'Elif, 32'], ['cocuk', 'Çocuğum', 'Deniz, 6'], ['yakin', 'Başka yakınım', 'Yeni kişi ekle']], yakinAd: 'Yakınının adı', cocukAd: 'Çocuğunun adı', cocukEkle: 'Adını yaz',
+    kimin: 'Randevu kimin için?', kisiler: [['kendim', 'Kendim', 'Kendi adıma', 'Elif, 32'], ['cocuk', 'Çocuğum', 'Adını yaz', 'Deniz, 6'], ['yakin', 'Başka yakınım', 'Yeni kişi ekle', '']], yakinAd: 'Yakınının adı', cocukAd: 'Çocuğunun adı',
     uyeMi: 'Hesabın varsa', uyeGiris: 'giriş yap', uyeSon: ', bilgilerin kendiliğinden gelsin.',
     nasil: 'Nasıl görüşmek istersin?', bransBaslik: 'Branş ve şikâyet', brans: 'Branş', sikayet: 'Şikâyetin (isteğe bağlı)', sikayetOrnek: 'Örneğin: geçmeyen öksürük',
     oneri: '{sikayet} için {brans} uygun görünüyor. Bu bir tanı değildir.', oneriGec: '{brans} seç',

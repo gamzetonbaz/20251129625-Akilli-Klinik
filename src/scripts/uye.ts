@@ -8,6 +8,8 @@ if (h) {
   document.querySelectorAll<HTMLElement>('[data-uye-harf]').forEach((o) => (o.textContent = ilkAd[0].toLocaleUpperCase(document.documentElement.lang)));
   // "Kendim, Elif" gibi yazılarda {ad} yerine kişinin adı gelir
   if (h.rol === 'hasta') document.querySelectorAll<HTMLElement>('[data-ben]').forEach((o) => (o.textContent = o.dataset.ben!.replace('{ad}', () => ilkAd)));
+  // Tasarımdaki kişiler (Elif, 32 ve Deniz, 6) yalnızca örnek hastaya aittir
+  if (h.ornek) document.querySelectorAll<HTMLElement>('[data-ornek]').forEach((o) => (o.textContent = o.dataset.ornek!));
 } else if (document.documentElement.dataset.oturum) {
   cikisYap(); // hesap silinmiş ama oturum kalmış
   delete document.documentElement.dataset.oturum;

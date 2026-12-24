@@ -22,6 +22,7 @@ const adlar = Object.fromEntries(branslar.map((b) => [b.id, b[dil]]));
       <Buton type="submit">{m.oner}</Buton>
     </div>
     <div class="cevap" role="status">
+      <a class="acil" href="tel:112" data-acil-bag hidden><Icon ad="telefon" />{m.onerAcil}</a>
       <p data-cevap hidden></p>
       <a data-bag hidden>{m.onerRandevu}<Icon ad="ok" boyut={20} /></a>
     </div>
@@ -38,6 +39,8 @@ const adlar = Object.fromEntries(branslar.map((b) => [b.id, b[dil]]));
   .arama .kutu { padding-right: 50px; }
   .cevap:has(> :not([hidden])) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 14px; padding: 12px 17px; border-radius: var(--kose); background: var(--beyaz); font-size: 16px; line-height: 24px; }
   .cevap a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; color: var(--erik); text-decoration: underline; text-underline-offset: 3px; }
+  .cevap .acil { gap: 12px; margin: -4px -9px 4px; padding: 10px 14px; border-radius: 14px; background: var(--seftali); color: var(--metin); }
+  .cevap .acil :global(svg) { flex: none; }
   .sik { margin-block: 20px 10px; font-weight: 600; font-size: 15px; line-height: 22px; }
   @media (min-width: 768px) {
     .oneri { padding: 36px; }
@@ -54,10 +57,11 @@ const adlar = Object.fromEntries(branslar.map((b) => [b.id, b[dil]]));
   }
 </style>
 <script>
-  import { bransOner } from '../data/sikayet';
+  import { acilMi, bransOner, cocukMu } from '../data/sikayet';
   const form = document.querySelector<HTMLFormElement>('[data-oneri]')!;
   const kutu = form.querySelector('input')!;
   const cevap = form.querySelector<HTMLElement>('[data-cevap]')!;
+  const acil = form.querySelector<HTMLElement>('[data-acil-bag]')!;
   const bag = form.querySelector<HTMLAnchorElement>('[data-bag]')!;
   const adlar = JSON.parse(form.dataset.adlar!);
   form.addEventListener('submit', (e) => {
@@ -65,10 +69,11 @@ const adlar = Object.fromEntries(branslar.map((b) => [b.id, b[dil]]));
     const yazi = kutu.value.trim();
     const brans = yazi ? bransOner(yazi) : null;
     cevap.hidden = false;
+    acil.hidden = !acilMi(yazi);
     bag.hidden = !brans;
     cevap.textContent = !yazi ? form.dataset.bos! : brans ? form.dataset.sonuc!.replace('{brans}', adlar[brans]) : form.dataset.yok!;
     if (brans) document.dispatchEvent(new CustomEvent('brans-onerildi', { detail: brans }));
-    if (brans) bag.href = `${form.dataset.randevu}?${new URLSearchParams({ brans, sikayet: yazi })}`;
+    if (brans) bag.href = `${form.dataset.randevu}?${new URLSearchParams({ brans, sikayet: yazi, ...(cocukMu(yazi) && { kim: 'cocuk' }) })}`;
     if (!yazi) kutu.focus();
   });
   form.querySelectorAll('[data-ornek]').forEach((c) => c.addEventListener('click', () => {

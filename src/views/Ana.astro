@@ -35,7 +35,6 @@ const suzgec = ['kardiyoloji', 'cocuk', 'dermatoloji', 'dahiliye'];
 const kartlar = doktorlar.slice(0, 4);
 // Açılıştaki iki slaydın doktoru
 const hekimler = [{ d: doktorlar[0], foto: heroKerem }, { d: doktorlar[1], foto: heroNihat }];
-const asli = doktorlar.find((d) => d.id === 'asli-koran')!;
 const gorseller = import.meta.glob<{ default: ImageMetadata }>('../assets/saat/*.png', { eager: true });
 const gorsel = (ad: string) => gorseller[`../assets/saat/${ad}.png`].default;
 // Telefon ekranındaki yazılar dile göre değiştiği için o durağın iki görseli var.
@@ -58,6 +57,13 @@ const durak = (no: number) => ({ no, saat: a.anlar[no][0], gorsel: gorsel(no ===
             </div>
           ))}
         </div>
+        <div class="hero-alt">
+          <div class="hero-buton">
+            <Buton href={yol('randevu', dil)}>{m.menu.randevu}</Buton>
+            <Buton tur="ikincil" ikon="gorusme" href={yol('gorusme', dil)}>{m.menu.gorusme}</Buton>
+          </div>
+          <p class="guven"><Icon ad="onay" boyut={22} />{a.guven}</p>
+        </div>
         <div class="hekimler">
           <Durak {...durak(0)} />
           {hekimler.map((h, i) => (
@@ -70,15 +76,8 @@ const durak = (no: number) => ({ no, saat: a.anlar[no][0], gorsel: gorsel(no ===
             <span><small>{a.enYakin}</small><strong><span data-sira={d.ilk.sira} data-yazim="kisa">{gunYaz(d.ilk.sira, dil, 'kisa')}</span>, {saatYaz(d.ilk.saatler[0], dil)}</strong><span>{d.ad}</span></span>
           </a>
         ))}
-        <div class="hero-alt">
-          <div class="hero-buton">
-            <Buton href={yol('randevu', dil)}>{m.menu.randevu}</Buton>
-            <Buton tur="ikincil" ikon="gorusme" href={yol('gorusme', dil)}>{m.menu.gorusme}</Buton>
-          </div>
-          <p class="guven"><Icon ad="onay" boyut={22} />{a.guven}</p>
-          <div class="noktalar">
-            {a.slaytlar.map((s, i) => <button type="button" aria-label={`${a.slayt} ${i + 1}: ${s.baslik.join(' ')}`} aria-current={i === 0 ? 'true' : undefined} data-nokta={i}><span></span></button>)}
-          </div>
+        <div class="noktalar">
+          {a.slaytlar.map((s, i) => <button type="button" aria-label={`${a.slayt} ${i + 1}: ${s.baslik.join(' ')}`} aria-current={i === 0 ? 'true' : undefined} data-nokta={i}><span></span></button>)}
         </div>
       </div>
 
@@ -129,7 +128,7 @@ const durak = (no: number) => ({ no, saat: a.anlar[no][0], gorsel: gorsel(no ===
       <div class="ic">
         <h2 id="sinema-baslik">{a.muayeneBaslik[0]} <span>{a.muayeneBaslik[1]}</span></h2>
         <p class="giris">{a.muayeneMetin}</p>
-        <Buton tur="vurgu" href={doktorYolu(asli.id, dil)}>{a.muayeneBag}</Buton>
+        <Buton tur="vurgu" href={doktorYolu(doktorlar[1].id, dil)}>{a.muayeneBag}</Buton>
       </div>
     </section>
 
@@ -148,7 +147,7 @@ const durak = (no: number) => ({ no, saat: a.anlar[no][0], gorsel: gorsel(no ===
         <div>
           <p class="an"><b>{a.anlar[3][1]}</b> {a.anlar[3][2]}</p>
           <h2 id="gorus-baslik">{a.gorusBaslik.join(' ')}</h2>
-          <ol>{a.adimlar.map(([b, t]) => <li><h3>{b}</h3><p>{t}</p></li>)}</ol>
+          <ol>{a.adimlar.map(([b, t], i) => <li><span aria-hidden="true">{i + 1}</span><div><h3>{b}</h3><p>{t}</p></div></li>)}</ol>
           <Buton ikon="gorusme" href={yol('gorusme', dil)}>{m.menu.gorusme}</Buton>
         </div>
         <Durak {...durak(3)} />
@@ -202,11 +201,11 @@ const durak = (no: number) => ({ no, saat: a.anlar[no][0], gorsel: gorsel(no ===
   .yakin { --gok: var(--koyu-erik); padding-bottom: 72px; }
   .yakin::before { inset-block-end: 0 !important; }
   .sonuclar, .yakin { color: var(--beyaz); }
-  .ic { width: min(100% - 2 * var(--kenar), 1320px); margin-inline: auto; }
+  .ic { width: min(100% - 2 * var(--kenar), var(--icerik)); margin-inline: auto; }
 
   .an { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; margin-bottom: 14px; font-weight: 600; font-size: 17px; line-height: 26px; }
   .an b { font: 700 24px / 30px var(--font-baslik); font-variant-numeric: tabular-nums; }
-  .bolum h2 { max-width: 13em; font-size: clamp(36px, 5.6vw, 88px); line-height: 1.02; letter-spacing: -0.03em; }
+  .bolum h2 { max-width: 13em; font-size: clamp(36px, 5.2vw, 76px); line-height: 1.02; letter-spacing: -0.03em; }
   .koyu h2 { color: var(--beyaz); }
   .giris { max-width: 26em; margin-top: 18px; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.5; }
   :global(.durak) { width: min(100%, 400px); margin-inline: auto; }
@@ -226,6 +225,7 @@ const durak = (no: number) => ({ no, saat: a.anlar[no][0], gorsel: gorsel(no ===
   .hekimler :global(.h1) { right: auto; left: -25.4%; height: 95%; }
   .dev, .en-yakin, .hero-alt, .kisayollar, .yaklasan { position: relative; z-index: 1; }
   .hero-buton { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+  @media (max-width: 767px) { .hero-buton { gap: 10px; } .hero-buton :global(.buton) { padding-inline: 16px; } }
   .guven { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 600; font-size: 16px; line-height: 24px; }
   .guven :global(svg) { flex: none; }
   .noktalar { display: flex; margin: 6px 0 0 -8px; }
@@ -272,7 +272,7 @@ const durak = (no: number) => ({ no, saat: a.anlar[no][0], gorsel: gorsel(no ===
   .sinema { --gok: linear-gradient(var(--zemin) 50%, var(--acik-seftali) 50%); display: grid; align-items: end; min-height: 92svh; padding-block: 45svh 56px; color: var(--beyaz); }
   .bolum.sinema::before { border-radius: 0; }
   .perde { position: absolute; z-index: -1; inset: 0; overflow: clip; }
-  .perde :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 88% 50%; }
+  .perde :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 53% 50%; }
   .perde::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(37 18 60 / 0.92), rgb(37 18 60 / 0.62) 34%, transparent 66%); }
   .sinema h2 { max-width: none; font-size: clamp(44px, 8.4vw, 150px); line-height: 0.96; letter-spacing: -0.045em; }
   .sinema h2 span { display: block; color: var(--seftali); }
@@ -287,7 +287,8 @@ const durak = (no: number) => ({ no, saat: a.anlar[no][0], gorsel: gorsel(no ===
 
   /* 14.30 */
   .gorus ol { margin-block: 28px; }
-  .gorus li { padding-block: 16px; border-top: 2px solid var(--erik); }
+  .gorus li { display: flex; gap: 18px; padding-block: 16px; border-top: 2px solid var(--erik); }
+  .gorus li > span { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--erik); font: 700 20px / 29px var(--font-baslik); color: var(--beyaz); }
   .gorus h3 { font-size: clamp(21px, 2vw, 28px); line-height: 1.25; }
   .gorus li p { margin-top: 4px; font-size: 17px; line-height: 26px; }
 
@@ -323,34 +324,37 @@ const durak = (no: number) => ({ no, saat: a.anlar[no][0], gorsel: gorsel(no ===
     .kartlar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.7vw, 24px); margin: 0; padding: 0; overflow: visible; }
     .kartlar :global(.kart) { width: auto; }
     .sinema { min-height: 100svh; padding-block: 40svh 90px; }
-    .perde :global(img) { object-position: 50% 40%; }
+    .perde :global(img) { object-position: 50% 20%; }
     .iki { grid-template-columns: 1fr 1fr; align-items: center; gap: var(--ara); }
     .iki :global(.durak) { width: 100%; }
     .ters :global(.durak) { order: -1; }
     .gorus :global(.durak) { position: sticky; top: calc(50svh - 22vw); align-self: start; }
+  }
+  /* Açılışta doktor sağda, yazı solda: tabletin yatay hâlinden başlar */
+  @media (min-width: 960px) {
+    .hero { padding-bottom: 90px; }
+    .hero > .ic:first-child { position: relative; display: flex; flex-direction: column; min-height: calc(100svh - var(--ust-yuk) - 40px); }
+    .hekimler { --boy: min(88svh, 56vw); position: absolute; right: calc(50% - 50vw); bottom: -34px; margin: 0; }
+    .dev { font-size: min(8.2vw, 18svh, 136px); }
+    :global([lang='en']) .dev { font-size: min(7.8vw, 17svh, 128px); }
+    .slaytlar { margin-top: auto; }
+    .hero-metin { position: absolute; top: 58px; max-width: 21em; margin: 0; font-size: 21px; line-height: 32px; }
+    .hero-alt { margin-top: 26px; }
+    .hero-buton { margin: 0; }
+    .noktalar { margin: 6px 0 0 -4px; }
+    .en-yakin { position: absolute; z-index: 2; right: 0; bottom: 0; width: 330px; }
   }
   @media (min-width: 1200px) {
     .kisayollar a > :global(.kare) { --boy: 56px !important; }
     .kisayollar a > :global(.kare svg) { width: 28px; height: 28px; }
     .kisayollar strong { font-size: 19px; line-height: 26px; }
     .kisayollar small { display: block; }
-    .hero { padding-bottom: 90px; }
-    .hero > .ic:first-child { position: relative; display: flex; flex-direction: column; min-height: calc(100svh - var(--ust-yuk) - 40px); }
-    .hekimler { --boy: min(88svh, 56vw); position: absolute; right: calc(50% - 50vw); bottom: -34px; margin: 0; }
-    .dev { font-size: min(9.4vw, 19svh, 176px); }
-    :global([lang='en']) .dev { font-size: min(8.8vw, 18svh, 160px); }
-    .slaytlar { margin-top: auto; }
-    .hero-metin { position: absolute; top: 58px; max-width: 21em; margin: 0; font-size: 21px; line-height: 32px; }
-    .hero-alt { display: flex; align-items: center; gap: 28px; margin-top: 26px; }
-    .hero-buton, .guven, .noktalar { margin: 0; }
-    .en-yakin { position: absolute; z-index: 2; right: 0; bottom: 0; width: 330px; }
     .saatler-ust { grid-template-columns: 1fr 400px; }
-    .iki { min-height: 82svh; grid-template-columns: 1fr min(44vw, 600px); gap: 60px; }
-    .ters { grid-template-columns: min(44vw, 600px) 1fr; }
-    .gorus :global(.durak) { top: calc(50svh - min(22vw, 300px) + 20px); }
+    .iki { min-height: 82svh; grid-template-columns: 1fr min(44vw, 520px); gap: 60px; }
+    .ters { grid-template-columns: min(44vw, 520px) 1fr; }
+    .gorus :global(.durak) { top: calc(50svh - min(22vw, 260px) + 20px); }
     .gorus li { padding-block: 24px; }
   }
-  @media (min-width: 1200px) and (max-width: 1599px) { .guven { display: none; } }
 
   @media (prefers-reduced-motion: no-preference) {
     /* Açılış: başlık satırları maskenin altından yükselir */

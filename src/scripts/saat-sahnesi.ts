@@ -57,9 +57,13 @@ export async function saatSahnesi(tuval: HTMLCanvasElement, { duraklar, ekran, f
     while (i < r.length - 2 && orta[i + 1] < 0) i++;
     const t = smoothstep(clamp(-orta[i] / (orta[i + 1] - orta[i] || 1), 0, 1), 0.3, 0.7);
     const ara = (f: (k: DOMRect) => number) => lerp(f(r[i]), f(r[i + 1]), t);
-    // Yoldayken küçülür. Dar ekranda sağa da çekilir ki soldan başlayan yazıların üstüne binmesin.
-    const yolda = Math.sin(t * Math.PI), dar = gen < 768;
-    return { s: i + t, x: ara((k) => k.left + k.width / 2) + (dar ? yolda * gen * 0.36 : 0), y: ara((k) => k.top + k.height / 2), boy: ara((k) => k.width) * (1 - yolda * (dar ? 0.6 : 0.3)) };
+    if (gen < 768) {
+      // Telefonda tek kolon var, uçan saat yazıların üstüne binerdi: bir durakta küçülüp kaybolur, sonrakinde büyür.
+      const k = r[t < 0.5 ? i : i + 1];
+      return { s: i + t, x: k.left + k.width / 2, y: k.top + k.height / 2, boy: k.width * Math.abs(1 - 2 * t) };
+    }
+    // Yoldayken küçülür
+    return { s: i + t, x: ara((k) => k.left + k.width / 2), y: ara((k) => k.top + k.height / 2), boy: ara((k) => k.width) * (1 - Math.sin(t * Math.PI) * 0.3) };
   };
 
   return {

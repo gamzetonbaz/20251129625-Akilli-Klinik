@@ -46,8 +46,8 @@ const en: Metin = {
     ],
     hekimler: ['Dr. Kerem Aydın laughing, in blue scrubs with a stethoscope around the neck', 'Dr. Nihat Ergun smiling, in a white coat and glasses'],
     // Exam room: the photo that opens to full screen
-    muayeneBaslik: ['Quick to book,', 'unhurried in the room'], muayeneMetin: 'Your doctor listens first, orders tests only when they are needed and explains the results in person.', muayeneBag: 'Meet Dr. Aslı Koran',
-    muayeneAlt: 'Dr. Aslı Koran listening to a boy who came to the exam room with his grandfather',
+    muayeneBaslik: ['Quick to book,', 'unhurried in the room'], muayeneMetin: 'Your doctor listens first, orders tests only when they are needed and explains the results in person.', muayeneBag: 'Meet Dr. Nihat Ergun',
+    muayeneAlt: 'Dr. Nihat Ergun talking to a boy and his mother in the exam room',
     ekran: { saatSec: 'Choose a time', gun: 'Tomorrow', saatler: ['13:00', '14:30', '16:00'], onayla: 'Confirm booking', doktor: 'Dr. Kerem Aydın', brans: 'Cardiology', sure: '04:12', hazir: 'Prescription ready', satirlar: [['Your doctor', 'Dr. Kerem Aydın'], ['How to take it', 'Morning and evening'], ['Check-up', 'In one week']], ac: 'Open in my results' },
     merhaba: 'Hello', yaklasan: 'Your next appointment', yaklasanGiris: 'Sign in to see your appointments.', yaklasanYok: 'You have no upcoming appointment.', randevumuGor: 'See my appointment', katil: 'Join the visit',
     saatler: 'Next free times', saatlerNot: 'Tap a time and your appointment is ready.', tumDoktorlar: 'See all doctors',
@@ -57,8 +57,9 @@ const en: Metin = {
     sikListe: ['Cough', 'Headache', 'Skin rash', 'Palpitations'],
     onerSonuc: '{brans} looks suitable. This is not a diagnosis.', onerRandevu: 'Book in this department',
     onerYok: 'We could not match this symptom. Try other words or call 0850 000 00 00.', onerBos: 'Describe your symptom first.',
+    onerAcil: 'If this is happening now, it may be an emergency. Don’t wait for a visit, call 112.',
     gorusBaslik: ['See your doctor', 'without coming in'],
-    gorusAlt: 'Young man on a video visit at his laptop', gorusDoktor: 'The doctor on the call: Dr. Kerem Aydın',
+    gorusAlt: 'Young man on a video visit at his laptop', gorusDoktor: 'The doctor on the call: Dr. Aslı Koran',
     adimlar: [
       ['Choose a time', 'See the free times of doctors who offer video visits.'],
       ['Tap the link', 'A reminder arrives on your phone one hour before.'],
@@ -78,7 +79,7 @@ const en: Metin = {
       ['Can I upload my old test results?', 'Yes. Add a photo or PDF on the My results page and your doctor will see it before the visit.'],
     ],
     randevu: 'Book a visit', oncekiAy: 'Previous month', sonrakiAy: 'Next month', gunSec: 'Choose a day', saatSec: 'Choose a time',
-    kimin: 'Who is it for?', kisiler: [['cocuk', 'My child, Deniz'], ['kendim', 'Myself, Elif'], ['yakin', 'Another relative']], kendimAdli: 'Myself, {ad}', cocuguAdsiz: 'My child',
+    kimin: 'Who is it for?', kisiler: [['cocuk', 'My child', 'My child, Deniz'], ['kendim', 'Myself', 'Myself, Elif'], ['yakin', 'Another relative', '']], kendimAdli: 'Myself, {ad}',
     onayla: 'Confirm appointment', hatirlat: 'We send a reminder one hour before. You can cancel for free up to two hours before.',
     hatirlatKisa: 'We send a reminder one hour before.',
     once: 'Before you come', onceListe: ['Complete your digital check-in at home', 'Upload your old results', 'Bring your ID'],
@@ -146,7 +147,7 @@ const en: Metin = {
   },
 
   kurumsal: {
-    foto: 'Dr. Nihat Ergun measuring a patient’s blood pressure',
+    foto: 'Ece Varol, clinical psychologist, listening to a client',
     baslik: 'About | Gamzeli Klinik', aciklama: 'About Gamzeli Klinik, common questions, and notes on privacy, cookies and accessibility.',
     h1: 'About', giris: 'Gamzeli Klinik is a fictional smart clinic that brings appointments, visits and results into one account.',
     hakkinda: 'About us', hakkindaMetin: [
@@ -176,7 +177,7 @@ const en: Metin = {
   randevu: {
     baslik: 'Book a visit | Gamzeli Klinik', aciklama: 'Choose who it is for, the department and the time, and confirm your appointment in three steps.',
     h1: 'Book a visit', adimlar: ['Department', 'Doctor and time', 'Confirm'], adim: 'Step',
-    kimin: 'Who is the visit for?', kisiler: [['kendim', 'Myself', 'Elif, 32'], ['cocuk', 'My child', 'Deniz, 6'], ['yakin', 'Another relative', 'Add a person']], yakinAd: 'Your relative’s name', cocukAd: 'Your child’s name', cocukEkle: 'Add their name',
+    kimin: 'Who is the visit for?', kisiler: [['kendim', 'Myself', 'For me', 'Elif, 32'], ['cocuk', 'My child', 'Add their name', 'Deniz, 6'], ['yakin', 'Another relative', 'Add a person', '']], yakinAd: 'Your relative’s name', cocukAd: 'Your child’s name',
     uyeMi: 'Have an account?', uyeGiris: 'Sign in', uyeSon: ' and your details fill in by themselves.',
     nasil: 'How would you like to meet?', bransBaslik: 'Department and symptom', brans: 'Department', sikayet: 'Your symptom (optional)', sikayetOrnek: 'For example: a lasting cough',
     oneri: 'For “{sikayet}”, {brans} looks suitable. This is not a diagnosis.', oneriGec: 'Choose {brans}',
