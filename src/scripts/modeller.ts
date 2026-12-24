@@ -226,6 +226,24 @@ export function takvimYapragi() {
   return g;
 }
 
+/** İletişim sayfasındaki klinik binası: yuvarlak bir adanın üstünde, çatısında artı işareti */
+function klinik() {
+  const g = grup(parca(new CylinderGeometry(1.02, 0.94, 0.14, 72), 'acikMor', [0, -0.74, 0]));
+  const kutu = (w: number, h: number, d: number, r: number) => kabart(yuvarlakKare(w - 0.06, h - 0.06, r), d - 0.06, 0.03);
+  g.add(parca(kutu(0.86, 0.82, 0.6, 0.06), 'beyaz', [-0.16, -0.27, -0.12]), parca(kutu(0.96, 0.12, 0.7, 0.03), 'seftali', [-0.16, 0.17, -0.12]));
+  g.add(parca(kutu(0.5, 0.48, 0.5, 0.06), 'beyaz', [0.5, -0.44, -0.04]), parca(kutu(0.58, 0.1, 0.6, 0.02), 'erik', [0.5, -0.18, -0.04]));
+  g.add(parca(kutu(0.24, 0.4, 0.08, 0.05), 'erik', [-0.16, -0.48, 0.19]), parca(kutu(0.42, 0.11, 0.26, 0.02), 'seftali', [-0.16, -0.24, 0.27]));
+  for (const x of [-0.42, -0.16, 0.1]) g.add(parca(kutu(0.16, 0.18, 0.07, 0.04), 'acikMor', [x, -0.03, 0.17], 0.12));
+  for (const x of [0.4, 0.6]) g.add(parca(kutu(0.13, 0.17, 0.07, 0.03), 'acikMor', [x, -0.42, 0.2], 0.12));
+  // Çatıdaki artı
+  g.add(parca(kutu(0.18, 0.54, 0.18, 0.05), 'kirmizi', [-0.16, 0.46, -0.12]), parca(kutu(0.54, 0.18, 0.17, 0.05), 'kirmizi', [-0.16, 0.46, -0.12]));
+  // Ağaçlar ve taş yol
+  for (const [x, z, r] of [[-0.78, 0.22, 0.17], [0.76, 0.42, 0.13], [-0.66, -0.4, 0.2]]) g.add(parca(new CylinderGeometry(0.03, 0.03, 0.26, 14), 'koyu', [x, -0.56, z]), parca(top(r), 'yesil', [x, -0.34, z], 0.5));
+  for (const [x, z] of [[-0.14, 0.44], [-0.06, 0.62], [0.06, 0.78]]) { const tas = parca(top(0.09), 'acikSeftali', [x, -0.67, z], 0.5); tas.scale.set(1.2, 0.18, 0.7); g.add(tas); }
+  return grup(g);
+}
+
+/** Üzerine gelinince canlanan nesneler (nesne-sahnesi.ts) */
 export const bransModelleri: Record<string, () => Group> = {
-  kardiyoloji: kalp, cocuk: ayicik, dermatoloji: damla, dahiliye: stetoskop, goz, kadin: anneAdayi, ortopedi: kemik, psikoloji: konusma, beslenme: elma,
+  kardiyoloji: kalp, cocuk: ayicik, dermatoloji: damla, dahiliye: stetoskop, goz, kadin: anneAdayi, ortopedi: kemik, psikoloji: konusma, beslenme: elma, klinik,
 };

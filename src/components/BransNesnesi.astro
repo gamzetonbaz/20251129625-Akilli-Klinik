@@ -4,13 +4,14 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { branslar, type BransId } from '../data/branslar';
 import type { Dil } from '../i18n';
-interface Props { brans: BransId; dil: Dil; boyut: number }
-const { brans, dil, boyut } = Astro.props;
+interface Props { brans: BransId | 'klinik'; dil: Dil; boyut: number; alt?: string; oncelikli?: boolean }
+const { brans, dil, boyut, oncelikli } = Astro.props;
 const gorseller = import.meta.glob<{ default: ImageMetadata }>('../assets/3d/*.png', { eager: true });
-const b = branslar.find((x) => x.id === brans)!;
+const b = branslar.find((x) => x.id === brans);
+const alt = Astro.props.alt ?? (dil === 'tr' ? b?.trNesne : b?.enNesne) ?? '';
 ---
 <span class="nesne" data-nesne={brans} style={`--boy:${boyut}px`}>
-  <Image src={gorseller[`../assets/3d/${brans}.png`].default} alt={dil === 'tr' ? b.trNesne : b.enNesne} width={boyut} height={boyut} densities={[1, 2]} />
+  <Image src={gorseller[`../assets/3d/${brans}.png`].default} alt={alt} width={boyut} height={boyut} densities={[1, 2]} loading={oncelikli ? 'eager' : 'lazy'} />
   <canvas aria-hidden="true" width={boyut * 2} height={boyut * 2}></canvas>
 </span>
 <style>

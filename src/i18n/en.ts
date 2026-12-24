@@ -104,7 +104,8 @@ const en: Metin = {
     baslik: 'My results | Gamzeli Klinik', aciklama: 'Test results, prescriptions and past appointments on one page, shown with sample data.',
     h1: 'My results', giris: 'Your tests, prescriptions and past appointments in one place.', ornekNot: 'You are viewing Elif’s sample results. The values do not belong to a real person.',
     bos: 'No results yet', bosMetin: 'Your tests and prescriptions appear here after your appointment.',
-    tahliller: 'Tests', tahlil: 'Test', sonuc: 'Result', aralik: 'Expected range',
+    aralik: 'Expected range',
+    yorumBaslik: 'A note from Dr. Aslı Koran', yorum: 'All three values are in the expected range. Take your vitamin D drops for two months, then we will look at it together again.', yorumBag: 'Talk it over with your doctor',
     satirlar: [['Haemoglobin', '13.8 g/dL', '12.0 - 15.5'], ['Iron', '74 µg/dL', '50 - 170'], ['Vitamin B12', '412 pg/mL', '200 - 900']],
     receteler: 'Prescriptions', receteListe: [['12 December 2026', 'Vitamin D drops', '3 drops a day, 2 months'], ['3 November 2026', 'Allergy syrup (Deniz)', '5 ml in the evening, 10 days']],
     gecmis: 'Past appointments', gecmisListe: [['12 December 2026', 'Dr. Aslı Koran', 'In clinic'], ['3 November 2026', 'Dr. Nihat Ergun', 'By video']],
@@ -169,7 +170,7 @@ const en: Metin = {
     ad: 'Full name', adOrnek: 'Elif Yılmaz', eposta: 'Email', epostaOrnek: 'elif@example.com', konu: 'Topic', konuSec: 'Choose a topic',
     konular: ['Appointment', 'Results', 'Video visit', 'Suggestion or complaint'], mesaj: 'Your message', mesajOrnek: 'How can we help?', onay: 'I have read the', gonder: 'Send message', gonderiliyor: 'Sending', gonderHata: 'The message could not be sent. Check your connection and try again, or call 0850 000 00 00.',
     tamam: 'Your message was sent, thank you', tamamMetin: 'It reached us as an email. As this is a student project, any reply will not come from a real clinic.', epostaKonusu: 'Gamzeli Klinik contact form', yeni: 'Write another message',
-    ulasim: 'Clinic details', adres: 'Address', adresMetin: 'Örnek Mahallesi, Sağlık Caddesi No: 1, Uşak, Türkiye', telefon: 'Phone', calisma: 'Opening hours',
+    bina: '3D model of the clinic with a plus sign on the roof', ulasim: 'Clinic details', adres: 'Address', adresMetin: 'Örnek Mahallesi, Sağlık Caddesi No: 1, Uşak, Türkiye', telefon: 'Phone', calisma: 'Opening hours',
     nasil: 'Getting here', nasilMetin: 'Take the bus to the “Gamzeli Klinik” stop; the entrance is right across. Parking is behind the building and free for the first two hours.',
   },
   randevu: {

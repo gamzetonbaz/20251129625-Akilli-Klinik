@@ -6,7 +6,7 @@ import { metin, type Dil } from '../i18n';
 interface Props { doktor: Doktor; dil: Dil; sizes: string; oncelikli?: boolean }
 const { doktor: d, dil, sizes, oncelikli } = Astro.props;
 ---
-<div class="portre" style={`--renk:var(--${d.renk})`}>
+<div class="portre" style={`--renk:var(--${d.renk});view-transition-name:portre-${d.id}`}>
   <Image src={d.portre} alt={`${d.ad}, ${metin(dil).ortak.portre}`} widths={[200, 360, 540, 720]} sizes={sizes} quality={82} loading={oncelikli ? 'eager' : 'lazy'} fetchpriority={oncelikli ? 'high' : undefined} />
 </div>
 <style>

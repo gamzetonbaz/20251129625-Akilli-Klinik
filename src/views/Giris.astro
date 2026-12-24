@@ -1,7 +1,6 @@
 ---
 import Sayfa from '../layouts/Sayfa.astro';
 import SayfaUst from '../components/SayfaUst.astro';
-import RandevuSaati from '../components/RandevuSaati.astro';
 import Buton from '../components/Buton.astro';
 import KvkkOnay from '../components/KvkkOnay.astro';
 import { metin, yol, type Dil } from '../i18n';
@@ -15,7 +14,7 @@ const veri = { dil, hata: m.hata, t, hesap: yol('hesap', dil), yonetim: yol('yon
 <Sayfa dil={dil} aktif="giris" baslik={t.baslik} aciklama={t.aciklama}>
   <div class="sarmal" data-giris data-veri={JSON.stringify(veri)}>
     {/* Kayıt formu doldukça kalp saatin çevresinde ilerler, ortada kişinin baş harfleri görünür */}
-    <SayfaUst baslik={t.giris} renk="gun-mor" saat="1"><RandevuSaati foto={null} harf="+" saat="8.00" /></SayfaUst>
+    <SayfaUst baslik={t.giris} renk="gun-mor" doktor="melis-arda" />
     <div class="izgara">
       <div class="kart">
         <div class="secim" role="group" aria-label={t.secim}>
@@ -127,7 +126,8 @@ const veri = { dil, hata: m.hata, t, hesap: yol('hesap', dil), yonetim: yol('yon
     const dolu = alanlar.filter((a) => (a.type === 'checkbox' ? a.checked : a.value.trim() && !a.hasAttribute('aria-invalid'))).length;
     const ad = bul('#k-ad').value.trim().split(/\s+/).filter(Boolean);
     const harf = form.dataset.form === 'kayit' ? [ad[0], ad.length > 1 ? ad.at(-1) : ''].map((a) => (a?.[0] ?? '').toLocaleUpperCase(veri.dil)).join('') : '';
-    saatiAyarla(saat, { ad: '', foto: null, harf: harf || '+' }, `${8 + dolu * 2}.00`);
+    saatiAyarla(saat, { ad: '', foto: null, harf }, `${8 + dolu * 2}.00`);
+    saat.toggleAttribute('data-yazili', !!harf); // ad yazılınca doktorun yerini baş harfler alır
   }
 
   formlar.forEach((form) => {

@@ -1,7 +1,9 @@
 ---
 import Sayfa from '../layouts/Sayfa.astro';
 import Buton from '../components/Buton.astro';
+import RandevuSaati from '../components/RandevuSaati.astro';
 import { kok } from '../data/site';
+import { doktorlar } from '../data/doktorlar';
 import { metin, yol, type Dil } from '../i18n';
 interface Props { dil: Dil }
 const { dil } = Astro.props;
@@ -9,10 +11,10 @@ const t = metin(dil).yok;
 ---
 <Sayfa dil={dil} baslik={t.baslik} aciklama={t.aciklama} dizin={false} adres={{ tr: kok('/404.html'), en: kok('/en/404/') }}>
   <slot name="head" slot="head" />
-  <section class="sarmal">
-    <!-- Takvimde olmayan gün: seçili gün kutusunda 404 -->
-    <div class="takvim" data-egim="14" aria-hidden="true">{Array.from({ length: 21 }, (_, i) => <span class:list={{ secili: i === 10 }}>{i === 10 ? '404' : ''}</span>)}</div>
-    <div>
+  <section>
+    {/* 404: ortadaki sıfır, klinikteki kapsül saat. Kalp bir tur atıp yerine oturur. */}
+    <div class="rakam" aria-hidden="true"><span>4</span><RandevuSaati foto={null} harf="" saat="8.00" doktor={doktorlar[0]} /><span>4</span></div>
+    <div class="yazi">
       <h1>{t.h1}</h1>
       <p>{t.metin}</p>
       <div class="dugmeler"><Buton href={yol('ana', dil)}>{t.ana}</Buton><Buton tur="ikincil" ikon="doktor" href={yol('doktorlar', dil)}>{t.doktor}</Buton></div>
@@ -20,14 +22,19 @@ const t = metin(dil).yok;
   </section>
 </Sayfa>
 <style>
-  section { display: grid; gap: 32px; align-items: center; padding-block: 24px 16px; }
-  .takvim { --egim-x: 16deg; --egim-y: -14deg; transform-style: preserve-3d; box-shadow: 0 10px 0 -1px var(--cizgi); display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; padding: 22px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-panel); background: var(--beyaz); }
-  .takvim span { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--kose-kucuk); background: var(--acik-mor); }
-  .takvim .secili { z-index: 1; background: var(--erik); color: var(--seftali); font: 700 28px / 1 var(--font-baslik); transform: translateZ(60px) scale(1.9) rotate(-6deg); box-shadow: 0 5px 0 var(--koyu-erik); }
-  .takvim .secili { font-size: clamp(14px, 4.4vw, 20px); }
-  @media (max-width: 767px) { .takvim { max-width: 460px; } }
-  p { max-width: 480px; margin-top: 14px; color: var(--gri); }
-  .dugmeler { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 28px; }
-  @media (min-width: 768px) { section { grid-template-columns: 1fr 1fr; gap: var(--ara); padding-block: 72px 24px; } }
-  @media (min-width: 1200px) { section { grid-template-columns: 540px 1fr; gap: 60px; } h1 { font-size: 56px; line-height: 62px; } }
+  :global(main:has(.rakam) + footer) { margin-top: 0; }
+  section { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; gap: 12px; min-height: 100svh; margin-top: calc(-1 * var(--ust-yuk)); padding: calc(var(--ust-yuk) + 8px) var(--kenar) 120px; overflow: clip; background: var(--seftali); text-align: center; }
+  .rakam { --punto: min(43vw, 52svh); display: flex; align-items: center; justify-content: center; font: 700 var(--punto) / 0.8 var(--font-baslik); letter-spacing: -0.06em; color: var(--erik); }
+  .rakam :global(.rs) { flex: none; width: calc(var(--punto) * 1.02); margin-inline: calc(var(--punto) * -0.15) calc(var(--punto) * -0.09); }
+  h1 { font-size: clamp(32px, 5vw, 68px); line-height: 1.04; letter-spacing: -0.035em; }
+  p { max-width: 30em; margin: 12px auto 0; }
+  .dugmeler { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
+  @media (min-width: 768px) { section { padding-bottom: 56px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rakam :global(.rs) { animation: tur 2.2s cubic-bezier(0.22, 1, 0.36, 1) 200ms backwards; }
+    @keyframes tur { from { --aci: -120deg; } }
+    .js .rakam > span { animation: dus 900ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+    .js .rakam > span:last-child { animation-delay: 90ms; }
+    @keyframes dus { from { transform: translateY(18%) rotate(-5deg); } }
+  }
 </style>

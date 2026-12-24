@@ -28,7 +28,7 @@ const ozet = [['kim', 'kisi', r.ozetKim], ['tur', 'konum', m.ortak.gorusmeTuru],
 ---
 <Sayfa dil={dil} aktif="randevu" baslik={r.baslik} aciklama={r.aciklama}>
   <div class="sarmal randevu">
-    <SayfaUst baslik={r.h1} saat="1" renk="seftali" />
+    <SayfaUst baslik={r.h1} doktor="selin-akca" renk="seftali" />
     <div class="izgara">
       <form novalidate data-randevu data-veri={JSON.stringify(veri)}>
         <ol class="adimlar">{r.adimlar.map((a, i) => <li aria-current={i === 0 ? 'step' : undefined} data-gosterge><span aria-hidden="true">{i + 1}</span><strong><span class="gizli-metin">{r.adim} {i + 1}: </span>{a}</strong></li>)}</ol>

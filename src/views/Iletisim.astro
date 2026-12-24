@@ -1,6 +1,7 @@
 ---
 import Sayfa from '../layouts/Sayfa.astro';
 import SayfaUst from '../components/SayfaUst.astro';
+import BransNesnesi from '../components/BransNesnesi.astro';
 import Buton from '../components/Buton.astro';
 import Icon from '../components/Icon.astro';
 import BilgiListesi from '../components/BilgiListesi.astro';
@@ -14,7 +15,7 @@ const t = m.iletisim;
 ---
 <Sayfa dil={dil} aktif="iletisim" baslik={t.baslik} aciklama={t.aciklama}>
   <div class="sarmal">
-    <SayfaUst baslik={t.h1} giris={t.giris} saat="4" />
+    <div data-nesne-alani><SayfaUst baslik={t.h1} giris={t.giris}><BransNesnesi brans="klinik" dil={dil} boyut={400} alt={t.bina} oncelikli /></SayfaUst></div>
     <div class="izgara">
       <div>
         <form method="post" action={FORM_ADRESI} data-iletisim data-hata={JSON.stringify(m.hata)} data-gonderiliyor={t.gonderiliyor}>
@@ -45,6 +46,8 @@ const t = m.iletisim;
   </div>
 </Sayfa>
 <style>
+  .sarmal :global(.sayfa-ust > .nesne) { --boy: 150px !important; margin-left: -12px; }
+  @media (min-width: 768px) { .sarmal :global(.sayfa-ust) { grid-template-columns: minmax(0, 1fr) clamp(260px, 32vw, 430px); } .sarmal :global(.sayfa-ust > .nesne) { --boy: clamp(260px, 32vw, 430px) !important; margin-block: -10px -60px; } }
   .izgara { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
   form { display: grid; gap: 18px 31px; }
   .gonder :global(.buton) { width: 100%; }

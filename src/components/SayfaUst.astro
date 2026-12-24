@@ -2,23 +2,27 @@
 /** İç sayfaların renkli açılış bandı. Sağındaki kapsül saat ana sayfadaki sahnenin hazır görselidir; sayfa değişince bir saatten ötekine geçer. */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-interface Props { baslik: string; giris?: string; saat: string; renk?: 'seftali' | 'acik-seftali' | 'gun-mor' | 'erik' }
-const { baslik, giris, saat, renk = 'acik-seftali' } = Astro.props;
+import RandevuSaati from './RandevuSaati.astro';
+import { doktorlar, type Doktor } from '../data/doktorlar';
+interface Props { baslik: string; giris?: string; saat?: string; /** Kadranın önünde duracak doktor */ doktor?: Doktor['id']; renk?: 'seftali' | 'acik-seftali' | 'gun-mor' | 'erik' }
+const { baslik, giris, saat = '0', doktor, renk = 'acik-seftali' } = Astro.props;
 const gorseller = import.meta.glob<{ default: ImageMetadata }>('../assets/saat/*.png', { eager: true });
 ---
 <div class:list={['sayfa-ust', { koyu: renk === 'erik' }]} style={`--gok:var(--${renk})`}>
   <div><h1 data-baslik>{baslik}</h1>{giris && <p>{giris}</p>}</div>
   {/* Sayfa kendi görselini verebilir (doktorlar sayfasındaki ekip, giriş ve yönetim sayfalarındaki canlı saat) */}
-  <slot><Image src={gorseller[`../assets/saat/durak-${saat}.png`].default} alt="" widths={[240, 380, 760]} sizes="(min-width: 768px) 380px, 120px" loading="eager" /></slot>
+  <slot>{doktor ? <RandevuSaati foto={null} harf="" saat="8.00" doktor={doktorlar.find((d) => d.id === doktor)} /> : <Image src={gorseller[`../assets/saat/durak-${saat}.png`].default} alt="" widths={[240, 380, 760]} sizes="(min-width: 768px) 380px, 120px" loading="eager" />}</slot>
 </div>
 <style>
-  .sayfa-ust { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) 120px; align-items: center; gap: 12px; margin: calc(-1 * var(--ust-yuk)) 0 28px; padding: calc(var(--ust-yuk) + 14px) 0 18px; }
+  .sayfa-ust { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) 136px; align-items: center; gap: 12px; margin: calc(-1 * var(--ust-yuk)) 0 28px; padding: calc(var(--ust-yuk) + 14px) 0 18px; }
   .sayfa-ust::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); border-radius: 0 0 36px 36px; background: var(--gok); }
   h1 { font-size: clamp(33px, 7.4vw, 104px); line-height: 1; letter-spacing: -0.035em; }
   p { max-width: 30em; margin-top: 12px; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.5; }
   .koyu, .koyu h1 { color: var(--beyaz); }
   .sayfa-ust > :global(img), .sayfa-ust > :global(.rs) { width: 100%; view-transition-name: saat; }
+  .sayfa-ust > :global(.rs) { width: 118%; margin-left: -12%; }
   @media (min-width: 768px) {
+    .sayfa-ust > :global(.rs) { width: 100%; margin: 0; }
     .sayfa-ust { grid-template-columns: minmax(0, 1fr) clamp(200px, 25vw, 340px); gap: var(--ara); margin-bottom: 48px; padding-block: calc(var(--ust-yuk) + 12px) 24px; }
     .sayfa-ust::before { border-radius: 0 0 64px 64px; }
     p { margin-top: 20px; }

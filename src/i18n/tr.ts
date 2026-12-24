@@ -103,7 +103,8 @@ export default {
     baslik: 'Sonuçlarım | Gamzeli Klinik', aciklama: 'Tahlil sonuçları, reçeteler ve geçmiş randevular tek sayfada. Örnek verilerle gösterilir.',
     h1: 'Sonuçlarım', giris: 'Tahlillerin, reçetelerin ve geçmiş randevuların tek yerde.', ornekNot: 'Elif’in örnek sonuçları gösteriliyor. Değerler gerçek bir kişiye ait değildir.',
     bos: 'Henüz sonucun yok', bosMetin: 'Tahlillerin ve reçetelerin randevundan sonra burada görünür.',
-    tahliller: 'Tahliller', tahlil: 'Tahlil', sonuc: 'Sonuç', aralik: 'Beklenen aralık',
+    aralik: 'Beklenen aralık',
+    yorumBaslik: 'Dr. Aslı Koran’ın notu', yorum: 'Üç değerin de beklenen aralıkta. D vitamini damlanı iki ay kullan, sonra birlikte yeniden bakalım.', yorumBag: 'Sonucu doktorunla konuş',
     satirlar: [['Hemoglobin', '13,8 g/dL', '12,0 - 15,5'], ['Demir', '74 µg/dL', '50 - 170'], ['B12 vitamini', '412 pg/mL', '200 - 900']],
     receteler: 'Reçeteler', receteListe: [['12 Aralık 2026', 'D vitamini damla', 'Günde 3 damla, 2 ay'], ['3 Kasım 2026', 'Alerji şurubu (Deniz)', 'Akşam 5 ml, 10 gün']],
     gecmis: 'Geçmiş randevular', gecmisListe: [['12 Aralık 2026', 'Dr. Aslı Koran', 'Klinikte'], ['3 Kasım 2026', 'Dr. Nihat Ergun', 'Görüntülü']],
@@ -168,7 +169,7 @@ export default {
     ad: 'Ad soyad', adOrnek: 'Elif Yılmaz', eposta: 'E-posta', epostaOrnek: 'elif@ornek.com', konu: 'Konu', konuSec: 'Konu seç',
     konular: ['Randevu', 'Sonuçlar', 'Görüntülü görüşme', 'Öneri veya şikâyet'], mesaj: 'Mesajın', mesajOrnek: 'Nasıl yardımcı olalım?', onay: 'aydınlatma metnini okudum', gonder: 'Mesajı gönder', gonderiliyor: 'Gönderiliyor', gonderHata: 'Mesaj gönderilemedi. Bağlantını kontrol edip yeniden dene ya da 0850 000 00 00 numarasını ara.',
     tamam: 'Mesajın gönderildi, teşekkürler', tamamMetin: 'Mesajın e-posta olarak bize ulaştı. Bu bir öğrenci projesi olduğu için cevap gerçek bir klinikten gelmez.', epostaKonusu: 'Gamzeli Klinik iletişim formu', yeni: 'Yeni mesaj yaz',
-    ulasim: 'Klinik bilgileri', adres: 'Adres', adresMetin: 'Örnek Mahallesi, Sağlık Caddesi No: 1, Uşak', telefon: 'Telefon', calisma: 'Çalışma saatleri',
+    bina: 'Çatısında artı işareti olan üç boyutlu klinik binası', ulasim: 'Klinik bilgileri', adres: 'Adres', adresMetin: 'Örnek Mahallesi, Sağlık Caddesi No: 1, Uşak', telefon: 'Telefon', calisma: 'Çalışma saatleri',
     nasil: 'Nasıl gelirsin?', nasilMetin: 'Otobüsle “Gamzeli Klinik” durağında in, giriş hemen karşında. Otopark binanın arkasında, ilk iki saat ücretsiz.',
   },
   randevu: {

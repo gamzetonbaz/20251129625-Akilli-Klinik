@@ -50,6 +50,9 @@ const kolonlar = [
   .alt a { display: flex; align-items: center; min-width: 44px; min-height: 44px; }
   /* Telefonda alt sekme çubuğunun arkası da koyu kalsın */
   @media (max-width: 767px) { footer { margin-bottom: -90px; padding-bottom: 90px; } }
+  /* Sayfanın sonunda dev marka adı. Süs olduğu için CSS ile yazılır, ekran okuyucuya bir kez de logoda okunur. */
+  footer { overflow: clip; }
+  footer::after { content: 'Gamzeli Klinik' / ''; display: block; margin: 10px 0 -0.16em; font: 700 14.6vw / 1 var(--font-baslik); letter-spacing: -0.055em; text-align: center; white-space: nowrap; color: #44305c; }
   @media (min-width: 768px) {
     footer { margin-top: var(--b5); }
     .ust { grid-template-columns: repeat(12, 1fr); padding-block: 56px 30px; }
