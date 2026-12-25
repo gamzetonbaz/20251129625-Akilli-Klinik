@@ -26,6 +26,10 @@ Denemek için iki örnek hesap var, ikisi de giriş sayfasında yazar:
 
 **Bu bir gösterimdir.** Site statiktir, sunucusu ve veritabanı yoktur. Hesaplar ve randevular tarayıcının `localStorage` alanında durur, bu yüzden yalnızca açıldıkları tarayıcıda görünür ve yönetici de yalnızca o tarayıcıdaki kayıtları görür. Şifre düz yazı olarak saklanmaz (PBKDF2 özeti ve tuz), ama tarayıcıdaki veriyi kullanıcı değiştirebileceği için bu gerçek bir güvenlik sınırı değildir. Gerçek bir klinikte bu denetim sunucuda yapılır. Kod: `src/scripts/hesap.ts`.
 
+## Görüşme provası
+
+[Görüntülü görüşme](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/goruntulu-gorusme/) sayfasında "Kameranı dene" düğmesi ziyaretçinin kamerasını izniyle açar. Üç kutu kamerayı, ışığı (karenin ortalama parlaklığı) ve sesi canlı ölçer. 3D saatin on iki kapsülü sesin on iki parçasına göre uzar. Karşıdaki doktor durağan bir fotoğraftır, gerçek bir görüşme kurulmaz. Görüntü ve ses kaydedilmez, tarayıcıdan çıkmaz. Kod `src/components/GorusmeProvasi.astro`, `src/scripts/prova.ts` ve `src/scripts/prova-sahnesi.ts` içinde, ancak düğmeye basınca iner.
+
 ## Kurulum
 
 Node.js 22.23.4 veya üstü gerekir.
@@ -160,6 +164,7 @@ Diğer denetimler, Google Chrome ile:
 - **PSD ölçümü:** Birebir sürümde (`9c1759f`) 6 ekrandaki 444 yazı, simge ve kutu katmanının yeri site görüntüsüyle karşılaştırıldı. En büyük fark masaüstünde 2 px, mobilde 3 px.
 - **Takvim:** Tarayıcının saati altı farklı güne (cumartesi, 31 Aralık ve ay sonu dâhil) alınarak kartlar, takvim ve örnek randevular denendi.
 - **Üyelik:** Kayıt, giriş, yanlış şifre, aynı e-posta, randevu alma, değiştirme, iptal, yönetici onayı ve hesap silme iki dilde, telefon ve masaüstü genişliğinde denendi.
+- **Görüşme provası:** Sahte kamera ve mikrofonla denendi: aydınlık ve karanlık görüntü, izin verilmemesi, kamera olmaması, hareket azaltma, ikinci kez açma. Prova bitince kamera kapanıyor, dışarıya istek gitmiyor.
 - **İletişim formu:** Boş alan, hatalı adres, bağlantı kesintisi ve gerçek gönderim denendi, mesaj e-posta kutusuna ulaştı.
 
 ## Kaynaklar

@@ -94,6 +94,18 @@ const en: Metin = {
     baslik: 'Departments | Gamzeli Klinik', aciklama: 'Nine departments from cardiology to nutrition. If you are not sure, describe your symptom and we will suggest one.',
     h1: 'Departments', giris: 'Book in clinic or by video in nine departments.', doktor: 'See the doctor', randevu: 'Book a visit',
   },
+  prova: {
+    baslik: 'Rehearse before your visit', metin: 'Turn on your camera and we will check your light and sound together. Your picture and voice stay on this screen. Nothing is recorded or sent anywhere.',
+    basla: 'Try your camera', bitir: 'End rehearsal', komutlar: 'Rehearsal controls', kameraKapat: 'Turn camera off', sesKapat: 'Turn microphone off', kameraKapali: 'Your camera is off', kendin: 'Live picture from your camera',
+    kamera: 'Camera', isik: 'Light', ses: 'Sound', hazir: 'You are ready. This is how your doctor will see and hear you.',
+    durum: {
+      prova: 'Rehearsal',
+      kamera: { bekle: 'Not tried yet', izin: 'Waiting for permission', iyi: 'Your picture is coming through' },
+      isik: { bekle: 'Checked once the camera is on', karanlik: 'Too dark. Let light fall on your face', parlak: 'Too bright. Keep the window in front of you', iyi: 'Your face is easy to see' },
+      ses: { bekle: 'Checked once the camera is on', konus: 'Say something and watch the clock', iyi: 'Your voice is clear', yok: 'No microphone found' },
+      hata: { izin: 'Camera access was blocked. Allow it from the site icon in the address bar, then try again.', yok: 'No camera found on this device. You can try from your phone.', mesgul: 'Another app is using your camera. Close it and try again.' },
+    },
+  },
   gorusme: {
     baslik: 'Video visit | Gamzeli Klinik', aciklama: 'How a video visit works, what you need and when you should come to the clinic instead.',
     h1: 'Video visit', giris: 'You do not need to come in for a check-up, a result review or a prescription renewal.',
@@ -163,7 +175,7 @@ const en: Metin = {
       ['Does the department suggestion replace a diagnosis?', 'No. It only shows which department you could start with.'],
     ],
     kvkk: 'Privacy notice',
-    kvkkMetin: 'This site is a student project. The name, email and message you write in the contact form go to the student’s inbox through a form service called Web3Forms, and are used only to answer you. The service also keeps a copy on its own servers, so please leave out health details. What you type into the appointment and sign-up forms stays in your browser: if you sign up, your account and appointments are kept in its local storage and you can delete them on the My account page. Without an account they are gone when you close the tab.',
+    kvkkMetin: 'This site is a student project. The name, email and message you write in the contact form go to the student’s inbox through a form service called Web3Forms, and are used only to answer you. The service also keeps a copy on its own servers, so please leave out health details. What you type into the appointment and sign-up forms stays in your browser: if you sign up, your account and appointments are kept in its local storage and you can delete them on the My account page. Without an account they are gone when you close the tab. In the video visit rehearsal your camera and microphone turn on only with your permission; your picture and voice are not recorded and never leave your browser.',
     cerez: 'Cookie choices', cerezMetin: 'The site uses no cookies, ads or tracking code. Only if you sign in, your session and account are written to your browser’s local storage. So there is nothing for you to choose.',
     erisim: 'Accessibility', erisimMetin: 'The site works with a keyboard alone, focus is always visible and it respects the reduced motion setting. If something is hard to use, write to us on the contact page.',
   },

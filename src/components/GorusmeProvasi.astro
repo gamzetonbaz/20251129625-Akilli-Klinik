@@ -1,0 +1,203 @@
+---
+/**
+ * Görüşme ekranı ve prova. Başta örnek bir görüşme fotoğrafı durur; "Kameranı dene"ye basınca yerine ziyaretçinin kendi
+ * kamerası gelir, altındaki üç kutu kamerayı, ışığı ve sesi canlı ölçer. Kod ve 3D saat ancak düğmeye basınca iner.
+ */
+import { Image } from 'astro:assets';
+import Buton from './Buton.astro';
+import Icon from './Icon.astro';
+import { metin, yol, type Dil } from '../i18n';
+import foto from '../assets/img/goruntulu-gorusme.jpg';
+import { doktorlar } from '../data/doktorlar';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const m = metin(dil);
+const t = m.prova;
+const asli = doktorlar.find((d) => d.id === 'asli-koran')!; // hastaya, yani kameraya bakan portre
+const olcumler = [['kamera', 'gorusme'], ['isik', 'isik'], ['ses', 'mikrofon']] as const;
+---
+<section class="prova" aria-labelledby="prova-baslik" data-prova data-metin={JSON.stringify(t.durum)}>
+  <div class="ekran">
+    <Image src={foto} alt={m.ana.gorusAlt} widths={[420, 840, 1280, 1800]} sizes="(min-width: 1200px) 1110px, 100vw" quality={80} loading="eager" fetchpriority="high" class="foto" />
+    <video class="kendi" aria-label={t.kendin} data-video hidden muted playsinline></video>
+    <p class="kapali" data-kapali hidden>{t.kameraKapali}</p>
+    <canvas class="ses-saati" aria-hidden="true" data-saat hidden></canvas>
+    <div class="kucuk-ekran">
+      <Image src={asli.portre} alt={m.ana.gorusDoktor} widths={[180, 360, 540]} sizes="(min-width: 768px) 230px, 124px" loading="eager" />
+      <p class="kimlik" aria-hidden="true"><b>{asli.ad}</b><span data-sure>{m.ana.ekran.sure}</span></p>
+    </div>
+    <div class="komut">
+      <Buton tur="vurgu" ikon="gorusme" data-basla>{t.basla}</Buton>
+      <div class="cubuk" role="group" aria-label={t.komutlar} data-cubuk hidden>
+        <button type="button" aria-label={t.kameraKapat} aria-pressed="false" data-kis="video"><Icon ad="gorusme" /></button>
+        <button type="button" aria-label={t.sesKapat} aria-pressed="false" data-kis="audio"><Icon ad="mikrofon" /></button>
+        <button type="button" class="bitir" data-bitir><Icon ad="kapat" /><span>{t.bitir}</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="pano koyu">
+    <div>
+      <h2 id="prova-baslik">{t.baslik}</h2>
+      <p>{t.metin}</p>
+      <p class="hata-kutu" role="alert" data-hata></p>
+    </div>
+    <ul aria-live="polite">
+      {olcumler.map(([ad, ikon]) => <li data-olcum={ad}><span class="simge"><Icon ad={ikon} /></span><b>{t[ad]}</b><span data-yazi>{t.durum[ad].bekle}</span></li>)}
+    </ul>
+    <p class="hazir" role="status" data-hazir><span hidden>{t.hazir} <a href={`${yol('randevu', dil)}?tur=goruntulu`}>{m.gorusme.al}</a></span></p>
+  </div>
+</section>
+<style>
+  /* Görüşme ekranı: hasta büyük, doktor köşedeki pencerede */
+  .ekran { position: relative; overflow: clip; border-radius: var(--kose-panel); background: var(--koyu-erik); }
+  .ekran .foto, .kendi { width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; object-position: 62% 50%; }
+  .kendi { position: absolute; inset: 0; height: 100%; transform: scaleX(-1); animation: ac 700ms cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes ac { from { clip-path: circle(0 at 20% 90%); } to { clip-path: circle(140% at 20% 90%); } }
+  .kapali { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 60px; background: var(--koyu-erik); color: var(--beyaz); font-size: var(--yazi-5); }
+  .ses-saati { position: absolute; top: 8px; left: 8px; width: 132px; height: 132px; }
+  .kucuk-ekran { position: absolute; right: 14px; bottom: 14px; width: 112px; overflow: clip; border: 3px solid var(--beyaz); border-radius: var(--kose-kart); background: var(--seftali); }
+  .kimlik { position: absolute; inset: auto 0 0; display: grid; padding: 6px 10px; background: rgb(42 27 61 / 0.86); color: var(--beyaz); font-size: var(--yazi-1); line-height: 19px; }
+  .kimlik span::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--seftali); }
+  .komut { position: absolute; left: 14px; bottom: 14px; }
+  .komut :global(.buton) { padding-inline: 18px; }
+  .cubuk { display: flex; gap: 8px; }
+  .cubuk button { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 52px; height: 52px; border: 0; border-radius: var(--kose-tam); background: var(--beyaz); color: var(--erik); font: 600 var(--buton) / var(--buton-satir) var(--font-metin); transition: background var(--gecis), transform var(--gecis); }
+  .cubuk button:hover { background: var(--acik-mor); }
+  .cubuk button:active { transform: scale(0.94); }
+  .cubuk button[aria-pressed='true'] { background: var(--erik); color: var(--beyaz); box-shadow: inset 0 0 0 2px var(--beyaz); }
+  .cubuk .bitir { background: var(--kirmizi); color: var(--beyaz); }
+  .cubuk .bitir:hover { background: var(--koyu-erik); }
+  .bitir span { position: absolute; clip-path: inset(50%); }
+  .pano { display: grid; gap: 22px; margin-top: 16px; padding: 28px 24px; border-radius: var(--kose-panel); background: var(--erik); color: var(--beyaz); }
+  .pano h2 { margin-bottom: 8px; font-size: var(--yazi-7); line-height: 32px; color: var(--beyaz); }
+  .pano p { font-size: var(--yazi-3); line-height: 25px; color: var(--koyu-yazi); }
+  .pano .hata-kutu:not(:empty) { margin-top: 14px; padding: 12px 16px; border-radius: var(--kose); background: var(--acik-seftali); color: var(--metin); }
+  ul { display: grid; gap: 10px; }
+  li { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; align-items: center; padding: 14px 16px; border-radius: var(--kose-kart); background: var(--koyu-erik); transition: background var(--gecis), color var(--gecis); }
+  .simge { grid-row: span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--erik); color: var(--seftali); transition: background var(--gecis), color var(--gecis); }
+  li b { font-size: var(--yazi-4); line-height: 24px; }
+  li [data-yazi] { font-size: var(--yazi-2); line-height: 22px; color: var(--koyu-yazi); }
+  li[data-sonuc='iyi'] { background: var(--yesil-zemin); color: var(--metin); }
+  li[data-sonuc='iyi'] .simge { background: var(--yesil); color: var(--beyaz); }
+  li[data-sonuc='uyari'] { background: var(--acik-seftali); color: var(--metin); }
+  li[data-sonuc] [data-yazi] { color: var(--metin); }
+  li[data-sonuc='uyari'] .simge { background: var(--seftali); color: var(--metin); }
+  .hazir a { display: inline-block; padding-block: 10px; color: var(--seftali); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .hazir:not(:has(span:not([hidden]))) { display: none; }
+  @media (min-width: 768px) {
+    .ekran .foto, .kendi { aspect-ratio: 16 / 9; object-position: 50% 50%; }
+    .ses-saati { top: 20px; left: 20px; width: 250px; height: 250px; }
+    .kucuk-ekran { right: 28px; bottom: 28px; width: 230px; border-width: 5px; border-radius: var(--kose-panel); }
+    .kimlik { padding: 10px 18px; font-size: var(--yazi-3); line-height: 23px; }
+    .komut { left: 28px; bottom: 28px; }
+    .komut :global(.buton) { padding-inline: 30px; }
+    .cubuk .bitir { padding-inline: 20px 24px; }
+    .bitir span { position: static; clip-path: none; }
+    .pano { padding: 36px 40px; }
+    ul { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    li { align-content: start; min-height: 104px; }
+  }
+  @media (min-width: 1200px) {
+    .pano { grid-template-columns: 350px 1fr; align-items: center; column-gap: 40px; }
+    .hazir { grid-column: 2; }
+    li { grid-template-columns: 1fr; row-gap: 4px; min-height: 170px; }
+    .simge { grid-row: auto; margin-bottom: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .kendi { animation: none; } }
+</style>
+<script>
+  import type { Hata } from '../scripts/prova';
+  const kok = document.querySelector<HTMLElement>('[data-prova]')!;
+  const bul = <E extends HTMLElement>(ad: string) => kok.querySelector<E>(`[data-${ad}]`)!;
+  const yazilar = JSON.parse(kok.dataset.metin!);
+  const [video, basla, cubuk, kapali, hata, sure] = [bul<HTMLVideoElement>('video'), bul<HTMLButtonElement>('basla'), bul('cubuk'), bul('kapali'), bul('hata'), bul('sure')];
+  let tuval = bul<HTMLCanvasElement>('saat');
+  const hazir = bul('hazir').querySelector('span')!;
+  const ornekSure = sure.textContent;
+  let kapat: (() => void) | undefined;
+
+  /** Ölçüm kutusunu yalnızca sonuç değişince yazar; ekran okuyucu aynı şeyi tekrar okumaz. */
+  const yaz = (ad: string, anahtar: string, sonuc?: 'iyi' | 'uyari') => {
+    const li = kok.querySelector<HTMLElement>(`[data-olcum=${ad}]`)!;
+    const yazi = li.querySelector('[data-yazi]')!;
+    if (yazi.textContent === yazilar[ad][anahtar]) return;
+    yazi.textContent = yazilar[ad][anahtar];
+    if (sonuc) li.dataset.sonuc = sonuc; else delete li.dataset.sonuc;
+  };
+  const goster = (acik: boolean) => {
+    for (const x of [video, cubuk]) x.hidden = !acik;
+    basla.hidden = acik;
+    kapali.hidden = true;
+    sure.textContent = acik ? yazilar.prova : ornekSure;
+  };
+
+  basla.addEventListener('click', async () => {
+    hata.textContent = '';
+    basla.disabled = true;
+    yaz('kamera', 'izin');
+    const { kameraAc, olcucu } = await import('../scripts/prova');
+    let akis: MediaStream;
+    try { akis = await kameraAc(); } catch (h) {
+      hata.textContent = yazilar.hata[h as Hata];
+      yaz('kamera', 'bekle');
+      basla.disabled = false;
+      return;
+    }
+    video.srcObject = akis;
+    await video.play();
+    basla.disabled = false;
+    goster(true);
+    bul('bitir').focus();
+    yaz('kamera', 'iyi', 'iyi');
+    const olcer = olcucu(akis, video);
+    yaz('ses', olcer.sesVar ? 'konus' : 'yok', olcer.sesVar ? undefined : 'uyari');
+
+    // 3D saat ayrı iner; WebGL yoksa ya da hareket azaltma açıksa prova onsuz sürer
+    let saat: { ciz(b: number[], an: number): void; kapat(): void } | undefined;
+    let bitti = false;
+    if (olcer.sesVar && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      import('../scripts/prova-sahnesi').then(({ provaSahnesi }) => { if (bitti) return; tuval.hidden = false; saat = provaSahnesi(tuval); }).catch(() => { tuval.hidden = true; });
+    }
+
+    let sonIsik = 0, isikIyi = false, sesli = 0;
+    const kare = (an: number) => {
+      if (bitti) return;
+      const isikZamani = an - sonIsik > 700;
+      const o = olcer.olc(isikZamani);
+      if (isikZamani) { sonIsik = an; if (o.isik) { isikIyi = o.isik === 'iyi'; yaz('isik', o.isik, isikIyi ? 'iyi' : 'uyari'); } }
+      if (o.ses > 0.45) sesli++;
+      if (sesli === 12) yaz('ses', 'iyi', 'iyi'); // kısa bir tıkırtı değil, gerçekten konuşma
+      hazir.hidden = !(isikIyi && sesli >= 12);
+      saat?.ciz(o.bantlar, an);
+      requestAnimationFrame(kare);
+    };
+    requestAnimationFrame(kare);
+
+    const kisDugmeleri = kok.querySelectorAll<HTMLButtonElement>('[data-kis]');
+    kisDugmeleri.forEach((d) => {
+      d.hidden = d.dataset.kis === 'audio' && !olcer.sesVar;
+      d.onclick = () => {
+        const iz = akis.getTracks().find((x) => x.kind === d.dataset.kis)!;
+        iz.enabled = !iz.enabled;
+        d.setAttribute('aria-pressed', String(!iz.enabled));
+        if (iz.kind === 'video') kapali.hidden = iz.enabled;
+      };
+    });
+    kapat = () => {
+      bitti = true;
+      olcer.kapat();
+      saat?.kapat();
+      // Kapanan WebGL tuvali yeniden kullanılamaz, bir sonraki prova için temizini koy
+      tuval = tazele(tuval);
+      video.srcObject = null;
+      kisDugmeleri.forEach((d) => d.setAttribute('aria-pressed', 'false'));
+      for (const ad of ['kamera', 'isik', 'ses']) yaz(ad, 'bekle');
+      hazir.hidden = true;
+      goster(false);
+      kapat = undefined;
+    };
+  });
+  const tazele = (eski: HTMLCanvasElement) => { const yeni = eski.cloneNode() as HTMLCanvasElement; yeni.hidden = true; eski.replaceWith(yeni); return yeni; };
+  bul('bitir').addEventListener('click', () => { kapat?.(); basla.focus(); });
+  addEventListener('pagehide', () => kapat?.());
+</script>

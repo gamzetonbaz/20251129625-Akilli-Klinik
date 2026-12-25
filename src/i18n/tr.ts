@@ -93,6 +93,18 @@ export default {
     baslik: 'Branşlar | Gamzeli Klinik', aciklama: 'Kardiyolojiden beslenmeye dokuz branş. Hangisine gideceğini bilmiyorsan şikâyetini yaz, önerelim.',
     h1: 'Branşlar', giris: 'Dokuz branşta klinikte veya görüntülü randevu alabilirsin.', doktor: 'Doktoru gör', randevu: 'Randevu al',
   },
+  prova: {
+    baslik: 'Görüşmeden önce prova yap', metin: 'Kameranı aç; ışığını ve sesini birlikte ölçelim. Görüntün ve sesin yalnızca bu ekranda kalır, kaydedilmez, hiçbir yere gönderilmez.',
+    basla: 'Kameranı dene', bitir: 'Provayı bitir', komutlar: 'Prova düğmeleri', kameraKapat: 'Kamerayı kapat', sesKapat: 'Mikrofonu kapat', kameraKapali: 'Kameran kapalı', kendin: 'Kameranın canlı görüntüsü',
+    kamera: 'Kamera', isik: 'Işık', ses: 'Ses', hazir: 'Hazırsın. Doktorun seni böyle görecek ve duyacak.',
+    durum: {
+      prova: 'Prova',
+      kamera: { bekle: 'Henüz denenmedi', izin: 'İzin bekleniyor', iyi: 'Görüntün geliyor' },
+      isik: { bekle: 'Kamera açılınca ölçülür', karanlik: 'Karanlık. Yüzüne ışık gelsin', parlak: 'Çok parlak. Pencereyi arkana alma', iyi: 'Yüzün rahat görünür' },
+      ses: { bekle: 'Kamera açılınca ölçülür', konus: 'Bir şeyler söyle, saati izle', iyi: 'Sesin net geliyor', yok: 'Mikrofon bulunamadı' },
+      hata: { izin: 'Kameraya izin verilmedi. Adres çubuğundaki site simgesinden izin verip yeniden dene.', yok: 'Bu cihazda kamera bulunamadı. Telefonundan deneyebilirsin.', mesgul: 'Kameran başka bir uygulamada açık. Onu kapatıp yeniden dene.' },
+    },
+  },
   gorusme: {
     baslik: 'Görüntülü görüşme | Gamzeli Klinik', aciklama: 'Görüntülü görüşme nasıl çalışır, neler gerekir ve hangi durumlarda kliniğe gelmek gerekir?',
     h1: 'Görüntülü görüşme', giris: 'Kontrol, sonuç yorumu ve reçete yenileme için kliniğe gelmen gerekmez.',
@@ -162,7 +174,7 @@ export default {
       ['Branş önerisi tanı yerine geçer mi?', 'Hayır. Yalnızca hangi branştan başlayabileceğini gösterir.'],
     ],
     kvkk: 'KVKK aydınlatma metni',
-    kvkkMetin: 'Bu site bir öğrenci projesidir. İletişim formuna yazdığın ad, e-posta ve mesaj, Web3Forms adlı form servisi üzerinden projeyi hazırlayan öğrencinin e-postasına gider ve yalnızca sana cevap vermek için kullanılır. Servis bir kopyasını kendi sunucularında da tutar; bu yüzden sağlık bilgisi yazma. Randevu ve kayıt formlarına yazdıkların tarayıcından çıkmaz: üye olursan hesabın ve randevuların tarayıcının yerel deposunda durur, Hesabım sayfasından silebilirsin. Üye değilsen sekmeyi kapatınca silinir.',
+    kvkkMetin: 'Bu site bir öğrenci projesidir. İletişim formuna yazdığın ad, e-posta ve mesaj, Web3Forms adlı form servisi üzerinden projeyi hazırlayan öğrencinin e-postasına gider ve yalnızca sana cevap vermek için kullanılır. Servis bir kopyasını kendi sunucularında da tutar; bu yüzden sağlık bilgisi yazma. Randevu ve kayıt formlarına yazdıkların tarayıcından çıkmaz: üye olursan hesabın ve randevuların tarayıcının yerel deposunda durur, Hesabım sayfasından silebilirsin. Üye değilsen sekmeyi kapatınca silinir. Görüşme provasında kameran ve mikrofonun yalnızca senin izninle açılır; görüntün ve sesin kaydedilmez, tarayıcından çıkmaz.',
     cerez: 'Çerez tercihleri', cerezMetin: 'Site çerez kullanmaz, reklam ya da izleme kodu içermez. Yalnızca giriş yaparsan oturumun ve hesabın tarayıcının yerel deposuna yazılır. Bu yüzden seçmen gereken bir tercih de yok.',
     erisim: 'Erişilebilirlik', erisimMetin: 'Site yalnızca klavyeyle gezilebilir, odak her zaman görünür ve hareket azaltma tercihine uyar. Zorlandığın bir yer olursa iletişim sayfasından yaz.',
   },
