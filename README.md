@@ -105,7 +105,7 @@ Site önce PSD'ye birebir uyularak yapıldı (`9c1759f` commit'i ve öncesi), so
 | Menü ve telefondaki "Merhaba Elif" kartı | Elif'in hesabı açık çizilmiş | Giriş yapmayana giriş bağlantısı, üyeye kendi adı ve randevusu. Örnek hasta hesabıyla tasarımdaki hâli görünür |
 | Randevu kimin için? | "Kendim, Elif, 32" ve seçili "Çocuğum, Deniz, 6" | Üye olmayana adsız "Kendim" seçili gelir ve branş Dahiliye olur. Elif ve Deniz yalnızca örnek hasta hesabında görünür |
 | Şikâyetten branş önerisi | Yalnızca branş adı | Göğüs ağrısı gibi acil belirtilerde 112 uyarısı da çıkar |
-| İç sayfa açılışları | Çizilmedi (yalnızca doktor detayı ve randevu al var) | Branşlar, Randevu al ve Giriş'te saatten taşan bir doktor, İletişim'de 3D klinik binası, Kurumsal'da banda binen fotoğraf |
+| İç sayfa açılışları | Çizilmedi (yalnızca doktor detayı ve randevu al var) | Branşlar'da 3D branş çarkı, Randevu al ve Giriş'te saatten taşan bir doktor, İletişim'de 3D klinik binası, Kurumsal'da banda binen fotoğraf |
 | Sonuçlarım | Ana sayfadaki üç değerlik kart | Değerin beklenen aralıktaki yeri, son dört ölçümün çizgisi ve doktorun notu |
 | Alt bilgi | Logo ve bağlantılar | Aynı içerik, en altta büyük marka adı |
 | Yazı ölçüleri ve köşeler | Ara değerler (örneğin 15, 16, 18,5 px yazı; 20, 24, 28 px köşe) | Küçük yazılar sekiz, köşeler beş basamağa toplandı. Stil rehberindeki punto değerleri aynen duruyor, yalnız ara değerler en yakın basamağa geçti |
