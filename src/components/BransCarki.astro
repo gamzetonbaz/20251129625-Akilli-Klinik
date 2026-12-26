@@ -1,0 +1,153 @@
+---
+/**
+ * Branşlar sayfasının açılışındaki 3D çark. Önce hazır görseli görünür; three.js masaüstünde sayfa boşa çıkınca,
+ * telefonda ve hareket azaltma açıkken ancak çarka dokununca iner. Oklar, sürükleme ve yandaki nesneye tıklama çarkı döndürür.
+ */
+import { Image } from 'astro:assets';
+import Buton from './Buton.astro';
+import Icon from './Icon.astro';
+import { metin, yol, doktorYolu, type Dil } from '../i18n';
+import { branslar } from '../data/branslar';
+import { doktorlar } from '../data/doktorlar';
+import genis from '../assets/3d/cark-genis.png';
+import dar from '../assets/3d/cark-dar.png';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const t = metin(dil).branslar;
+---
+<section class="cark" aria-label={t.cark} data-cark data-sira={branslar.map((b) => b.id).join()}>
+  <div class="sahne" data-sahne>
+    <Image class="genis" src={genis} alt={t.carkAlt} widths={[960, 1440, 2160]} sizes="100vw" quality={80} loading="eager" />
+    <Image class="dar" src={dar} alt={t.carkAlt} widths={[390, 780]} sizes="100vw" quality={80} loading="eager" />
+    <canvas aria-hidden="true"></canvas>
+  </div>
+  <div class="alt">
+    <button type="button" class="yon" aria-label={t.onceki} data-yon="-1"><Icon ad="sol" /></button>
+    <div class="secili" aria-live="polite">
+      {branslar.map((b, i) => {
+        const d = doktorlar.find((x) => x.brans === b.id)!;
+        return (
+          <div data-kunye data-renk={d.renk} hidden={i > 0}>
+            <p class="ad">{b[dil]}</p>
+            <p><a class="dr" href={doktorYolu(d.id, dil)}>{d.ad}</a></p>
+            <Buton href={`${yol('randevu', dil)}?brans=${b.id}`} aria-label={`${b[dil]}: ${t.randevu}`}>{t.randevu}</Buton>
+          </div>
+        );
+      })}
+    </div>
+    <button type="button" class="yon" aria-label={t.sonraki} data-yon="1"><Icon ad="sag" /></button>
+  </div>
+</section>
+<noscript><style>.cark .yon { visibility: hidden; }</style></noscript>
+<style>
+  .cark { grid-column: 1 / -1; }
+  .sahne { position: relative; height: 270px; margin-inline: calc(50% - 50vw); touch-action: pan-y; cursor: grab; user-select: none; }
+  .sahne:active { cursor: grabbing; }
+  .sahne :global(img), canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: opacity 400ms; }
+  .sahne :global(.genis), canvas { opacity: 0; }
+  .sahne :global(.genis) { display: none; opacity: 1; }
+  .cark[data-canli] canvas { opacity: 1; }
+  .cark[data-canli] .sahne :global(img) { opacity: 0; }
+  .alt { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 520px; margin-inline: auto; padding-bottom: 10px; }
+  .secili { flex: 1; text-align: center; }
+  .ad { font: 700 var(--yazi-7) / 32px var(--font-baslik); letter-spacing: -0.02em; color: var(--erik); }
+  .dr { display: inline-block; margin-bottom: 4px; padding-block: 10px; font-weight: 600; font-size: var(--yazi-3); line-height: 24px; text-decoration: underline; text-underline-offset: 4px; }
+  .yon { display: grid; place-items: center; flex: none; width: 56px; height: 56px; border: 0; border-radius: 50%; background: var(--beyaz); color: var(--erik); transition: background var(--gecis), color var(--gecis), transform var(--gecis); }
+  .yon:hover { background: var(--erik); color: var(--beyaz); }
+  .yon:active { transform: scale(0.92); }
+  @media (min-width: 768px) {
+    .sahne { height: clamp(330px, 30vw, 440px); }
+    .sahne :global(.genis) { display: block; }
+    .sahne :global(.dar) { display: none; }
+    .ad { font-size: var(--dev-1); line-height: 1.1; }
+  }
+  /* Geniş ekranda sahne başlığın hizasına çıkar, başlık solda kalır */
+  @media (min-width: 1200px) { .sahne { margin-top: -84px; } }
+</style>
+<script>
+  const kok = document.querySelector<HTMLElement>('[data-cark]')!;
+  const alan = kok.querySelector<HTMLElement>('[data-sahne]')!;
+  const tuval = kok.querySelector('canvas')!;
+  const kunyeler = [...kok.querySelectorAll<HTMLElement>('[data-kunye]')];
+  const adet = kunyeler.length;
+  const sakin = matchMedia('(prefers-reduced-motion: reduce)');
+  const imlec = { x: 0, y: 0 };
+  let sahne: ReturnType<typeof import('../scripts/cark-sahnesi').carkSahnesi> | undefined;
+  let yukleniyor: Promise<void> | undefined;
+  let konum = 0;      // çarkın şu anki yeri, nesneler arasında ara değer alabilir
+  let hedef = 0;      // varacağı nesne; hep aynı yöne dönülünce adet sayısını geçebilir
+  let surukle: { x: number; konum: number; oynadi: boolean } | undefined;
+  let bitis = 0, calisiyor = false;
+
+  const yukle = () => (yukleniyor ??= import('../scripts/cark-sahnesi').then(({ carkSahnesi }) => {
+    sahne = carkSahnesi(tuval, kok.dataset.sira!.split(','));
+    sahne.boyutla();
+    uyandir();
+    kok.dataset.canli = '';
+  }).catch(() => {})); // WebGL yoksa hazır görsel kalır, oklar yazıyı yine değiştirir
+
+  const kare = (an: number) => {
+    if (!surukle) konum = sakin.matches ? hedef : konum + (hedef - konum) * 0.11;
+    sahne!.ciz(konum, sakin.matches ? 0 : an, imlec);
+    calisiyor = !document.hidden && (an < bitis || Math.abs(hedef - konum) > 0.002);
+    if (calisiyor) requestAnimationFrame(kare);
+  };
+  /** Sahne yalnızca gerektiğinde çizilir: son hareketten 4 saniye sonra durur. */
+  const uyandir = () => {
+    bitis = performance.now() + (sakin.matches ? 0 : 4000);
+    if (!sahne || calisiyor) return;
+    calisiyor = true;
+    requestAnimationFrame(kare);
+  };
+  const git = (yeni: number) => {
+    hedef = yeni;
+    const i = ((yeni % adet) + adet) % adet;
+    kunyeler.forEach((k, j) => { k.hidden = j !== i; });
+    kok.closest<HTMLElement>('.sayfa-ust')!.style.setProperty('--gok', `var(--${kunyeler[i].dataset.renk})`);
+    yukle();
+    uyandir();
+  };
+
+  kok.querySelectorAll<HTMLButtonElement>('[data-yon]').forEach((d) => d.addEventListener('click', () => git(hedef + Number(d.dataset.yon))));
+  kok.querySelector('.alt')!.addEventListener('keydown', (e) => {
+    const yon = { ArrowLeft: -1, ArrowRight: 1 }[(e as KeyboardEvent).key];
+    if (yon) git(hedef + yon);
+  });
+
+  const adimEni = () => Math.min(alan.clientWidth * 0.32, 300); // bu kadar sürükleyince bir nesne ilerler
+  alan.addEventListener('pointerdown', (e) => { yukle(); surukle = { x: e.clientX, konum, oynadi: false }; alan.setPointerCapture(e.pointerId); });
+  alan.addEventListener('pointermove', (e) => {
+    const r = alan.getBoundingClientRect();
+    if (e.pointerType === 'mouse') { imlec.x = ((e.clientX - r.left) / r.width) * 2 - 1; imlec.y = ((e.clientY - r.top) / r.height) * 2 - 1; }
+    if (surukle) {
+      const fark = e.clientX - surukle.x;
+      if (Math.abs(fark) > 6) surukle.oynadi = true;
+      konum = surukle.konum - fark / adimEni();
+    }
+    uyandir();
+  });
+  alan.addEventListener('pointerleave', () => { imlec.x = imlec.y = 0; uyandir(); });
+  const birak = (e: PointerEvent) => {
+    if (!surukle) return;
+    const { oynadi, konum: ilk } = surukle;
+    const yon = Math.sign(konum - ilk);
+    surukle = undefined;
+    if (oynadi) git(Math.round(konum + yon * 0.25)); // yarısına gelmeden bırakınca da sürüklenen yöne kayar
+    else if (sahne && e.type === 'pointerup') {
+      const r = alan.getBoundingClientRect();
+      const i = sahne.bul(((e.clientX - r.left) / r.width) * 2 - 1);
+      const fark = ((i - hedef) % adet + adet) % adet;
+      git(hedef + (fark > adet / 2 ? fark - adet : fark)); // kısa yoldan dön
+    }
+  };
+  alan.addEventListener('pointerup', birak);
+  alan.addEventListener('pointercancel', birak);
+  addEventListener('resize', () => { sahne?.boyutla(); uyandir(); });
+  document.addEventListener('visibilitychange', uyandir);
+
+  // Masaüstünde kendiliğinden iner; telefonda ilk dokunma bekler
+  if (matchMedia('(min-width: 1200px) and (hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    const bosta = () => ('requestIdleCallback' in window ? requestIdleCallback(yukle, { timeout: 2500 }) : setTimeout(yukle, 600));
+    if (document.readyState === 'complete') bosta(); else addEventListener('load', bosta);
+  }
+</script>

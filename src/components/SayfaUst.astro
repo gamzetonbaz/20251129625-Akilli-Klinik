@@ -13,10 +13,11 @@ const gorseller = import.meta.glob<{ default: ImageMetadata }>('../assets/saat/*
   <div><h1 data-baslik>{baslik}</h1>{giris && <p>{giris}</p>}</div>
   {/* Sayfa kendi görselini verebilir (doktorlar sayfasındaki ekip, giriş ve yönetim sayfalarındaki canlı saat) */}
   {!sade && <slot>{doktor ? <RandevuSaati dil={dil} foto={null} harf="" saat="8.00" doktor={doktorlar.find((d) => d.id === doktor)} /> : <Image src={gorseller[`../assets/saat/durak-${saat}.png`].default} alt={metin(dil).ana.duraklar[parseInt(saat)]} widths={[240, 380, 760]} sizes="(min-width: 768px) 380px, 120px" loading="eager" />}</slot>}
+  <slot name="alt" />
 </div>
 <style>
   .sayfa-ust { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) 136px; align-items: center; gap: 12px; margin: calc(-1 * var(--ust-yuk)) 0 28px; padding: calc(var(--ust-yuk) + 14px) 0 18px; }
-  .sayfa-ust::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); border-radius: 0 0 var(--kose-panel) var(--kose-panel); background: var(--gok); }
+  .sayfa-ust::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); border-radius: 0 0 var(--kose-panel) var(--kose-panel); background: var(--gok); transition: background 600ms; }
   h1 { font-size: var(--dev-4); line-height: 1; letter-spacing: -0.035em; }
   p { max-width: 30em; margin-top: 12px; font-size: var(--giris); line-height: 1.5; }
   .sayfa-ust.sade { grid-template-columns: 1fr; }

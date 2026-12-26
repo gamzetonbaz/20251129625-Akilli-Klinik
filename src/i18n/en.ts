@@ -93,6 +93,7 @@ const en: Metin = {
   branslar: {
     baslik: 'Departments | Gamzeli Klinik', aciklama: 'Nine departments from cardiology to nutrition. If you are not sure, describe your symptom and we will suggest one.',
     h1: 'Departments', giris: 'Book in clinic or by video in nine departments.', doktor: 'See the doctor', randevu: 'Book a visit',
+    cark: 'Department wheel', carkAlt: '3D objects for nine departments around a capsule clock lying flat, a heart with a rhythm line in front', onceki: 'Previous department', sonraki: 'Next department',
   },
   prova: {
     baslik: 'Rehearse before your visit', metin: 'Turn on your camera and we will check your light and sound together. Your picture and voice stay on this screen. Nothing is recorded or sent anywhere.',

@@ -30,6 +30,10 @@ Denemek için iki örnek hesap var, ikisi de giriş sayfasında yazar:
 
 [Görüntülü görüşme](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/goruntulu-gorusme/) sayfasında "Kameranı dene" düğmesi ziyaretçinin kamerasını izniyle açar. Üç kutu kamerayı, ışığı (karenin ortalama parlaklığı) ve sesi canlı ölçer. 3D saatin on iki kapsülü sesin on iki parçasına göre uzar. Karşıdaki doktor durağan bir fotoğraftır, gerçek bir görüşme kurulmaz. Görüntü ve ses kaydedilmez, tarayıcıdan çıkmaz. Kod `src/components/GorusmeProvasi.astro`, `src/scripts/prova.ts` ve `src/scripts/prova-sahnesi.ts` içinde, ancak düğmeye basınca iner.
 
+## Branş çarkı
+
+[Branşlar](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/branslar/) sayfası dokuz branşın 3D nesnesiyle açılır. Nesneler yere yatmış kapsül saatin çevresinde durur; sürükleyince, oklara basınca ya da yandaki nesneye tıklayınca çark döner, öne gelen branşın adı, doktoru ve randevu düğmesi altında görünür. Önce hazır görsel yüklenir, 3D telefonda ve hareket azaltma açıkken ancak çarka dokununca iner. Kod `src/components/BransCarki.astro` ve `src/scripts/cark-sahnesi.ts` içinde.
+
 ## Kurulum
 
 Node.js 22.23.4 veya üstü gerekir.
@@ -165,6 +169,7 @@ Diğer denetimler, Google Chrome ile:
 - **Takvim:** Tarayıcının saati altı farklı güne (cumartesi, 31 Aralık ve ay sonu dâhil) alınarak kartlar, takvim ve örnek randevular denendi.
 - **Üyelik:** Kayıt, giriş, yanlış şifre, aynı e-posta, randevu alma, değiştirme, iptal, yönetici onayı ve hesap silme iki dilde, telefon ve masaüstü genişliğinde denendi.
 - **Görüşme provası:** Sahte kamera ve mikrofonla denendi: aydınlık ve karanlık görüntü, izin verilmemesi, kamera olmaması, hareket azaltma, ikinci kez açma. Prova bitince kamera kapanıyor, dışarıya istek gitmiyor.
+- **Branş çarkı:** Oklar, klavye, sürükleme, yandaki nesneye tıklama, hareket azaltma ve JavaScript kapalı hâli telefon, tablet ve masaüstü genişliğinde denendi.
 - **İletişim formu:** Boş alan, hatalı adres, bağlantı kesintisi ve gerçek gönderim denendi, mesaj e-posta kutusuna ulaştı.
 
 ## Kaynaklar

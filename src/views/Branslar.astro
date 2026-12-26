@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Sayfa from '../layouts/Sayfa.astro';
 import SayfaUst from '../components/SayfaUst.astro';
 import BransNesnesi from '../components/BransNesnesi.astro';
+import BransCarki from '../components/BransCarki.astro';
 import BransOneri from '../components/BransOneri.astro';
 import { metin, yol, doktorYolu, type Dil } from '../i18n';
 import { branslar } from '../data/branslar';
@@ -13,7 +14,7 @@ const t = metin(dil).branslar;
 ---
 <Sayfa dil={dil} aktif="branslar" baslik={t.baslik} aciklama={t.aciklama}>
   <div class="sarmal">
-    <SayfaUst dil={dil} baslik={t.h1} giris={t.giris} doktor="asli-koran" />
+    <SayfaUst dil={dil} baslik={t.h1} giris={t.giris} sade renk="seftali"><BransCarki slot="alt" dil={dil} /></SayfaUst>
     <ul>{branslar.map((b, i) => {
       const d = doktorlar.find((x) => x.brans === b.id)!;
       return (

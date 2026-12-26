@@ -92,6 +92,7 @@ export default {
   branslar: {
     baslik: 'Branşlar | Gamzeli Klinik', aciklama: 'Kardiyolojiden beslenmeye dokuz branş. Hangisine gideceğini bilmiyorsan şikâyetini yaz, önerelim.',
     h1: 'Branşlar', giris: 'Dokuz branşta klinikte veya görüntülü randevu alabilirsin.', doktor: 'Doktoru gör', randevu: 'Randevu al',
+    cark: 'Branş çarkı', carkAlt: 'Yere yatmış kapsül saatin çevresinde dokuz branşın 3D nesneleri, önde ritim çizgili kalp', onceki: 'Önceki branş', sonraki: 'Sonraki branş',
   },
   prova: {
     baslik: 'Görüşmeden önce prova yap', metin: 'Kameranı aç; ışığını ve sesini birlikte ölçelim. Görüntün ve sesin yalnızca bu ekranda kalır, kaydedilmez, hiçbir yere gönderilmez.',
