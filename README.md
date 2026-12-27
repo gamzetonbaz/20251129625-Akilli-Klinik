@@ -166,7 +166,7 @@ Diğer denetimler, Google Chrome ile:
 - **Karşıtlık:** Düğme, çip, saat ve menülerin normal, üzerine gelme ve basılı renkleri en az 8,2:1.
 - **Kod:** axe-core (WCAG 2.2 AA) taramasında ihlal yok, `npm run check` temiz.
 - **PSD ölçümü:** Birebir sürümde (`9c1759f`) 6 ekrandaki 444 yazı, simge ve kutu katmanının yeri site görüntüsüyle karşılaştırıldı. En büyük fark masaüstünde 2 px, mobilde 3 px.
-- **Takvim:** Tarayıcının saati altı farklı güne (cumartesi, 31 Aralık ve ay sonu dâhil) alınarak kartlar, takvim ve örnek randevular denendi.
+- **Takvim:** Tarayıcının saati altı farklı güne (cumartesi, 31 Aralık ve ay sonu dâhil) alınarak kartlar, takvim ve örnek randevular denendi. Ayrıca bütün sayfalar yayından sonraki iki günde açılarak hata vermedikleri doğrulandı.
 - **Üyelik:** Kayıt, giriş, yanlış şifre, aynı e-posta, randevu alma, değiştirme, iptal, yönetici onayı ve hesap silme iki dilde, telefon ve masaüstü genişliğinde denendi.
 - **Görüşme provası:** Sahte kamera ve mikrofonla denendi: aydınlık ve karanlık görüntü, izin verilmemesi, kamera olmaması, hareket azaltma, ikinci kez açma. Prova bitince kamera kapanıyor, dışarıya istek gitmiyor.
 - **Branş çarkı:** Oklar, klavye, sürükleme, yandaki nesneye tıklama, hareket azaltma ve JavaScript kapalı hâli telefon, tablet ve masaüstü genişliğinde denendi.

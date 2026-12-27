@@ -15,7 +15,7 @@ interface Props { dil: Dil }
 const { dil } = Astro.props;
 const t = metin(dil).branslar;
 ---
-<section class="cark" aria-label={t.cark} data-cark data-sira={branslar.map((b) => b.id).join()}>
+<section class="cark" aria-label={t.cark} data-cark data-branslar={branslar.map((b) => b.id).join()}>
   <div class="sahne" data-sahne>
     <Image class="genis" src={genis} alt={t.carkAlt} widths={[960, 1440, 2160]} sizes="100vw" quality={80} loading="eager" />
     <Image class="dar" src={dar} alt={t.carkAlt} widths={[390, 780]} sizes="100vw" quality={80} loading="eager" />
@@ -80,7 +80,7 @@ const t = metin(dil).branslar;
   let bitis = 0, calisiyor = false;
 
   const yukle = () => (yukleniyor ??= import('../scripts/cark-sahnesi').then(({ carkSahnesi }) => {
-    sahne = carkSahnesi(tuval, kok.dataset.sira!.split(','));
+    sahne = carkSahnesi(tuval, kok.dataset.branslar!.split(','));
     sahne.boyutla();
     uyandir();
     kok.dataset.canli = '';
