@@ -84,6 +84,8 @@ const olcumler = [['kamera', 'gorusme'], ['isik', 'isik'], ['ses', 'mikrofon']] 
   li[data-sonuc='uyari'] .simge { background: var(--seftali); color: var(--metin); }
   .hazir a { display: inline-block; padding-block: 10px; color: var(--seftali); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
   .hazir:not(:has(span:not([hidden]))) { display: none; }
+  /* Dar telefonda düğme ile doktorun görüntüsü yan yana sığmaz: görüntü düğmenin üstüne çıkar. */
+  @media (max-width: 389px) { .kucuk-ekran { bottom: 78px; } .ekran .foto { object-position: 78% 50%; } }
   @media (min-width: 768px) {
     .ekran .foto, .kendi { aspect-ratio: 16 / 9; object-position: 50% 50%; }
     .ses-saati { top: 20px; left: 20px; width: 250px; height: 250px; }
