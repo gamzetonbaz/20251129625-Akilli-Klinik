@@ -89,6 +89,8 @@ public/                fontlar, favicon, paylaşım görseli
 
 Klinik adı tasarımın ilk hâlinde Akıllı Klinik'ti, 22 Aralık 2026'da Gamzeli Klinik oldu. Logo Photoshop dosyalarının yeni kopyalarında (`web-gamzeli.psd`, `mobil-gamzeli.psd`, `stil_rehberi-gamzeli.psd`) da değiştirildi, yerleşim aynı kaldı. Depo adı ve adres eski adı taşır.
 
+**Photoshop dosyaları sonradan güncellendi.** Site geliştikçe ilk tasarımdan ayrıldığı için 24 Aralık 2026'da Photoshop dosyalarının yeni kopyaları sitenin o günkü hâline göre yeniden kuruldu: ana sayfa, doktor detayı, randevu al ve dört mobil ekran. İlk tasarım dosyaları olduğu gibi duruyor. Yani bugünkü sitenin yeni PSD'lere benzemesi bu güncellemenin sonucudur; aşağıdaki "Tasarımda" sütunu ilk tasarımı anlatır.
+
 Site önce PSD'ye birebir uyularak yapıldı (`9c1759f` commit'i ve öncesi), sonra 22 Aralık 2026'dan başlayarak daha modern bir yoruma geçti. Bugünkü sürümde tasarımdan ayrılan yerler:
 
 | Yer | Tasarımda | Sitede |
@@ -149,7 +151,7 @@ Site statik olduğu için mesajı e-postaya Web3Forms çevirir. Koddaki anahtar 
 
 ## Test
 
-24 Aralık 2026'da canlı adreste, Lighthouse'un varsayılan mobil ayarıyla 14 sayfa ölçüldü: ana sayfa, doktorlar, doktor detayı, branşlar, randevu al, görüntülü görüşme, sonuçlarım, hesabım, giriş, kurumsal, iletişim ve üç İngilizce sayfa. Son ölçümde bütün puanlar 100 çıktı, aynı gün daha önceki ölçümde Sonuçlarım sayfasının performansı 99'du. Performans ölçümden ölçüme bir puan oynayabiliyor. Zorunlu sayfalar:
+28 Aralık 2026'da canlı adreste, Lighthouse'un varsayılan mobil ayarıyla 14 sayfa ölçüldü: ana sayfa, doktorlar, doktor detayı, branşlar, randevu al, görüntülü görüşme, sonuçlarım, hesabım, giriş, kurumsal, iletişim ve üç İngilizce sayfa. Bütün puanlar 100 çıktı. Önceki günlerin ölçümlerinde performans bazen 99'du, ölçümden ölçüme bir puan oynayabiliyor. Zorunlu sayfalar:
 
 | Sayfa | Performans | Erişilebilirlik | En iyi uygulamalar | SEO |
 | --- | --- | --- | --- | --- |
