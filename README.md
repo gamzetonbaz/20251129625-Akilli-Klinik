@@ -5,7 +5,7 @@ Randevu alma, görüntülü görüşme ve tahlil sonuçlarını tek yerde toplay
 - **Öğrenci:** Gamze Tonbaz, 20251129625 (son hane tek, konu Akıllı Klinik)
 - **Canlı adres:** https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/
 - **Yedek adres:** https://20251129625-akilli-klinik.vercel.app (bazı ağlar `vercel.app` adreslerini engelliyor)
-- **Tanıtım videosu:** henüz çekilmedi, çekilince buraya eklenecek
+- **Tanıtım videosu:** https://youtu.be/la3ptfHnrXI
 
 Doktorlar, hastalar, telefon ve sağlık değerleri gerçek değildir.
 
@@ -136,7 +136,6 @@ Site statik olduğu için mesajı e-postaya Web3Forms çevirir. Koddaki anahtar 
 
 ### Eksik kalanlar
 
-- Tanıtım videosu henüz yok.
 - Randevular ve hesaplar yalnızca tarayıcıda durur, gerçek bir klinik kaydı oluşmaz. SMS ve hatırlatma gönderilmez.
 
 ## 3D nesneler
@@ -161,7 +160,7 @@ Site statik olduğu için mesajı e-postaya Web3Forms çevirir. Koddaki anahtar 
 | [İletişim](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/iletisim/) | 100 | 100 | 100 | 100 |
 | [Home (İngilizce)](https://gamzetonbaz.github.io/20251129625-Akilli-Klinik/en/) | 100 | 100 | 100 | 100 |
 
-Diğer denetimler, Google Chrome ile:
+Diğer denetimler, Google Chrome ile (on iki sayfa, menü, takvim ve giriş ayrıca WebKit ile de denendi; gerçek iPhone ve Firefox denenmedi):
 
 - **Genişlik:** Sayfalar 320 ile 2560 px arasındaki genişliklerde açıldı, yatay kaydırma yok. 42 sayfada kırık bağlantı ve JavaScript hatası yok. 390 px'te düğme ve menü bağlantıları en az 44 x 44 px.
 - **Klavye:** Tab ile bütün sayfa türleri gezildi, odak her öğede görünüyor. Menü ve branş paneli Esc ile kapanıyor, odak açan düğmeye dönüyor. Slider ok tuşlarıyla değişiyor.
